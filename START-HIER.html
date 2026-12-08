@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SOLITUDE — Marka Kontrol Merkezi (Command Center)</title>
+  <link rel="icon" type="image/svg+xml" href="assets/logos/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/brand-tokens.css" />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: var(--font-body);
+      background: var(--bg-dark);
+      color: var(--text-light);
+      line-height: 1.55;
+      padding-bottom: 80px;
+    }
+    .container { width: min(1160px, calc(100% - 40px)); margin: 0 auto; }
+    .topbar {
+      padding: 22px 0;
+      border-bottom: 1px solid var(--border-dark);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+    }
+    .status-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 14px;
+      border-radius: 999px;
+      background: rgba(16, 185, 129, 0.14);
+      border: 1px solid rgba(16, 185, 129, 0.35);
+      color: #6EE7B7;
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+    }
+    .hero {
+      padding: 48px 0 36px;
+      border-bottom: 1px solid var(--border-dark);
+    }
+    .hero h1 {
+      font-family: var(--font-display);
+      font-size: clamp(2rem, 4.4vw, 3.3rem);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.08;
+    }
+    .hero h1 em {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-weight: 400;
+      color: #93C5FD;
+    }
+    .hero p {
+      margin-top: 14px;
+      max-width: 66ch;
+      color: var(--text-muted-dark);
+      font-size: 1.02rem;
+    }
+
+    /* Readiness Split */
+    .readiness-grid {
+      margin-top: 34px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+    .panel {
+      background: var(--bg-dark-elevated);
+      border: 1px solid var(--border-dark);
+      border-radius: 18px;
+      padding: 26px;
+    }
+    .panel-title {
+      font-family: var(--font-display);
+      font-size: 1.15rem;
+      font-weight: 700;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+    }
+    .tag-done {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(16, 185, 129, 0.16);
+      color: #6EE7B7;
+    }
+    .tag-todo {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(37, 99, 235, 0.22);
+      color: #93C5FD;
+    }
+    .done-list {
+      list-style: none;
+      display: grid;
+      gap: 10px;
+      font-size: 0.92rem;
+      color: #D1D5DB;
+    }
+    .done-list li::before {
+      content: '✓ ';
+      color: #10B981;
+      font-weight: 700;
+    }
+    .todo-list {
+      display: grid;
+      gap: 10px;
+    }
+    .todo-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: rgba(255,255,255,0.03);
+      border: 1px solid var(--border-dark);
+      cursor: pointer;
+      font-size: 0.9rem;
+    }
+    .todo-item input { margin-top: 4px; accent-color: var(--accent); width: 16px; height: 16px; }
+    .todo-item.checked span { text-decoration: line-through; color: #6B7280; }
+
+    /* Launchpad */
+    .section-title {
+      margin-top: 48px;
+      font-family: var(--font-display);
+      font-size: 1.55rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+    .section-sub {
+      margin-top: 6px;
+      color: var(--text-muted-dark);
+      font-size: 0.94rem;
+    }
+    .cards-grid {
+      margin-top: 22px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+    .launch-card {
+      background: var(--bg-dark-elevated);
+      border: 1px solid var(--border-dark);
+      border-radius: 16px;
+      padding: 22px;
+      text-decoration: none;
+      color: inherit;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      transition: transform 0.22s ease, border-color 0.22s ease;
+    }
+    .launch-card:hover {
+      transform: translateY(-3px);
+      border-color: rgba(59, 130, 246, 0.55);
+    }
+    .card-kicker {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: #60A5FA;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+    .launch-card h3 { font-family: var(--font-display); font-size: 1.08rem; }
+    .launch-card p { font-size: 0.88rem; color: var(--text-muted-dark); flex: 1; }
+    .card-cta {
+      margin-top: 8px;
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      color: #93C5FD;
+    }
+    @media (max-width: 900px) {
+      .readiness-grid, .cards-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="topbar">
+      <img src="assets/logos/solitude-logo-horizontal-light.svg" alt="SOLITUDE" style="height:26px;" />
+      <span class="status-badge">● MARKA ALTYAPISI TAMAM · RESMİYET BEKLENİYOR</span>
+    </header>
+
+    <section class="hero">
+      <h1>SOLITUDE <em>Kontrol Merkezi</em></h1>
+      <p>
+        Evet, artık elinde sadece bir logo fikri değil; vitrin sitesi, 3 sektör demosu, PNG ihracat aracı, PDF denetim raporu, sözleşme, teklif/fatura, kartvizit ve satış senaryolarıyla <strong>eksiksiz, elle tutulur bir ajans markası</strong> var. Resmiyet (Kleingewerbe) çıkana kadar her şey burada hazır bekliyor.
+      </p>
+
+      <div class="readiness-grid">
+        <div class="panel">
+          <div class="panel-title">
+            <span>Markada Tamamlananlar</span>
+            <span class="tag-done">HAZIR</span>
+          </div>
+          <ul class="done-list">
+            <li>Tek kelimelik SOLITUDE marka mimarisi ve 9 SVG logo + 4 sosyal medya SVG</li>
+            <li>Offline tek tıkla yüksek çözünürlüklü PNG indirme aracı</li>
+            <li>Land-book × MotionSites.ai estetiğinde Almanca ana ajans sitesi + 404/SEO</li>
+            <li>Gerçekçi 3 sektör konsept demosu (Handwerk, Restoran, Diş Kliniği)</li>
+            <li>Baskıya hazır PDF: Kartvizit, Teklif/Fatura, Website-Check Raporu, Sözleşme, Briefing</li>
+            <li>Tek tıkla canlıya yüklenebilir <code>dist/</code> dağıtım paketi oluşturucu</li>
+          </ul>
+        </div>
+
+        <div class="panel">
+          <div class="panel-title">
+            <span>Senin Yapacağın 6 Resmi Adım</span>
+            <span class="tag-todo" id="progressLabel">0 / 6</span>
+          </div>
+          <div class="todo-list" id="todoList">
+            <label class="todo-item"><input type="checkbox" data-step="dpma" /><span>1. DPMA veritabanında „SOLITUDE“ (Sınıf 42) kontrolü yap</span></label>
+            <label class="todo-item"><input type="checkbox" data-step="domain" /><span>2. <strong>bysolitude.de</strong> domainini al ve <code>kontakt@bysolitude.de</code> mailini aç</span></label>
+            <label class="todo-item"><input type="checkbox" data-step="gewerbe" /><span>3. Gerlingen Belediyesi'nde Kleingewerbe kaydını açtır</span></label>
+            <label class="todo-item"><input type="checkbox" data-step="elster" /><span>4. Finanzamt / ELSTER (§ 19 UStG) &amp; ayrı Geschäftskonto'yu tamamla</span></label>
+            <label class="todo-item"><input type="checkbox" data-step="legal" /><span>5. <code>impressum.html</code> ve <code>datenschutz.html</code> içindeki <code>[HIER EINTRAGEN]</code> alanlarını doldur</span></label>
+            <label class="todo-item"><input type="checkbox" data-step="deploy" /><span>6. <code>scripts/build-deploy.ps1</code> çalıştırıp <code>dist/</code> klasörünü internete yükle</span></label>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <h2 class="section-title">1. Web Sitesi, Demolar &amp; Marka Sistemi</h2>
+    <p class="section-sub">Tarayıcıda doğrudan açıp test edebileceğin canlı sayfalar:</p>
+    <div class="cards-grid">
+      <a class="launch-card" href="website/index.html">
+        <span class="card-kicker">Ana Vitrin</span>
+        <h3>SOLITUDE Ajans Sitesi</h3>
+        <p>Vorher/Nachher slider, ışıklı bento kartları, paketler ve analiz formu.</p>
+        <span class="card-cta">website/index.html →</span>
+      </a>
+      <a class="launch-card" href="dist/index.html">
+        <span class="card-kicker">Canlıya Hazır Paket</span>
+        <h3>Üretim Çıktısı (dist/)</h3>
+        <p>Cloudflare Pages / Netlify'a sürükle-bırak yüklenmeye hazır paket.</p>
+        <span class="card-cta">dist/index.html →</span>
+      </a>
+      <a class="launch-card" href="brand-guidelines.html">
+        <span class="card-kicker">Görsel Rehber</span>
+        <h3>Brand Guidelines Book</h3>
+        <p>Logolar, arka plan test aracı, kopyalanabilir renkler ve tipografi.</p>
+        <span class="card-cta">brand-guidelines.html →</span>
+      </a>
+      <a class="launch-card" href="assets/export-png.html">
+        <span class="card-kicker">Görsel Araç</span>
+        <h3>Tek Tıkla PNG İndirici</h3>
+        <p>Logoları, LinkedIn/Google kapaklarını ve WhatsApp avatarını PNG indir.</p>
+        <span class="card-cta">assets/export-png.html →</span>
+      </a>
+      <a class="launch-card" href="website/demos/weber-sanitaer.html">
+        <span class="card-kicker">Demo 01 · Handwerk</span>
+        <h3>Weber Sanitär &amp; Heizung</h3>
+        <p>Gerlingen tesisat/ısıtma ustası için 24h acil hat odaklı demo.</p>
+        <span class="card-cta">Demoyu aç →</span>
+      </a>
+      <a class="launch-card" href="website/demos/osteria-vela.html">
+        <span class="card-kicker">Demo 02 · Gastronomi</span>
+        <h3>Osteria Vela (Stuttgart)</h3>
+        <p>PDF menü yerine mobil uyumlu şık restoran deneyimi.</p>
+        <span class="card-cta">Demoyu aç →</span>
+      </a>
+    </div>
+
+    <h2 class="section-title">2. Müşteri Kazanma, Baskı &amp; Resmi Şablonlar</h2>
+    <p class="section-sub">Her belge tarayıcıda düzenlenebilir ve tek tıkla temiz A4/Kartvizit PDF'e dönüşür:</p>
+    <div class="cards-grid">
+      <a class="launch-card" href="templates/website-audit-report.html">
+        <span class="card-kicker">Satış Silahı</span>
+        <h3>Website-Check PDF Raporu</h3>
+        <p>Esnafa göndereceğin kişiselleştirilmiş „Truva Atı“ denetim raporu.</p>
+        <span class="card-cta">Raporu aç →</span>
+      </a>
+      <a class="launch-card" href="templates/visitenkarte.html">
+        <span class="card-kicker">Baskı (85 × 55 mm)</span>
+        <h3>Çift Yüzlü Kartvizit</h3>
+        <p>Ön yüz Obsidian minimalist, arka yüz düzenlenebilir iletişim + QR.</p>
+        <span class="card-cta">Kartviziti aç →</span>
+      </a>
+      <a class="launch-card" href="templates/angebot-und-rechnung.html">
+        <span class="card-kicker">Finans (§ 19 UStG)</span>
+        <h3>Teklif &amp; Fatura Oluşturucu</h3>
+        <p>Otomatik Euro hesaplayan A4 Angebot ve Rechnung PDF şablonu.</p>
+        <span class="card-cta">Oluşturucuyu aç →</span>
+      </a>
+      <a class="launch-card" href="templates/projektvertrag.html">
+        <span class="card-kicker">Sözleşme</span>
+        <h3>Projektvertrag (Webdesign)</h3>
+        <p>%50 ön ödeme, 2 revizyon hakkı ve kullanım hakları şablonu.</p>
+        <span class="card-cta">Sözleşmeyi aç →</span>
+      </a>
+      <a class="launch-card" href="templates/kunden-fragebogen.html">
+        <span class="card-kicker">Onboarding</span>
+        <h3>Kunden-Briefing Formu</h3>
+        <p>Müşteri „Evet“ dediğinde 10 dakikada tüm bilgileri toplayan form.</p>
+        <span class="card-cta">Formu aç →</span>
+      </a>
+      <a class="launch-card" href="website/demos/praxis-keller.html">
+        <span class="card-kicker">Demo 03 · Sağlık</span>
+        <h3>Zahnarztpraxis Dr. Keller</h3>
+        <p>Leonberg diş kliniği için sakin, güven veren tıbbi konsept.</p>
+        <span class="card-cta">Demoyu aç →</span>
+      </a>
+    </div>
+
+    <h2 class="section-title">3. Operasyon &amp; Kurulum Dokümanları</h2>
+    <p class="section-sub">Klasörde Markdown olarak açabileceğin adım adım rehber dosyalar:</p>
+    <div class="cards-grid">
+      <a class="launch-card" href="operasyon-ve-resmiyet-kiti.md">
+        <span class="card-kicker">Resmiyet Rehberi</span>
+        <h3>operasyon-ve-resmiyet-kiti.md</h3>
+        <p>Gewerbeamt, ELSTER, Geschäftskonto ve canlıya çıkış sırası.</p>
+        <span class="card-cta">Dosyayı aç →</span>
+      </a>
+      <a class="launch-card" href="domain-ve-kurulum-rehberi.md">
+        <span class="card-kicker">Domain &amp; Mail</span>
+        <h3>domain-ve-kurulum-rehberi.md</h3>
+        <p>Boşta .de domainler, GoDaddy/IONOS/Cloudflare ve Zoho Mail DNS.</p>
+        <span class="card-cta">Dosyayı aç →</span>
+      </a>
+      <a class="launch-card" href="social-media-ve-profil-kiti.md">
+        <span class="card-kicker">Sosyal Profiller</span>
+        <h3>social-media-ve-profil-kiti.md</h3>
+        <p>Google İşletme, WhatsApp Business ve LinkedIn Almanca kopyaları.</p>
+        <span class="card-cta">Dosyayı aç →</span>
+      </a>
+    </div>
+  </div>
+
+  <script>
+    const KEY = 'solitude_launch_checks_v1';
+    let saved = {};
+    try { saved = JSON.parse(localStorage.getItem(KEY) || '{}'); } catch (_) {}
+
+    const checkboxes = document.querySelectorAll('#todoList input[type="checkbox"]');
+    const labelEl = document.getElementById('progressLabel');
+
+    function syncProgress() {
+      let done = 0;
+      checkboxes.forEach((cb) => {
+        const row = cb.closest('.todo-item');
+        if (cb.checked) {
+          done++;
+          row.classList.add('checked');
+        } else {
+          row.classList.remove('checked');
+        }
+      });
+      labelEl.textContent = `${done} / ${checkboxes.length}`;
+    }
+
+    checkboxes.forEach((cb) => {
+      const id = cb.dataset.step;
+      if (saved[id]) cb.checked = true;
+      cb.addEventListener('change', () => {
+        saved[id] = cb.checked;
+        try { localStorage.setItem(KEY, JSON.stringify(saved)); } catch (_) {}
+        syncProgress();
+      });
+    });
+
+    syncProgress();
+  </script>
+</body>
+</html>

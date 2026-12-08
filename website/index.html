@@ -1,0 +1,651 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SOLITUDE — Webdesign &amp; Digitale Präsenz für lokale Unternehmen</title>
+  <meta name="description" content="SOLITUDE modernisiert veraltete Websites für lokale Unternehmen in Gerlingen und der Region Stuttgart – schnell, mobiloptimiert und kundenstark." />
+  <meta property="og:title" content="SOLITUDE — Websites mit Charakter." />
+  <meta property="og:description" content="Moderne digitale Auftritte für lokale Unternehmen in Gerlingen &amp; Stuttgart." />
+  <meta property="og:image" content="../assets/logos/og-image.svg" />
+  <link rel="icon" type="image/svg+xml" href="../assets/logos/favicon.svg" />
+  <link rel="manifest" href="site.webmanifest" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="../assets/brand-tokens.css" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="grain-overlay" aria-hidden="true"></div>
+
+  <!-- Floating Frosted Glass Navbar -->
+  <div class="nav-wrap">
+    <nav class="navbar" id="navbar" aria-label="Hauptnavigation">
+      <a href="#top" class="brand-link">
+        <img src="../assets/logos/solitude-logo-horizontal-light.svg" alt="SOLITUDE Logo" />
+      </a>
+
+      <ul class="nav-links">
+        <li><a href="#vorher-nachher">Vorher / Nachher</a></li>
+        <li><a href="#leistungen">Leistungen</a></li>
+        <li><a href="#projekte">Konzept-Studien</a></li>
+        <li><a href="#pakete">Pakete</a></li>
+        <li><a href="#faq">FAQ</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <a href="#kontakt" class="btn btn-primary btn-sm" data-magnetic>Kostenlose Analyse</a>
+        <button class="mobile-toggle" id="mobileToggle" aria-label="Menü öffnen" aria-expanded="false">☰</button>
+      </div>
+    </nav>
+  </div>
+
+  <!-- Mobile Drawer -->
+  <div class="mobile-drawer" id="mobileDrawer">
+    <a href="#vorher-nachher">Vorher / Nachher</a>
+    <a href="#leistungen">Leistungen</a>
+    <a href="#projekte">Konzept-Studien</a>
+    <a href="#pakete">Pakete</a>
+    <a href="#faq">FAQ</a>
+    <a href="#kontakt" class="btn btn-primary" style="margin-top:8px;">Kostenlose Analyse</a>
+  </div>
+
+  <!-- ======================================================================
+       HERO (Obsidian Architectural)
+       ====================================================================== -->
+  <header class="hero section-dark" id="top">
+    <div class="hero-bg-grid" aria-hidden="true"></div>
+    <div class="hero-glow" aria-hidden="true"></div>
+
+    <div class="container">
+      <div class="hero-inner">
+        <div class="status-pill" data-reveal>
+          <span class="pulse-dot" aria-hidden="true"></span>
+          <span>GERLINGEN · REGION STUTTGART · FREIE KAPAZITÄTEN</span>
+        </div>
+
+        <h1 class="hero-title display-title" data-reveal data-delay="1">
+          Websites mit <span class="serif-accent">Charakter.</span><br />
+          Gebaut für lokale Unternehmen.
+        </h1>
+
+        <p class="hero-sub" data-reveal data-delay="2">
+          SOLITUDE verwandelt veraltete Webauftritte in schnelle, überzeugende digitale Flagships –
+          klar strukturiert, auf jedem Smartphone perfekt bedienbar und konsequent auf neue Kundenanfragen ausgerichtet.
+        </p>
+
+        <div class="hero-cta-row" data-reveal data-delay="3">
+          <a href="#kontakt" class="btn btn-primary" data-magnetic>
+            <span>Kostenlose Website-Analyse</span>
+            <span aria-hidden="true">→</span>
+          </a>
+          <a href="#vorher-nachher" class="btn btn-ghost-dark">
+            Vorher / Nachher ansehen
+          </a>
+        </div>
+
+        <div class="hero-metrics" data-reveal data-delay="4">
+          <div class="metric-cell">
+            <div class="metric-val">&lt; 0,8 s</div>
+            <div class="metric-label">TYPISCHE LADEZEIT</div>
+          </div>
+          <div class="metric-cell">
+            <div class="metric-val">100 %</div>
+            <div class="metric-label">MOBILOPTIMIERT</div>
+          </div>
+          <div class="metric-cell">
+            <div class="metric-val">DSGVO</div>
+            <div class="metric-label">SAUBERE UMSETZUNG</div>
+          </div>
+          <div class="metric-cell">
+            <div class="metric-val">Local SEO</div>
+            <div class="metric-label">GOOGLE SICHTBARKEIT</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ======================================================================
+       INTERACTIVE BEFORE / AFTER REDESIGN COMPARISON
+       ====================================================================== -->
+  <section class="section-dark section-pad" id="vorher-nachher">
+    <div class="container">
+      <div class="compare-header" data-reveal>
+        <div>
+          <span class="eyebrow"><span class="eyebrow-dot"></span> RELAUNCH-EFFEKT</span>
+          <h2 class="section-heading">Der Unterschied in 3 Sekunden.</h2>
+          <p class="section-lead">
+            Ziehen Sie den Regler nach links oder rechts und erleben Sie, wie ein veralteter Auftritt von 2011 zu einer modernen Kundenmaschine wird.
+          </p>
+        </div>
+        <div class="compare-hint">↔ Regler ziehen</div>
+      </div>
+
+      <div class="compare-frame" data-reveal data-delay="1">
+        <div class="compare-stage" id="compareStage" style="--split: 48%;">
+
+          <!-- AFTER LAYER -->
+          <div class="compare-layer layer-after" aria-label="Nachher: Moderne SOLITUDE Website">
+            <div class="mock-chrome">
+              <div class="chrome-dots"><span></span><span></span><span></span></div>
+              <div class="chrome-url url-good">🔒 https://meisterbetrieb-beispiel.de</div>
+              <span class="score-pill score-good">PageSpeed 99/100</span>
+            </div>
+            <div class="mock-modern-body">
+              <div class="modern-nav">
+                <strong style="letter-spacing: 0.08em;">WEBER SANITÄR</strong>
+                <div class="modern-nav-links">
+                  <span>Leistungen</span>
+                  <span>Badsanierung</span>
+                  <span>Notdienst</span>
+                </div>
+                <span class="modern-btn-demo">Anrufen · 24h</span>
+              </div>
+
+              <div class="modern-hero-grid">
+                <div>
+                  <span class="modern-badge">★ 4,9 Google-Bewertung · Gerlingen &amp; Stuttgart</span>
+                  <h4>Moderne Bäder &amp; effiziente Heiztechnik – termintreu umgesetzt.</h4>
+                  <p>Klare Festpreise, schnelle Rückmeldung am selben Tag und 24/7 Notdienst direkt in Ihrer Region.</p>
+                  <div class="modern-cta-group">
+                    <span class="modern-btn-demo">Beratung anfragen →</span>
+                    <span class="modern-btn-sec">Leistungen ansehen</span>
+                  </div>
+                </div>
+                <div class="modern-card-stat">
+                  <div class="modern-stat-row">
+                    <span>Mobil-Darstellung</span>
+                    <strong style="color:#6EE7B7;">Perfekt</strong>
+                  </div>
+                  <div class="modern-stat-row">
+                    <span>Anfrage-Button</span>
+                    <strong style="color:#6EE7B7;">Sofort sichtbar</strong>
+                  </div>
+                  <div class="modern-stat-row">
+                    <span>Google Maps &amp; SSL</span>
+                    <strong style="color:#6EE7B7;">Aktiv</strong>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- BEFORE LAYER -->
+          <div class="compare-layer layer-before" aria-label="Vorher: Veraltete Website von 2011">
+            <div class="mock-chrome">
+              <div class="chrome-dots"><span></span><span></span><span></span></div>
+              <div class="chrome-url url-bad">⚠ Nicht sicher · http://www.sanitaer-seite-2011.de</div>
+              <span class="score-pill score-bad">PageSpeed 34/100</span>
+            </div>
+            <div class="mock-legacy-body">
+              <div class="legacy-banner">
+                <div>
+                  <h4>Willkommen auf unserer Homepage!!!</h4>
+                  <small>Optimiert für Internet Explorer 8 (1024×768)</small>
+                </div>
+                <span style="font-size:0.75rem; background:#FEF08A; color:#000; padding:4px 8px;">Besucher: 001428</span>
+              </div>
+              <div class="legacy-marquee">+++ NEU: Jetzt auch per Fax erreichbar! +++ Baustelle vom 14.03.2013 +++</div>
+              <div class="legacy-cols">
+                <div class="legacy-sidebar">
+                  <span>Startseite</span>
+                  <span>Über Uns</span>
+                  <span>Bilder.pdf (14 MB)</span>
+                  <span>Gästebuch</span>
+                  <span>Kontakt (Anfahrt)</span>
+                </div>
+                <div class="legacy-main">
+                  <strong>Sehr geehrte Damen und Herren,</strong>
+                  <p style="margin-top:6px;">
+                    herzlich willkommen auf unserer Internetpräsenz. Auf dem Smartphone müssen Sie leider stark heranzoomen, um unsere Telefonnummer zu finden. Wir bitten um Verständnis.
+                  </p>
+                  <div class="legacy-tag">⚠ Kein SSL-Zertifikat · Auf Mobilgeräten abgeschnitten · Kein klares Angebot</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- DIVIDER + INTERACTIVE INPUT -->
+          <div class="compare-divider" aria-hidden="true">
+            <div class="compare-knob">⇄</div>
+          </div>
+          <input
+            type="range"
+            min="8"
+            max="92"
+            value="48"
+            id="compareRange"
+            class="compare-range"
+            aria-label="Vorher-Nachher-Vergleich verschieben"
+          />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================================================================
+       BENTO GRID — LEISTUNGEN
+       ====================================================================== -->
+  <section class="section-dark section-pad" id="leistungen" style="border-top: 1px solid var(--border-dark);">
+    <div class="container">
+      <div data-reveal>
+        <span class="eyebrow"><span class="eyebrow-dot"></span> LEISTUNGEN</span>
+        <h2 class="section-heading">Kein Agentur-Blabla.<br />Sondern messbare Klarheit.</h2>
+        <p class="section-lead">
+          Ihre Kunden entscheiden in wenigen Sekunden, ob sie Ihnen vertrauen oder zur Konkurrenz klicken. Genau darauf ist jedes SOLITUDE-Projekt aufgebaut.
+        </p>
+      </div>
+
+      <div class="bento-grid">
+        <article class="bento-card wide" data-reveal>
+          <div>
+            <span class="bento-code">01 / WEBDESIGN &amp; RELAUNCH</span>
+            <h3>Aus „irgendwie online“ wird Ihr bester Verkäufer.</h3>
+            <p>
+              Wir ersetzen unübersichtliche Alt-Websites durch maßgeschneiderte Auftritte mit starker Typografie, klaren Leistungsblöcken und direkten Kontaktwegen für Handy und Desktop.
+            </p>
+          </div>
+          <div class="bento-tags">
+            <span class="bento-tag">Individuelles Design</span>
+            <span class="bento-tag">Mobile-First</span>
+            <span class="bento-tag">Klare Texte</span>
+          </div>
+        </article>
+
+        <article class="bento-card narrow" data-reveal data-delay="1">
+          <div>
+            <span class="bento-code">02 / LOKALE SICHTBARKEIT</span>
+            <h3>Gefunden werden, wenn vor Ort gesucht wird.</h3>
+            <p>
+              Saubere lokale Google-Struktur, regionale Keywords und Abstimmung mit Ihrem Google Unternehmensprofil.
+            </p>
+          </div>
+          <div class="bento-tags">
+            <span class="bento-tag">Local SEO</span>
+            <span class="bento-tag">Google Maps</span>
+          </div>
+        </article>
+
+        <article class="bento-card narrow" data-reveal data-delay="1">
+          <div>
+            <span class="bento-code">03 / SPEED &amp; TECHNIK</span>
+            <h3>Lädt schneller, als der Kunde blinzelt.</h3>
+            <p>
+              Schlanker Code ohne aufgeblähte Baukästen. Inklusive HTTPS-Verschlüsselung und datensparsamer Architektur.
+            </p>
+          </div>
+          <div class="bento-tags">
+            <span class="bento-tag">SSL / HTTPS</span>
+            <span class="bento-tag">Clean Code</span>
+          </div>
+        </article>
+
+        <article class="bento-card wide" data-reveal data-delay="2">
+          <div>
+            <span class="bento-code">04 / WARTUNG &amp; BETREUUNG</span>
+            <h3>Sie kümmern sich um Ihr Geschäft. Wir um den Rest.</h3>
+            <p>
+              Neue Öffnungszeiten, ein aktuelles Teamfoto oder technische Updates? Eine kurze Nachricht genügt – wir halten Ihre Website dauerhaft aktuell, sicher und online.
+            </p>
+          </div>
+          <div class="bento-tags">
+            <span class="bento-tag">Laufende Updates</span>
+            <span class="bento-tag">Backups</span>
+            <span class="bento-tag">Direkter Ansprechpartner</span>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================================================================
+       KONZEPT-STUDIEN (Warm Alabaster Light Section)
+       ====================================================================== -->
+  <section class="section-light section-pad" id="projekte">
+    <div class="container">
+      <div data-reveal>
+        <span class="eyebrow"><span class="eyebrow-dot"></span> KONZEPT-STUDIEN &amp; DEMOS</span>
+        <h2 class="section-heading">Branchenbeispiele zum Anfassen.</h2>
+        <p class="section-lead">
+          Drei vollständige Konzept-Websites für typische lokale Betriebe rund um Gerlingen, Stuttgart und Leonberg – live im Browser testbar.
+        </p>
+      </div>
+
+      <div class="projects-grid">
+        <!-- Demo 1 -->
+        <article class="project-card" data-reveal>
+          <div class="project-thumb thumb-craft">
+            <div class="thumb-top">
+              <span>HANDWERK · GERLINGEN</span>
+              <span class="thumb-pill">0,6 s Load</span>
+            </div>
+            <div class="thumb-mockup">
+              <div class="thumb-mockup-title">Weber Sanitär &amp; Heizung</div>
+              <div class="thumb-mockup-sub">24h Notdienst · Badsanierung · Wärmepumpen</div>
+            </div>
+          </div>
+          <div class="project-body">
+            <div class="project-meta">
+              <span class="concept-badge">Konzept-Studie</span>
+              <span>Handwerksbetrieb</span>
+            </div>
+            <h3>Weber Sanitär &amp; Heizung</h3>
+            <p>Vertrauensstarker Auftritt mit direktem Notdienst-Knopf, klaren Leistungsbereichen und regionalem Fokus für Meisterbetriebe.</p>
+            <a href="demos/weber-sanitaer.html" class="project-link">Live-Demo öffnen →</a>
+          </div>
+        </article>
+
+        <!-- Demo 2 -->
+        <article class="project-card" data-reveal data-delay="1">
+          <div class="project-thumb thumb-gastro">
+            <div class="thumb-top">
+              <span>GASTRONOMIE · STUTTGART</span>
+              <span class="thumb-pill">0,7 s Load</span>
+            </div>
+            <div class="thumb-mockup">
+              <div class="thumb-mockup-title">Osteria Vela</div>
+              <div class="thumb-mockup-sub">Speisekarte · Tischreservierung · Öffnungszeiten</div>
+            </div>
+          </div>
+          <div class="project-body">
+            <div class="project-meta">
+              <span class="concept-badge">Konzept-Studie</span>
+              <span>Restaurant</span>
+            </div>
+            <h3>Osteria Vela</h3>
+            <p>Atmosphärischer Webauftritt ohne PDF-Chaos: mobile Speisekarte, sofort sichtbare Öffnungszeiten und direkte Tischreservierung.</p>
+            <a href="demos/osteria-vela.html" class="project-link">Live-Demo öffnen →</a>
+          </div>
+        </article>
+
+        <!-- Demo 3 -->
+        <article class="project-card" data-reveal data-delay="2">
+          <div class="project-thumb thumb-med">
+            <div class="thumb-top">
+              <span>PRAXIS · LEONBERG</span>
+              <span class="thumb-pill">0,5 s Load</span>
+            </div>
+            <div class="thumb-mockup">
+              <div class="thumb-mockup-title">Zahnarztpraxis Dr. Keller</div>
+              <div class="thumb-mockup-sub">Ruhiges Design · Terminanfrage · Team</div>
+            </div>
+          </div>
+          <div class="project-body">
+            <div class="project-meta">
+              <span class="concept-badge">Konzept-Studie</span>
+              <span>Gesundheitswesen</span>
+            </div>
+            <h3>Praxis Dr. Keller</h3>
+            <p>Ruhige, vertrauensbildende Patientenführung mit übersichtlichen Behandlungen, Sprechzeiten und einfacher Terminanfrage.</p>
+            <a href="demos/praxis-keller.html" class="project-link">Live-Demo öffnen →</a>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================================================================
+       TRANSPARENTE PAKETE
+       ====================================================================== -->
+  <section class="section-light section-pad" id="pakete" style="border-top: 1px solid var(--border-light);">
+    <div class="container">
+      <div data-reveal>
+        <span class="eyebrow"><span class="eyebrow-dot"></span> TRANSPARENTE PAKETE</span>
+        <h2 class="section-heading">Klare Pakete. Keine versteckten Kosten.</h2>
+        <p class="section-lead">
+          Sie wissen vor Projektstart exakt, was enthalten ist und was es kostet.
+        </p>
+      </div>
+
+      <div class="pricing-grid">
+        <!-- Starter -->
+        <article class="price-card" data-reveal>
+          <div class="price-top">
+            <span class="price-tier">Starter · Basis-Präsenz</span>
+          </div>
+          <div class="price-amount">ab 690 € <span>*</span></div>
+          <p class="price-desc">Der kompakte, professionelle Einstieg für Handwerker, Dienstleister und lokale Geschäfte.</p>
+          <ul class="price-list">
+            <li><span class="check-icon">✓</span> Moderne One-Pager-Website (alle Kerninfos auf einen Blick)</li>
+            <li><span class="check-icon">✓</span> Perfekt optimiert für Smartphone, Tablet &amp; Desktop</li>
+            <li><span class="check-icon">✓</span> Kontaktformular, Klick-zum-Anrufen &amp; Google Maps</li>
+            <li><span class="check-icon">✓</span> SSL-Zertifikat &amp; Grundstruktur für Impressum/Datenschutz</li>
+            <li><span class="check-icon">✓</span> Schnelle Umsetzung innerhalb von ca. 5–7 Werktagen</li>
+          </ul>
+          <a href="#kontakt" class="btn btn-outline-light">Starter anfragen</a>
+        </article>
+
+        <!-- Business -->
+        <article class="price-card featured" data-reveal data-delay="1">
+          <div class="price-top">
+            <span class="price-tier">Business · Komplett-Paket</span>
+            <span class="popular-badge">BELIEBT</span>
+          </div>
+          <div class="price-amount">ab 1.290 € <span>*</span></div>
+          <p class="price-desc">Für Unternehmen, die lokal sichtbar wachsen und sich klar von Wettbewerbern abheben wollen.</p>
+          <ul class="price-list">
+            <li><span class="check-icon">✓</span> Mehrseitige Website (bis zu 5 maßgeschneiderte Unterseiten)</li>
+            <li><span class="check-icon">✓</span> Individuelle Struktur &amp; verkaufsstarke deutsche Texte</li>
+            <li><span class="check-icon">✓</span> Lokale Google-SEO-Optimierung (Region &amp; Branche)</li>
+            <li><span class="check-icon">✓</span> Hilfe bei der Optimierung Ihres Google-Unternehmensprofils</li>
+            <li><span class="check-icon">✓</span> Persönliche Einweisung &amp; 30 Tage Support nach Launch</li>
+          </ul>
+          <a href="#kontakt" class="btn btn-primary" data-magnetic>Business anfragen</a>
+        </article>
+
+        <!-- Care -->
+        <article class="price-card" data-reveal data-delay="2">
+          <div class="price-top">
+            <span class="price-tier">Care &amp; Wartung (Optional)</span>
+          </div>
+          <div class="price-amount">39 € <span>/ Monat *</span></div>
+          <p class="price-desc">Rundum-sorglos-Betreuung nach dem Launch – jederzeit flexibel monatlich kündbar.</p>
+          <ul class="price-list">
+            <li><span class="check-icon">✓</span> Zuverlässiges Hosting- &amp; Domain-Management</li>
+            <li><span class="check-icon">✓</span> Laufende Sicherheitsupdates &amp; automatische Backups</li>
+            <li><span class="check-icon">✓</span> Kleinere Text-, Preis- oder Bildänderungen inklusive</li>
+            <li><span class="check-icon">✓</span> Direkter Support per E-Mail oder Telefon</li>
+          </ul>
+          <a href="#kontakt" class="btn btn-dark-solid">Mehr erfahren</a>
+        </article>
+      </div>
+
+      <p class="legal-price-note">
+        * Alle angegebenen Preise sind Endpreise. Gemäß § 19 UStG (Kleinunternehmerregelung) wird keine Umsatzsteuer ausgewiesen.
+      </p>
+    </div>
+  </section>
+
+  <!-- ======================================================================
+       PROCESS
+       ====================================================================== -->
+  <section class="section-dark section-pad" id="prozess">
+    <div class="container">
+      <div data-reveal>
+        <span class="eyebrow"><span class="eyebrow-dot"></span> ABLAUF</span>
+        <h2 class="section-heading">In 4 klaren Schritten zur neuen Website.</h2>
+      </div>
+
+      <div class="process-grid">
+        <div class="process-step" data-reveal>
+          <span class="step-num">01 / ANALYSE</span>
+          <h3>Kurzer Check</h3>
+          <p>Wir prüfen Ihre aktuelle Seite (oder Branche) und zeigen konkret, wo heute Kunden verloren gehen.</p>
+        </div>
+        <div class="process-step" data-reveal data-delay="1">
+          <span class="step-num">02 / ENTWURF</span>
+          <h3>Erster Eindruck</h3>
+          <p>Sie sehen frühzeitig ein klares Design-Konzept für Ihren Betrieb – noch bevor es ins Detail geht.</p>
+        </div>
+        <div class="process-step" data-reveal data-delay="2">
+          <span class="step-num">03 / UMSETZUNG</span>
+          <h3>Feinschliff</h3>
+          <p>Wir bauen die komplette Website schnell, mobiloptimiert und sauber strukturiert nach Ihren Wünschen.</p>
+        </div>
+        <div class="process-step" data-reveal data-delay="3">
+          <span class="step-num">04 / GO-LIVE</span>
+          <h3>Start &amp; Betreuung</h3>
+          <p>Veröffentlichung mit SSL, Domain-Anbindung und auf Wunsch laufender Betreuung durch SOLITUDE.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================================================================
+       FAQ
+       ====================================================================== -->
+  <section class="section-light section-pad" id="faq">
+    <div class="container">
+      <div data-reveal>
+        <span class="eyebrow"><span class="eyebrow-dot"></span> HÄUFIGE FRAGEN</span>
+        <h2 class="section-heading">Kurz &amp; ehrlich beantwortet.</h2>
+      </div>
+
+      <div class="faq-wrap" data-reveal>
+        <div class="faq-item">
+          <button class="faq-trigger" type="button">
+            <span>Wie lange dauert die Erstellung einer neuen Website?</span>
+            <span class="faq-plus">+</span>
+          </button>
+          <div class="faq-panel">
+            <p>Ein Starter One-Pager ist in der Regel innerhalb von 5 bis 7 Werktagen einsatzbereit, ein Business-Paket dauert etwa 2 bis 3 Wochen – abhängig davon, wie schnell Fotos und Infos vorliegen.</p>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-trigger" type="button">
+            <span>Ich habe schon eine Domain – bleibt meine Adresse erhalten?</span>
+            <span class="faq-plus">+</span>
+          </button>
+          <div class="faq-panel">
+            <p>Ja, selbstverständlich. Ihre bestehende .de-Domain und Ihre gewohnten E-Mail-Adressen bleiben vollständig erhalten und werden sauber auf den neuen Auftritt umgestellt.</p>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-trigger" type="button">
+            <span>Muss ich selbst Texte schreiben oder Technik verstehen?</span>
+            <span class="faq-plus">+</span>
+          </button>
+          <div class="faq-panel">
+            <p>Nein. Ein kurzes Gespräch von 15 Minuten reicht uns meistens aus. Wir strukturieren die Inhalte so, dass Ihre Kunden sofort verstehen, warum sie bei Ihnen anfragen sollten.</p>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-trigger" type="button">
+            <span>Was ist mit Impressum und Datenschutz (DSGVO)?</span>
+            <span class="faq-plus">+</span>
+          </button>
+          <div class="faq-panel">
+            <p>Wir legen großen Wert auf datensparsame Technik ohne unnötige Tracking-Cookies und binden die erforderlichen Pflichtseiten sauber in Ihre Website ein (ersetzt jedoch keine individuelle Rechtsberatung).</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================================================================
+       KONTAKT / FREE ANALYSIS
+       ====================================================================== -->
+  <section class="section-dark section-pad" id="kontakt">
+    <div class="container">
+      <div class="contact-grid">
+        <div data-reveal>
+          <span class="eyebrow"><span class="eyebrow-dot"></span> KONTAKT</span>
+          <h2 class="section-heading">Unverbindliche Website-Analyse anfragen.</h2>
+          <p class="section-lead">
+            Schicken Sie uns einfach Ihre aktuelle Webadresse – wir zeigen Ihnen kostenlos und konkret, wie Ihr moderner Auftritt aussehen kann.
+          </p>
+
+          <div class="contact-meta">
+            <div class="contact-pill">
+              <strong>E-Mail</strong>
+              <span>kontakt@bysolitude.de</span>
+            </div>
+            <div class="contact-pill">
+              <strong>Region</strong>
+              <span>Gerlingen · Stuttgart · Leonberg · Ditzingen</span>
+            </div>
+            <div class="contact-pill">
+              <strong>Antwort</strong>
+              <span>In der Regel innerhalb von 24 Stunden</span>
+            </div>
+          </div>
+        </div>
+
+        <form class="contact-form" id="analysisForm" data-reveal data-delay="1">
+          <div class="form-row-2">
+            <div class="field">
+              <label for="f-name">Ihr Name *</label>
+              <input id="f-name" name="name" type="text" placeholder="Max Mustermann" required />
+            </div>
+            <div class="field">
+              <label for="f-company">Unternehmen</label>
+              <input id="f-company" name="company" type="text" placeholder="Musterbetrieb GmbH" />
+            </div>
+          </div>
+
+          <div class="form-row-2">
+            <div class="field">
+              <label for="f-email">E-Mail oder Telefon *</label>
+              <input id="f-email" name="email" type="text" placeholder="info@firma.de" required />
+            </div>
+            <div class="field">
+              <label for="f-website">Aktuelle Website (falls vorhanden)</label>
+              <input id="f-website" name="website" type="text" placeholder="www.ihre-website.de" />
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="f-msg">Wobei können wir helfen?</label>
+            <textarea id="f-msg" name="message" rows="4" placeholder="Kurze Info zu Ihrem Betrieb oder Wunschpaket..."></textarea>
+          </div>
+
+          <div class="form-feedback" id="formFeedback"></div>
+
+          <div style="display:flex; flex-wrap:wrap; gap:12px; align-items:center;">
+            <button type="submit" class="btn btn-primary" data-magnetic>Kostenlose Analyse anfordern</button>
+            <a id="mailtoFallback" href="mailto:kontakt@bysolitude.de" class="btn btn-ghost-dark" style="display:none;">
+              Per E-Mail absenden →
+            </a>
+          </div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================================================================
+       FOOTER
+       ====================================================================== -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <a href="#top" class="brand-link">
+          <img src="../assets/logos/solitude-logo-horizontal-light.svg" alt="SOLITUDE" style="height:24px;" />
+        </a>
+
+        <div class="footer-links">
+          <a href="#leistungen">Leistungen</a>
+          <a href="#projekte">Konzept-Studien</a>
+          <a href="#pakete">Pakete</a>
+          <a href="../brand-guidelines.html">Brand Guidelines</a>
+          <a href="impressum.html">Impressum</a>
+          <a href="datenschutz.html">Datenschutz</a>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© 2026 SOLITUDE — Webdesign &amp; Digitale Präsenz</span>
+        <span>GERLINGEN · STUTTGART · KONTAKT@BYSOLITUDE.DE</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

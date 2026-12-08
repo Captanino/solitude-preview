@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SOLITUDE — Website-Check Report (A4 Print)</title>
+  <link rel="icon" type="image/svg+xml" href="../assets/logos/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../assets/brand-tokens.css" />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: var(--font-body);
+      background: #E7E4DC;
+      color: var(--text-dark);
+      padding: 28px 16px 64px;
+      line-height: 1.55;
+    }
+    .toolbar {
+      max-width: 210mm;
+      margin: 0 auto 20px;
+      background: var(--bg-dark);
+      color: #FFFFFF;
+      padding: 14px 20px;
+      border-radius: 14px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+    .toolbar p { font-size: 0.84rem; color: #D1D5DB; }
+    .btn-group { display: flex; gap: 8px; flex-wrap: wrap; }
+    .btn {
+      padding: 8px 15px;
+      border-radius: 999px;
+      border: 1px solid rgba(255,255,255,0.18);
+      background: transparent;
+      color: #FFFFFF;
+      font-family: var(--font-display);
+      font-weight: 600;
+      font-size: 0.82rem;
+      cursor: pointer;
+      text-decoration: none;
+    }
+    .btn-primary { background: var(--accent); border-color: var(--accent); }
+
+    .a4-page {
+      width: min(210mm, 100%);
+      min-height: 297mm;
+      margin: 0 auto;
+      background: #FFFFFF;
+      padding: 18mm;
+      box-shadow: 0 24px 60px -20px rgba(10, 11, 14, 0.28);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 16px;
+      border-bottom: 2px solid #0A0B0E;
+    }
+    .doc-tag {
+      font-family: var(--font-mono);
+      font-size: 8pt;
+      background: #0A0B0E;
+      color: #F6F5F1;
+      padding: 5px 11px;
+      border-radius: 999px;
+      letter-spacing: 0.08em;
+    }
+    .target-banner {
+      margin-top: 22px;
+      background: #F6F5F1;
+      border: 1px solid rgba(10,11,14,0.1);
+      border-radius: 12px;
+      padding: 16px 20px;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .target-banner h1 {
+      font-family: var(--font-display);
+      font-size: 16pt;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+    .target-meta {
+      font-family: var(--font-mono);
+      font-size: 8.5pt;
+      color: #525866;
+      text-align: right;
+    }
+    .score-grid {
+      margin-top: 20px;
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+    .score-card {
+      border: 1px solid #E5E7EB;
+      border-radius: 10px;
+      padding: 14px 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+    .score-card strong { font-family: var(--font-display); font-size: 10pt; display: block; }
+    .score-card small { font-size: 8.5pt; color: #525866; }
+
+    .status-pill {
+      border: none;
+      padding: 5px 11px;
+      border-radius: 999px;
+      font-family: var(--font-mono);
+      font-size: 8pt;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .status-kritisch { background: #FEE2E2; color: #991B1B; }
+    .status-ausbau { background: #FEF3C7; color: #92400E; }
+    .status-gut { background: #D1FAE5; color: #065F46; }
+
+    .findings { margin-top: 22px; }
+    .findings h2 {
+      font-family: var(--font-display);
+      font-size: 12pt;
+      margin-bottom: 10px;
+    }
+    .finding-item {
+      border-left: 3px solid #2563EB;
+      padding: 8px 14px;
+      margin-bottom: 10px;
+      background: #FAFAFA;
+      font-size: 9.5pt;
+    }
+    .proposal-box {
+      margin-top: 18px;
+      background: #0A0B0E;
+      color: #F6F5F1;
+      border-radius: 12px;
+      padding: 18px 20px;
+    }
+    .proposal-box h2 {
+      font-family: var(--font-display);
+      font-size: 11.5pt;
+      color: #93C5FD;
+      margin-bottom: 6px;
+    }
+    .proposal-box p { font-size: 9.5pt; color: #E5E7EB; }
+
+    .footer {
+      margin-top: 24px;
+      padding-top: 12px;
+      border-top: 1px solid #D1D5DB;
+      display: flex;
+      justify-content: space-between;
+      font-family: var(--font-mono);
+      font-size: 7.8pt;
+      color: #525866;
+    }
+    [contenteditable="true"]:hover {
+      outline: 1px dashed rgba(37, 99, 235, 0.55);
+      border-radius: 3px;
+    }
+    @media print {
+      body { background: #FFFFFF; padding: 0; }
+      .toolbar { display: none !important; }
+      .a4-page { box-shadow: none; width: 100%; min-height: auto; padding: 14mm; }
+    }
+  </style>
+</head>
+<body>
+  <div class="toolbar">
+    <div>
+      <strong>SOLITUDE Website-Check („Truva Atı“ PDF Raporu)</strong>
+      <p>Alanlara tıklayarak düzenleyin; durum rozetlerine (Kritisch / Ausbaufähig / Gut) tıklayarak rengi değiştirin.</p>
+    </div>
+    <div class="btn-group">
+      <a href="../START-HIER.html" class="btn">← Kontrol Merkezi</a>
+      <button class="btn btn-primary" type="button" onclick="window.print()">Als PDF drucken</button>
+    </div>
+  </div>
+
+  <main class="a4-page">
+    <div>
+      <header class="header">
+        <img src="../assets/logos/solitude-logo-horizontal-dark.svg" alt="SOLITUDE" style="height:28px;" />
+        <span class="doc-tag">KOSTENLOSER WEBSITE-CHECK</span>
+      </header>
+
+      <section class="target-banner">
+        <div>
+          <span style="font-family:var(--font-mono); font-size:7.5pt; color:#2563EB;">ERSTELLT FÜR</span>
+          <h1 contenteditable="true">[Firmenname des Betriebs]</h1>
+          <p style="font-size:9.2pt; color:#525866;" contenteditable="true">Geprüfte URL: https://www.beispiel-betrieb.de</p>
+        </div>
+        <div class="target-meta" contenteditable="true">
+          Datum: 08.12.2026<br />
+          Region: Gerlingen / Stuttgart<br />
+          Erstellt von: SOLITUDE
+        </div>
+      </section>
+
+      <section class="score-grid">
+        <div class="score-card">
+          <div>
+            <strong>1. Smartphone-Darstellung</strong>
+            <small contenteditable="true">Lesbarkeit &amp; Bedienung auf Mobilgeräten</small>
+          </div>
+          <button type="button" class="status-pill status-kritisch" data-cycle>Kritisch</button>
+        </div>
+
+        <div class="score-card">
+          <div>
+            <strong>2. Sicherheit (SSL / HTTPS)</strong>
+            <small contenteditable="true">Vertrauenssignal im Browser</small>
+          </div>
+          <button type="button" class="status-pill status-kritisch" data-cycle>Kritisch</button>
+        </div>
+
+        <div class="score-card">
+          <div>
+            <strong>3. Ladezeit &amp; Technik</strong>
+            <small contenteditable="true">Geschwindigkeit beim ersten Aufruf</small>
+          </div>
+          <button type="button" class="status-pill status-ausbau" data-cycle>Ausbaufähig</button>
+        </div>
+
+        <div class="score-card">
+          <div>
+            <strong>4. Lokale Google-Sichtbarkeit</strong>
+            <small contenteditable="true">Auffindbarkeit in der Region</small>
+          </div>
+          <button type="button" class="status-pill status-ausbau" data-cycle>Ausbaufähig</button>
+        </div>
+      </section>
+
+      <section class="findings">
+        <h2>3 konkrete Beobachtungen auf Ihrer aktuellen Website</h2>
+        <div class="finding-item" contenteditable="true">
+          <strong>Mobil-Ansicht &amp; Telefonnummer:</strong> Auf dem Smartphone muss man stark heranzoomen. Ihre Telefonnummer ist nicht direkt mit einem Fingerdruck anrufbar – genau dort springen eilige Kunden ab.
+        </div>
+        <div class="finding-item" contenteditable="true">
+          <strong>Vertrauen &amp; Sicherheit:</strong> Browser zeigen aktuell Warnhinweise oder eine veraltete Struktur von vor über 10 Jahren. Das spiegelt die echte Qualität Ihres Betriebs nicht wider.
+        </div>
+        <div class="finding-item" contenteditable="true">
+          <strong>Klare Angebotsführung:</strong> Besucher suchen innerhalb von 5 Sekunden eine Antwort auf „Was bieten Sie an, wo sind Sie tätig und wie erreiche ich Sie?“.
+        </div>
+      </section>
+
+      <section class="proposal-box" contenteditable="true">
+        <h2>Unser konkreter Vorschlag für [Firmenname]</h2>
+        <p>
+          Wir haben für Ihren Betrieb bereits einen ersten modernen Entwurf vorbereitet (siehe Anhang / Live-Link). Mit dem <strong>SOLITUDE Starter- oder Business-Paket</strong> geht Ihre neue, mobiloptimierte Website in 5–10 Werktagen online – ohne dass Sie selbst Texte schreiben oder sich um Technik kümmern müssen.
+        </p>
+      </section>
+    </div>
+
+    <footer class="footer" contenteditable="true">
+      <span>SOLITUDE · Webdesign &amp; Digitale Präsenz · 70839 Gerlingen</span>
+      <span>kontakt@bysolitude.de · https://bysolitude.de</span>
+    </footer>
+  </main>
+
+  <script>
+    const STATES = [
+      { cls: 'status-kritisch', label: 'Kritisch' },
+      { cls: 'status-ausbau', label: 'Ausbaufähig' },
+      { cls: 'status-gut', label: 'Gut' }
+    ];
+    document.querySelectorAll('[data-cycle]').forEach((btn) => {
+      let idx = btn.classList.contains('status-ausbau') ? 1 : 0;
+      btn.addEventListener('click', () => {
+        idx = (idx + 1) % STATES.length;
+        btn.className = 'status-pill ' + STATES[idx].cls;
+        btn.textContent = STATES[idx].label;
+      });
+    });
+  </script>
+</body>
+</html>

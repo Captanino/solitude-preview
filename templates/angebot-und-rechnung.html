@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SOLITUDE — Angebot &amp; Rechnung Generator (A4)</title>
+  <link rel="icon" type="image/svg+xml" href="../assets/logos/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../assets/brand-tokens.css" />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: var(--font-body);
+      background: #E7E4DC;
+      color: var(--text-dark);
+      padding: 28px 16px 64px;
+      line-height: 1.5;
+    }
+    .toolbar {
+      max-width: 210mm;
+      margin: 0 auto 22px;
+      background: var(--bg-dark);
+      color: #FFFFFF;
+      padding: 14px 20px;
+      border-radius: 14px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+    .btn-group { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    .btn {
+      padding: 8px 14px;
+      border-radius: 999px;
+      border: 1px solid rgba(255,255,255,0.18);
+      background: transparent;
+      color: #FFFFFF;
+      font-family: var(--font-display);
+      font-weight: 600;
+      font-size: 0.82rem;
+      cursor: pointer;
+      text-decoration: none;
+    }
+    .btn.active { background: #FFFFFF; color: #0A0B0E; border-color: #FFFFFF; }
+    .btn-primary { background: var(--accent); border-color: var(--accent); }
+
+    /* A4 Sheet */
+    .a4-page {
+      width: min(210mm, 100%);
+      min-height: 297mm;
+      margin: 0 auto;
+      background: #FFFFFF;
+      padding: 20mm 18mm;
+      box-shadow: 0 24px 60px -20px rgba(10, 11, 14, 0.28);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .doc-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      padding-bottom: 18px;
+      border-bottom: 2px solid #0A0B0E;
+    }
+    .sender-small {
+      font-family: var(--font-mono);
+      font-size: 7.8pt;
+      color: #525866;
+      text-align: right;
+      line-height: 1.55;
+    }
+    .meta-row {
+      margin-top: 28px;
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 24px;
+    }
+    .recipient-box {
+      font-size: 10pt;
+      line-height: 1.6;
+    }
+    .recipient-tag {
+      font-family: var(--font-mono);
+      font-size: 7pt;
+      color: #525866;
+      border-bottom: 1px solid #D1D5DB;
+      padding-bottom: 4px;
+      margin-bottom: 8px;
+      display: inline-block;
+    }
+    .doc-meta-box {
+      background: #F6F5F1;
+      border-radius: 10px;
+      padding: 14px 16px;
+      font-size: 9pt;
+    }
+    .doc-meta-line {
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 3px 0;
+    }
+    .doc-title {
+      margin-top: 30px;
+      font-family: var(--font-display);
+      font-size: 20pt;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+    .intro-text {
+      margin-top: 8px;
+      font-size: 9.8pt;
+      color: #374151;
+    }
+    table.items-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 22px;
+      font-size: 9.5pt;
+    }
+    table.items-table th {
+      text-align: left;
+      font-family: var(--font-mono);
+      font-size: 7.6pt;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: #525866;
+      padding: 10px 8px;
+      border-bottom: 1.5px solid #0A0B0E;
+    }
+    table.items-table td {
+      padding: 12px 8px;
+      border-bottom: 1px solid #E5E7EB;
+      vertical-align: top;
+    }
+    .num-col { text-align: right !important; white-space: nowrap; }
+    .row-del {
+      border: none;
+      background: #FEE2E2;
+      color: #991B1B;
+      width: 22px;
+      height: 22px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-weight: 700;
+    }
+    .add-row-bar { margin-top: 10px; }
+    .btn-add {
+      border: 1px dashed #2563EB;
+      background: rgba(37, 99, 235, 0.06);
+      color: #1D4ED8;
+      padding: 6px 12px;
+      border-radius: 8px;
+      font-size: 8.5pt;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .totals-box {
+      margin-top: 20px;
+      margin-left: auto;
+      width: min(300px, 100%);
+      border-top: 2px solid #0A0B0E;
+      padding-top: 12px;
+    }
+    .total-line {
+      display: flex;
+      justify-content: space-between;
+      font-family: var(--font-display);
+      font-size: 13pt;
+      font-weight: 800;
+    }
+    .klein-note {
+      margin-top: 8px;
+      font-family: var(--font-mono);
+      font-size: 7.5pt;
+      color: #525866;
+    }
+    .payment-terms {
+      margin-top: 24px;
+      font-size: 9.2pt;
+      color: #374151;
+      background: #F6F5F1;
+      padding: 14px 16px;
+      border-radius: 10px;
+    }
+    .doc-footer {
+      margin-top: 32px;
+      padding-top: 12px;
+      border-top: 1px solid #D1D5DB;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      font-family: var(--font-mono);
+      font-size: 7.2pt;
+      color: #525866;
+    }
+    [contenteditable="true"]:hover {
+      outline: 1px dashed rgba(37, 99, 235, 0.55);
+      border-radius: 3px;
+    }
+    input.price-input, input.qty-input {
+      width: 72px;
+      text-align: right;
+      border: 1px solid #E5E7EB;
+      border-radius: 4px;
+      padding: 3px 6px;
+      font-family: var(--font-mono);
+      font-size: 9pt;
+    }
+    input.qty-input { width: 48px; }
+
+    @media print {
+      body { background: #FFFFFF; padding: 0; }
+      .toolbar, .add-row-bar, .no-print { display: none !important; }
+      .a4-page { box-shadow: none; width: 100%; min-height: auto; padding: 14mm; }
+      input.price-input, input.qty-input { border: none; padding: 0; background: transparent; }
+    }
+  </style>
+</head>
+<body>
+  <div class="toolbar">
+    <div class="btn-group">
+      <button class="btn active" id="modeAngebot" type="button">Angebot</button>
+      <button class="btn" id="modeRechnung" type="button">Rechnung</button>
+    </div>
+    <div class="btn-group">
+      <a href="../brand-guidelines.html" class="btn">← Brand Book</a>
+      <button class="btn btn-primary" type="button" onclick="window.print()">Als PDF drucken</button>
+    </div>
+  </div>
+
+  <main class="a4-page">
+    <div>
+      <header class="doc-header">
+        <img src="../assets/logos/solitude-logo-horizontal-dark.svg" alt="SOLITUDE" style="height:30px;" />
+        <div class="sender-small" contenteditable="true">
+          SOLITUDE · Webdesign &amp; Digitale Präsenz<br />
+          Inh. [Vorname Nachname] · [Straße Hausnummer]<br />
+          70839 Gerlingen · kontakt@bysolitude.de
+        </div>
+      </header>
+
+      <section class="meta-row">
+        <div class="recipient-box">
+          <span class="recipient-tag">SOLITUDE · [Straße] · 70839 Gerlingen</span>
+          <div contenteditable="true">
+            <strong>[Firmenname des Kunden]</strong><br />
+            z. Hd. [Ansprechpartner]<br />
+            [Kundenstraße Hausnummer]<br />
+            [PLZ Ort]
+          </div>
+        </div>
+
+        <div class="doc-meta-box">
+          <div class="doc-meta-line">
+            <span id="numLabel">Angebots-Nr.:</span>
+            <strong id="docNum" contenteditable="true">ANG-2026-001</strong>
+          </div>
+          <div class="doc-meta-line">
+            <span>Datum:</span>
+            <strong id="docDate" contenteditable="true">08.12.2026</strong>
+          </div>
+          <div class="doc-meta-line">
+            <span id="extraLabel">Gültig bis:</span>
+            <strong id="extraVal" contenteditable="true">22.12.2026</strong>
+          </div>
+        </div>
+      </section>
+
+      <h1 class="doc-title" id="docTitle">ANGEBOT</h1>
+      <p class="intro-text" id="introText" contenteditable="true">
+        Vielen Dank für das freundliche Gespräch. Gerne unterbreiten wir Ihnen folgendes transparentes Angebot für Ihren modernen Webauftritt:
+      </p>
+
+      <table class="items-table">
+        <thead>
+          <tr>
+            <th style="width:46%;">Leistung</th>
+            <th class="num-col" style="width:12%;">Menge</th>
+            <th class="num-col" style="width:18%;">Einzelpreis</th>
+            <th class="num-col" style="width:18%;">Gesamt</th>
+            <th class="no-print" style="width:6%;"></th>
+          </tr>
+        </thead>
+        <tbody id="itemsBody">
+          <tr>
+            <td contenteditable="true"><strong>Starter-Paket: Moderne One-Pager Website</strong><br /><small>Konzeption, responsives Design, Kontaktformular, SSL &amp; Grund-SEO</small></td>
+            <td class="num-col"><input class="qty-input" type="number" min="1" value="1" /></td>
+            <td class="num-col"><input class="price-input" type="number" min="0" step="10" value="690" /> €</td>
+            <td class="num-col line-total">690,00 €</td>
+            <td class="no-print"><button class="row-del" type="button" title="Zeile entfernen">×</button></td>
+          </tr>
+          <tr>
+            <td contenteditable="true"><strong>Google Unternehmensprofil Optimierung</strong><br /><small>Abstimmung der Öffnungszeiten, Kategorien &amp; lokalen Keywords</small></td>
+            <td class="num-col"><input class="qty-input" type="number" min="1" value="1" /></td>
+            <td class="num-col"><input class="price-input" type="number" min="0" step="10" value="150" /> €</td>
+            <td class="num-col line-total">150,00 €</td>
+            <td class="no-print"><button class="row-del" type="button" title="Zeile entfernen">×</button></td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="add-row-bar">
+        <button class="btn-add" id="addRowBtn" type="button">+ Position hinzufügen</button>
+      </div>
+
+      <div class="totals-box">
+        <div class="total-line">
+          <span>Gesamtbetrag</span>
+          <span id="grandTotal">840,00 €</span>
+        </div>
+        <p class="klein-note">
+          Gemäß § 19 UStG wird keine Umsatzsteuer berechnet und ausgewiesen (Kleinunternehmerregelung).
+        </p>
+      </div>
+
+      <div class="payment-terms" id="termsBox" contenteditable="true">
+        <strong>Zahlungsbedingungen &amp; Ablauf:</strong> 50 % Anzahlung bei Auftragserteilung, 50 % nach Fertigstellung und Abnahme vor Go-Live. Leistungszeitraum nach Absprache.
+      </div>
+    </div>
+
+    <footer class="doc-footer" contenteditable="true">
+      <div>
+        <strong>SOLITUDE</strong><br />
+        Inh. [Vorname Nachname]<br />
+        [Straße], 70839 Gerlingen
+      </div>
+      <div>
+        <strong>Kontakt</strong><br />
+        kontakt@bysolitude.de<br />
+        https://bysolitude.de
+      </div>
+      <div>
+        <strong>Bankverbindung</strong><br />
+        IBAN: [DE00 0000 0000 0000 0000 00]<br />
+        Steuernummer: [Nach Erhalt eintragen]
+      </div>
+    </footer>
+  </main>
+
+  <script>
+    const tbody = document.getElementById('itemsBody');
+    const grandTotalEl = document.getElementById('grandTotal');
+    const addRowBtn = document.getElementById('addRowBtn');
+    const modeAngebot = document.getElementById('modeAngebot');
+    const modeRechnung = document.getElementById('modeRechnung');
+
+    function formatEur(num) {
+      return num.toLocaleString('de-DE', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' €';
+    }
+
+    function recalc() {
+      let sum = 0;
+      tbody.querySelectorAll('tr').forEach((tr) => {
+        const qty = Number(tr.querySelector('.qty-input')?.value || 0);
+        const price = Number(tr.querySelector('.price-input')?.value || 0);
+        const line = qty * price;
+        sum += line;
+        const cell = tr.querySelector('.line-total');
+        if (cell) cell.textContent = formatEur(line);
+      });
+      grandTotalEl.textContent = formatEur(sum);
+    }
+
+    tbody.addEventListener('input', recalc);
+    tbody.addEventListener('click', (e) => {
+      if (e.target.classList.contains('row-del') && tbody.querySelectorAll('tr').length > 1) {
+        e.target.closest('tr').remove();
+        recalc();
+      }
+    });
+
+    addRowBtn.addEventListener('click', () => {
+      const tr = document.createElement('tr');
+      tr.innerHTML = `
+        <td contenteditable="true"><strong>Neue Position</strong><br /><small>Beschreibung der Leistung</small></td>
+        <td class="num-col"><input class="qty-input" type="number" min="1" value="1" /></td>
+        <td class="num-col"><input class="price-input" type="number" min="0" step="10" value="100" /> €</td>
+        <td class="num-col line-total">100,00 €</td>
+        <td class="no-print"><button class="row-del" type="button" title="Zeile entfernen">×</button></td>
+      `;
+      tbody.appendChild(tr);
+      recalc();
+    });
+
+    function setMode(isInvoice) {
+      modeAngebot.classList.toggle('active', !isInvoice);
+      modeRechnung.classList.toggle('active', isInvoice);
+      document.getElementById('docTitle').textContent = isInvoice ? 'RECHNUNG' : 'ANGEBOT';
+      document.getElementById('numLabel').textContent = isInvoice ? 'Rechnungs-Nr.:' : 'Angebots-Nr.:';
+      document.getElementById('docNum').textContent = isInvoice ? 'RE-2026-001' : 'ANG-2026-001';
+      document.getElementById('extraLabel').textContent = isInvoice ? 'Leistungsdatum:' : 'Gültig bis:';
+      document.getElementById('introText').textContent = isInvoice
+        ? 'Für die vereinbarten Webdesign-Leistungen erlauben wir uns, folgenden Betrag in Rechnung zu stellen:'
+        : 'Vielen Dank für das freundliche Gespräch. Gerne unterbreiten wir Ihnen folgendes transparentes Angebot für Ihren modernen Webauftritt:';
+      document.getElementById('termsBox').innerHTML = isInvoice
+        ? '<strong>Zahlungshinweis:</strong> Bitte überweisen Sie den Gesamtbetrag innerhalb von 14 Tagen unter Angabe der Rechnungsnummer auf das unten genannte Konto.'
+        : '<strong>Zahlungsbedingungen &amp; Ablauf:</strong> 50 % Anzahlung bei Auftragserteilung, 50 % nach Fertigstellung und Abnahme vor Go-Live. Leistungszeitraum nach Absprache.';
+    }
+
+    modeAngebot.addEventListener('click', () => setMode(false));
+    modeRechnung.addEventListener('click', () => setMode(true));
+    recalc();
+  </script>
+</body>
+</html>

@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SOLITUDE — Projektvertrag &amp; Auftragsbestätigung (A4)</title>
+  <link rel="icon" type="image/svg+xml" href="../assets/logos/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../assets/brand-tokens.css" />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: var(--font-body);
+      background: #E7E4DC;
+      color: var(--text-dark);
+      padding: 28px 16px 64px;
+      line-height: 1.5;
+    }
+    .toolbar {
+      max-width: 210mm;
+      margin: 0 auto 14px;
+      background: var(--bg-dark);
+      color: #FFFFFF;
+      padding: 14px 20px;
+      border-radius: 14px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+    .notice {
+      max-width: 210mm;
+      margin: 0 auto 20px;
+      background: #FEF3C7;
+      border: 1px solid #F59E0B;
+      color: #78350F;
+      padding: 12px 16px;
+      border-radius: 10px;
+      font-size: 0.86rem;
+    }
+    .btn-group { display: flex; gap: 8px; }
+    .btn {
+      padding: 8px 15px;
+      border-radius: 999px;
+      border: 1px solid rgba(255,255,255,0.18);
+      background: transparent;
+      color: #FFFFFF;
+      font-family: var(--font-display);
+      font-weight: 600;
+      font-size: 0.82rem;
+      cursor: pointer;
+      text-decoration: none;
+    }
+    .btn-primary { background: var(--accent); border-color: var(--accent); }
+
+    .a4-page {
+      width: min(210mm, 100%);
+      min-height: 297mm;
+      margin: 0 auto;
+      background: #FFFFFF;
+      padding: 18mm;
+      box-shadow: 0 24px 60px -20px rgba(10, 11, 14, 0.28);
+      font-size: 9.4pt;
+    }
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 14px;
+      border-bottom: 2px solid #0A0B0E;
+    }
+    h1 {
+      margin-top: 20px;
+      font-family: var(--font-display);
+      font-size: 17pt;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+    .parties {
+      margin-top: 16px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      background: #F6F5F1;
+      padding: 14px 16px;
+      border-radius: 10px;
+    }
+    .clause { margin-top: 14px; }
+    .clause h2 {
+      font-family: var(--font-display);
+      font-size: 10.2pt;
+      margin-bottom: 4px;
+    }
+    .clause p { color: #27272A; }
+    .sign-grid {
+      margin-top: 34px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 32px;
+    }
+    .sign-line {
+      border-top: 1px solid #0A0B0E;
+      padding-top: 6px;
+      margin-top: 36px;
+      font-family: var(--font-mono);
+      font-size: 8pt;
+      color: #525866;
+    }
+    [contenteditable="true"]:hover {
+      outline: 1px dashed rgba(37, 99, 235, 0.55);
+      border-radius: 3px;
+    }
+    @media print {
+      body { background: #FFFFFF; padding: 0; }
+      .toolbar, .notice { display: none !important; }
+      .a4-page { box-shadow: none; width: 100%; min-height: auto; padding: 14mm; }
+    }
+  </style>
+</head>
+<body>
+  <div class="toolbar">
+    <strong>SOLITUDE — Projektvertrag &amp; Auftragsbestätigung</strong>
+    <div class="btn-group">
+      <a href="../START-HIER.html" class="btn">← Kontrol Merkezi</a>
+      <button class="btn btn-primary" type="button" onclick="window.print()">Als PDF drucken</button>
+    </div>
+  </div>
+
+  <div class="notice">
+    <strong>Önemli Hukuki Not:</strong> Strukturierte Mustervorlage für kleine Webdesign-Projekte – ersetzt keine individuelle Rechtsberatung. İş başlamadan önce müşteri bilgilerini, paketi ve toplam tutarı tıklayarak düzenleyin.
+  </div>
+
+  <main class="a4-page">
+    <header class="header">
+      <img src="../assets/logos/solitude-logo-horizontal-dark.svg" alt="SOLITUDE" style="height:26px;" />
+      <span style="font-family:var(--font-mono); font-size:8pt; color:#525866;" contenteditable="true">Auftrags-Nr.: VER-2026-001</span>
+    </header>
+
+    <h1>Auftragsbestätigung &amp; Projektvertrag (Webdesign)</h1>
+
+    <section class="parties">
+      <div contenteditable="true">
+        <strong>Auftragnehmer:</strong><br />
+        SOLITUDE — Webdesign &amp; Digitale Präsenz<br />
+        Inh. [Vorname Nachname]<br />
+        [Straße Hausnummer], 70839 Gerlingen<br />
+        E-Mail: kontakt@bysolitude.de
+      </div>
+      <div contenteditable="true">
+        <strong>Auftraggeber:</strong><br />
+        [Firmenname des Kunden]<br />
+        Vertreten durch: [Ansprechpartner]<br />
+        [Straße Hausnummer], [PLZ Ort]<br />
+        E-Mail: [kunde@firma.de]
+      </div>
+    </section>
+
+    <div class="clause" contenteditable="true">
+      <h2>§ 1 Vertragsgegenstand &amp; Leistungsumfang</h2>
+      <p>Der Auftragnehmer erstellt für den Auftraggeber eine moderne, mobiloptimierte Website gemäß Paket <strong>[Starter / Business]</strong> (inkl. Einrichtung, Basis-Struktur, Kontaktformular und SSL-Einbindung). Nicht ausdrücklich vereinbarte Sonderfunktionen oder kostenpflichtige Drittlizenzen werden gesondert abgestimmt.</p>
+    </div>
+
+    <div class="clause" contenteditable="true">
+      <h2>§ 2 Zeitplan &amp; Korrekturschleifen</h2>
+      <p>Geplante Fertigstellung innerhalb von ca. <strong>[7–14 Werktagen]</strong> nach Vorliegen aller benötigten Inhalte (Texte, Fotos, Logo, Impressumsdaten). Im Festpreis sind <strong>zwei (2) Korrekturschleifen</strong> enthalten; darüber hinausgehende Änderungswünsche werden nach vorheriger Absprache abgerechnet.</p>
+    </div>
+
+    <div class="clause" contenteditable="true">
+      <h2>§ 3 Mitwirkungspflichten &amp; rechtliche Inhalte</h2>
+      <p>Der Auftraggeber stellt sicher, dass alle gelieferten Bilder, Texte und Logos frei von Rechten Dritter sind. Für die Vollständigkeit und rechtliche Richtigkeit eigener Pflichtangaben (z. B. Impressum, Datenschutzerklärung, berufsrechtliche Hinweise) bleibt der Auftraggeber verantwortlich.</p>
+    </div>
+
+    <div class="clause" contenteditable="true">
+      <h2>§ 4 Vergütung &amp; Zahlungsbedingungen (§ 19 UStG)</h2>
+      <p>Die vereinbarte Gesamtvergütung beträgt <strong>[690,00 € / 1.290,00 €]</strong>. Gemäß § 19 UStG (Kleinunternehmerregelung) wird keine Umsatzsteuer erhoben und ausgewiesen. Zahlungsplan: <strong>50 % Anzahlung</strong> bei Auftragserteilung, <strong>50 % Restbetrag</strong> nach Fertigstellung und Abnahme vor finaler Live-Schaltung.</p>
+    </div>
+
+    <div class="clause" contenteditable="true">
+      <h2>§ 5 Nutzungsrechte</h2>
+      <p>Mit vollständiger Bezahlung der vereinbarten Vergütung erhält der Auftraggeber das einfache, räumlich und zeitlich unbeschränkte Nutzungsrecht an der erstellten Website für den eigenen Geschäftsbetrieb.</p>
+    </div>
+
+    <section class="sign-grid">
+      <div>
+        <div class="sign-line" contenteditable="true">Ort, Datum · Unterschrift Auftraggeber</div>
+      </div>
+      <div>
+        <div class="sign-line" contenteditable="true">Gerlingen, Datum · Unterschrift SOLITUDE</div>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

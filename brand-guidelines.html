@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SOLITUDE — Brand Guidelines &amp; Visual Identity Book</title>
+  <link rel="icon" type="image/svg+xml" href="assets/logos/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/brand-tokens.css" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: var(--font-body);
+      background: var(--bg-light);
+      color: var(--text-dark);
+      line-height: 1.6;
+    }
+    .hero-band {
+      background: var(--bg-dark);
+      color: var(--text-light);
+      padding: 44px 0 64px;
+      border-bottom: 1px solid var(--border-dark);
+    }
+    .container { width: min(1160px, calc(100% - 48px)); margin: 0 auto; }
+    .topbar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      padding-bottom: 40px;
+      border-bottom: 1px solid var(--border-dark);
+    }
+    .hub-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .hub-pill {
+      padding: 8px 14px;
+      border-radius: 999px;
+      border: 1px solid rgba(255,255,255,0.16);
+      color: #E5E7EB;
+      text-decoration: none;
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      transition: background 0.2s ease, border-color 0.2s ease;
+    }
+    .hub-pill:hover {
+      background: rgba(255,255,255,0.08);
+      border-color: rgba(255,255,255,0.32);
+    }
+    .hub-pill.primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #FFFFFF;
+    }
+    .hero-title {
+      margin-top: 44px;
+      font-family: var(--font-display);
+      font-size: clamp(2.2rem, 4.8vw, 3.8rem);
+      font-weight: 700;
+      letter-spacing: -0.035em;
+      line-height: 1.06;
+    }
+    .hero-title em {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-weight: 400;
+      color: #93C5FD;
+    }
+    .hero-sub {
+      margin-top: 16px;
+      max-width: 60ch;
+      color: var(--text-muted-dark);
+      font-size: 1.05rem;
+    }
+    .section {
+      padding: 64px 0;
+      border-bottom: 1px solid var(--border-light);
+    }
+    .eyebrow {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--accent);
+    }
+    .sec-title {
+      margin-top: 8px;
+      font-family: var(--font-display);
+      font-size: clamp(1.6rem, 3vw, 2.3rem);
+      font-weight: 700;
+      letter-spacing: -0.025em;
+    }
+    .sec-lead {
+      margin-top: 8px;
+      color: var(--text-muted-light);
+      max-width: 62ch;
+    }
+
+    /* Logo Gallery + Switcher */
+    .surface-switcher {
+      margin-top: 24px;
+      display: inline-flex;
+      gap: 6px;
+      padding: 5px;
+      border-radius: 999px;
+      background: #E7E4DC;
+    }
+    .sw-btn {
+      border: none;
+      background: transparent;
+      padding: 8px 16px;
+      border-radius: 999px;
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      cursor: pointer;
+      color: var(--text-dark);
+    }
+    .sw-btn.active {
+      background: var(--bg-dark);
+      color: #FFFFFF;
+    }
+    .logo-grid {
+      margin-top: 24px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+    .logo-card {
+      border: 1px solid var(--border-light);
+      border-radius: 16px;
+      overflow: hidden;
+      background: #FFFFFF;
+    }
+    .logo-stage {
+      height: 170px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      transition: background-color 0.25s ease;
+    }
+    .logo-stage.bg-dark { background: #0A0B0E; }
+    .logo-stage.bg-light { background: #F6F5F1; }
+    .logo-stage.bg-cobalt { background: #2563EB; }
+    .logo-stage img { max-height: 76px; max-width: 86%; }
+    .logo-meta {
+      padding: 14px 18px;
+      border-top: 1px solid var(--border-light);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      color: var(--text-muted-light);
+    }
+
+    /* Rules Grid */
+    .rules-grid {
+      margin-top: 24px;
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 18px;
+    }
+    .rule-box {
+      background: #FFFFFF;
+      border: 1px solid var(--border-light);
+      border-radius: 14px;
+      padding: 22px;
+    }
+    .rule-box h3 { font-family: var(--font-display); font-size: 1.06rem; margin-bottom: 10px; }
+    .rule-box ul { padding-left: 18px; color: var(--text-muted-light); font-size: 0.92rem; display: grid; gap: 6px; }
+
+    /* Swatches */
+    .swatch-grid {
+      margin-top: 28px;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+    }
+    .swatch {
+      background: #FFFFFF;
+      border: 1px solid var(--border-light);
+      border-radius: 14px;
+      overflow: hidden;
+      cursor: pointer;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      text-align: left;
+      padding: 0;
+    }
+    .swatch:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-card-light);
+    }
+    .swatch-color { height: 96px; width: 100%; border-bottom: 1px solid var(--border-light); }
+    .swatch-info { padding: 14px; }
+    .swatch-name { font-family: var(--font-display); font-weight: 700; font-size: 0.96rem; display: block; }
+    .swatch-hex { font-family: var(--font-mono); font-size: 0.76rem; color: var(--accent); margin-top: 3px; display: block; }
+    .swatch-role { font-size: 0.8rem; color: var(--text-muted-light); margin-top: 4px; display: block; }
+
+    /* Typography Specimen */
+    .type-grid {
+      margin-top: 28px;
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 18px;
+    }
+    .type-card {
+      background: #FFFFFF;
+      border: 1px solid var(--border-light);
+      border-radius: 14px;
+      padding: 26px;
+    }
+    .type-sample-display { font-family: var(--font-display); font-size: 2rem; font-weight: 800; letter-spacing: -0.03em; margin: 12px 0 8px; }
+    .type-sample-serif { font-family: var(--font-serif); font-style: italic; font-size: 2.3rem; margin: 10px 0 8px; color: var(--accent); }
+    .type-sample-body { font-family: var(--font-body); font-size: 1.02rem; margin: 12px 0 8px; }
+    .type-sample-mono { font-family: var(--font-mono); font-size: 0.95rem; margin: 14px 0 8px; }
+
+    /* Component Mini-Kit */
+    .kit-stage {
+      margin-top: 28px;
+      background: var(--bg-dark);
+      color: var(--text-light);
+      border-radius: 18px;
+      padding: 32px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      align-items: center;
+    }
+    .kit-btn-primary {
+      background: var(--accent);
+      color: #FFFFFF;
+      padding: 11px 20px;
+      border-radius: 999px;
+      font-family: var(--font-display);
+      font-weight: 600;
+      font-size: 0.9rem;
+      border: none;
+    }
+    .kit-btn-ghost {
+      background: rgba(255,255,255,0.06);
+      color: #F6F5F1;
+      padding: 11px 20px;
+      border-radius: 999px;
+      border: 1px solid rgba(255,255,255,0.18);
+      font-family: var(--font-display);
+      font-weight: 600;
+      font-size: 0.9rem;
+    }
+    .kit-pill {
+      padding: 7px 14px;
+      border-radius: 999px;
+      background: rgba(16, 185, 129, 0.14);
+      color: #6EE7B7;
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      background: var(--bg-dark);
+      color: #FFFFFF;
+      padding: 12px 18px;
+      border-radius: 10px;
+      border: 1px solid rgba(255,255,255,0.18);
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      opacity: 0;
+      transform: translateY(10px);
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      pointer-events: none;
+      z-index: 200;
+    }
+    .toast.show { opacity: 1; transform: translateY(0); }
+
+    @media (max-width: 900px) {
+      .logo-grid, .swatch-grid, .type-grid, .rules-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header class="hero-band">
+    <div class="container">
+      <div class="topbar">
+        <img src="assets/logos/solitude-logo-horizontal-light.svg" alt="SOLITUDE" style="height:28px;" />
+        <nav class="hub-links" aria-label="Marken-Übersicht">
+          <a class="hub-pill primary" href="START-HIER.html">Kontrol Merkezi</a>
+          <a class="hub-pill" href="website/index.html">Agentur-Website</a>
+          <a class="hub-pill" href="assets/export-png.html">PNG İndirici</a>
+          <a class="hub-pill" href="templates/website-audit-report.html">Website-Check</a>
+          <a class="hub-pill" href="templates/visitenkarte.html">Visitenkarte</a>
+          <a class="hub-pill" href="templates/angebot-und-rechnung.html">Angebot / Rechnung</a>
+          <a class="hub-pill" href="templates/projektvertrag.html">Vertrag</a>
+          <a class="hub-pill" href="templates/kunden-fragebogen.html">Briefing</a>
+        </nav>
+      </div>
+
+      <h1 class="hero-title">SOLITUDE <em>Brand Book</em><br />&amp; Design System v1.0</h1>
+      <p class="hero-sub">
+        Marka mimarisi, logo kullanım kuralları, tıklanabilir renk kodları ve tipografi sistemi tek bir yerde.
+        Tasarım dili: Land-book mimari minimalizmi × MotionSites kinetik derinliği.
+      </p>
+    </div>
+  </header>
+
+  <!-- 1. LOGO SUITE -->
+  <section class="section">
+    <div class="container">
+      <span class="eyebrow">01 / LOGO SUITE</span>
+      <h2 class="sec-title">Vektörel Logo Ailesi</h2>
+      <p class="sec-lead">Her boyutta net okunan, twin-monolith geometrik „S“ sembolü ve dengeli SOLITUDE tipografisi. Arka planı değiştirerek kontrastı test edin:</p>
+
+      <div class="surface-switcher" role="group" aria-label="Arka plan önizleme seçici">
+        <button class="sw-btn active" data-surface="auto">Varsayılan</button>
+        <button class="sw-btn" data-surface="bg-dark">Obsidian (#0A0B0E)</button>
+        <button class="sw-btn" data-surface="bg-light">Alabaster (#F6F5F1)</button>
+        <button class="sw-btn" data-surface="bg-cobalt">Cobalt (#2563EB)</button>
+      </div>
+
+      <div class="logo-grid" id="logoGrid">
+        <div class="logo-card">
+          <div class="logo-stage bg-light" data-default="bg-light">
+            <img src="assets/logos/solitude-logo-horizontal-dark.svg" alt="Horizontal Dark" />
+          </div>
+          <div class="logo-meta"><span>Horizontal Dark</span><span>SVG · Light UI</span></div>
+        </div>
+
+        <div class="logo-card">
+          <div class="logo-stage bg-dark" data-default="bg-dark">
+            <img src="assets/logos/solitude-logo-horizontal-light.svg" alt="Horizontal Light" />
+          </div>
+          <div class="logo-meta"><span>Horizontal Light</span><span>SVG · Dark UI</span></div>
+        </div>
+
+        <div class="logo-card">
+          <div class="logo-stage bg-light" data-default="bg-light">
+            <img src="assets/logos/solitude-mark-badge.svg" alt="Badge Squircle" />
+          </div>
+          <div class="logo-meta"><span>Social &amp; App Badge</span><span>64×64 SVG</span></div>
+        </div>
+
+        <div class="logo-card">
+          <div class="logo-stage bg-light" data-default="bg-light">
+            <img src="assets/logos/solitude-logo-stacked-dark.svg" alt="Stacked Dark" />
+          </div>
+          <div class="logo-meta"><span>Stacked + Tagline</span><span>Light Surface</span></div>
+        </div>
+
+        <div class="logo-card">
+          <div class="logo-stage bg-dark" data-default="bg-dark">
+            <img src="assets/logos/solitude-logo-stacked-light.svg" alt="Stacked Light" />
+          </div>
+          <div class="logo-meta"><span>Stacked + Tagline</span><span>Dark Surface</span></div>
+        </div>
+
+        <div class="logo-card">
+          <div class="logo-stage bg-dark" data-default="bg-dark">
+            <img src="assets/logos/og-image.svg" alt="OpenGraph Preview" style="max-height:110px; border-radius:8px;" />
+          </div>
+          <div class="logo-meta"><span>OpenGraph Share Card</span><span>1200×630 SVG</span></div>
+        </div>
+      </div>
+
+      <div class="rules-grid">
+        <div class="rule-box">
+          <h3>✓ Doğru Kullanım (Do's)</h3>
+          <ul>
+            <li>Logonun etrafında en az ikon yüksekliğinin %50'si kadar boşluk (clear space) bırakın.</li>
+            <li>Koyu zeminde yalnızca Light versiyonu, açık zeminde yalnızca Dark versiyonu kullanın.</li>
+            <li>Tek başına mark kullanıldığında minimum genişlik 24 px olsun.</li>
+          </ul>
+        </div>
+        <div class="rule-box">
+          <h3>✕ Yasak Kullanım (Don'ts)</h3>
+          <ul>
+            <li>Logoyu uzatmayın, eğmeyin, gölge veya neon glow efekti eklemeyin.</li>
+            <li>İsmin sonuna „Digital“, „Media“ veya başka ekler koymayın — marka adı sadece SOLITUDE'dur.</li>
+            <li>CAPTAN kişisel yaratıcı kimliği ile SOLITUDE B2B ajans kimliğini aynı sayfada karıştırmayın.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. COLOR PALETTE -->
+  <section class="section">
+    <div class="container">
+      <span class="eyebrow">02 / COLOR SYSTEM</span>
+      <h2 class="sec-title">Renk Paleti (Kopyalamak İçin Tıklayın)</h2>
+      <p class="sec-lead">Almanya B2B pazarında kurumsal güven veren Obsidian + Warm Alabaster kontrastı ve aksiyon odaklı Precision Cobalt vurgusu.</p>
+
+      <div class="swatch-grid">
+        <button class="swatch" data-copy="#0A0B0E">
+          <div class="swatch-color" style="background:#0A0B0E;"></div>
+          <div class="swatch-info">
+            <span class="swatch-name">Obsidian</span>
+            <span class="swatch-hex">#0A0B0E · --bg-dark</span>
+            <span class="swatch-role">Hero, koyu kartlar, ana metin</span>
+          </div>
+        </button>
+
+        <button class="swatch" data-copy="#F6F5F1">
+          <div class="swatch-color" style="background:#F6F5F1;"></div>
+          <div class="swatch-info">
+            <span class="swatch-name">Warm Alabaster</span>
+            <span class="swatch-hex">#F6F5F1 · --bg-light</span>
+            <span class="swatch-role">Açık sayfa zemini, fatura/kartvizit</span>
+          </div>
+        </button>
+
+        <button class="swatch" data-copy="#2563EB">
+          <div class="swatch-color" style="background:#2563EB;"></div>
+          <div class="swatch-info">
+            <span class="swatch-name">Precision Cobalt</span>
+            <span class="swatch-hex">#2563EB · --accent</span>
+            <span class="swatch-role">Ana CTA butonları ve odak noktası</span>
+          </div>
+        </button>
+
+        <button class="swatch" data-copy="#10B981">
+          <div class="swatch-color" style="background:#10B981;"></div>
+          <div class="swatch-info">
+            <span class="swatch-name">Signal Emerald</span>
+            <span class="swatch-hex">#10B981 · --signal-green</span>
+            <span class="swatch-role">Müsaitlik &amp; PageSpeed 99/100 rozetleri</span>
+          </div>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. TYPOGRAPHY -->
+  <section class="section">
+    <div class="container">
+      <span class="eyebrow">03 / TYPOGRAPHY</span>
+      <h2 class="sec-title">Tipografi Hiyerarşisi</h2>
+      <div class="type-grid">
+        <div class="type-card">
+          <span class="eyebrow">Display &amp; Wordmark</span>
+          <div class="type-sample-display">Plus Jakarta Sans</div>
+          <p style="color:var(--text-muted-light); font-size:0.9rem;">Başlıklar, butonlar ve marka yazısı. Ağırlıklar: 600, 700, 800.</p>
+        </div>
+        <div class="type-card">
+          <span class="eyebrow">Editorial Contrast Accent</span>
+          <div class="type-sample-serif">Instrument Serif Italic</div>
+          <p style="color:var(--text-muted-light); font-size:0.9rem;">Hero ve ana başlıklarda tek kelimelik vurgu („Charakter“, „Brand Book“).</p>
+        </div>
+        <div class="type-card">
+          <span class="eyebrow">UI &amp; Body Copy</span>
+          <div class="type-sample-body">Inter — Moderne Websites für lokale Unternehmen.</div>
+          <p style="color:var(--text-muted-light); font-size:0.9rem;">Tüm paragraflar, formlar ve açıklamalar. Okunabilirlik odaklı.</p>
+        </div>
+        <div class="type-card">
+          <span class="eyebrow">Technical Micro-Labels</span>
+          <div class="type-sample-mono">JetBrains Mono · 01 / WEBDESIGN · &lt; 0,8 s</div>
+          <p style="color:var(--text-muted-light); font-size:0.9rem;">Üst etiketler, kodlar, metrikler ve fiyat dipnotları.</p>
+        </div>
+      </div>
+
+      <div class="kit-stage">
+        <button class="kit-btn-primary" type="button">Kostenlose Analyse →</button>
+        <button class="kit-btn-ghost" type="button">Vorher / Nachher ansehen</button>
+        <span class="kit-pill">● GERLINGEN · FREIE KAPAZITÄTEN</span>
+      </div>
+    </div>
+  </section>
+
+  <div class="toast" id="toast">Kopiert!</div>
+
+  <script>
+    const buttons = document.querySelectorAll('.sw-btn');
+    const stages = document.querySelectorAll('.logo-stage');
+
+    buttons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        buttons.forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        const mode = btn.dataset.surface;
+        stages.forEach((stage) => {
+          stage.classList.remove('bg-dark', 'bg-light', 'bg-cobalt');
+          stage.classList.add(mode === 'auto' ? stage.dataset.default : mode);
+        });
+      });
+    });
+
+    const toast = document.getElementById('toast');
+    let toastTimer;
+    document.querySelectorAll('.swatch').forEach((card) => {
+      card.addEventListener('click', async () => {
+        const val = card.dataset.copy;
+        try {
+          await navigator.clipboard.writeText(val);
+        } catch (_) {}
+        toast.textContent = `${val} kopyalandı!`;
+        toast.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toast.classList.remove('show'), 1800);
+      });
+    });
+  </script>
+</body>
+</html>

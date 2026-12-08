@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1584 396" width="1584" height="396" fill="none" role="img" aria-label="SOLITUDE LinkedIn Banner">
+  <defs>
+    <radialGradient id="liGlow" cx="78%" cy="35%" r="55%">
+      <stop offset="0%" stop-color="#2563EB" stop-opacity="0.30"/>
+      <stop offset="100%" stop-color="#0A0B0E" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="liGrid" width="44" height="44" patternUnits="userSpaceOnUse">
+      <path d="M 44 0 L 0 0 0 44" fill="none" stroke="rgba(255,255,255,0.045)" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="1584" height="396" fill="#0A0B0E"/>
+  <rect width="1584" height="396" fill="url(#liGrid)"/>
+  <rect width="1584" height="396" fill="url(#liGlow)"/>
+  <rect x="28" y="28" width="1528" height="340" rx="18" stroke="rgba(255,255,255,0.11)" stroke-width="1.5"/>
+
+  <!-- Left safe zone kept clean for LinkedIn circular avatar; main content center-right -->
+  <g transform="translate(420, 92)">
+    <g transform="scale(1.1)">
+      <path d="M13 6H42V13H14V20.5H24.5L17.5 27.5H6V13L13 6Z" fill="#F6F5F1"/>
+      <path d="M26.5 20.5H28.5L21.5 27.5H19.5L26.5 20.5Z" fill="#3B82F6"/>
+      <path d="M35 42H6V35H34V27.5H23.5L30.5 20.5H42V35L35 42Z" fill="#F6F5F1"/>
+    </g>
+    <text x="72" y="37" fill="#F6F5F1" font-family="'Plus Jakarta Sans', 'Inter', sans-serif" font-size="30" font-weight="800" letter-spacing="5.5">SOLITUDE</text>
+    <rect x="292" y="29" width="8" height="8" rx="1.5" fill="#3B82F6"/>
+  </g>
+
+  <text x="420" y="206" fill="#F6F5F1" font-family="'Plus Jakarta Sans', 'Inter', sans-serif" font-size="38" font-weight="700" letter-spacing="-1">Websites mit Charakter. Gebaut für lokale Unternehmen.</text>
+  <text x="420" y="254" fill="#9CA3AF" font-family="'Inter', sans-serif" font-size="20">Webdesign &amp; Relaunch · Lokale Google-Sichtbarkeit · Betreuung ohne Technik-Stress</text>
+
+  <g transform="translate(420, 294)">
+    <rect width="465" height="38" rx="19" fill="rgba(255,255,255,0.05)" stroke="rgba(255,255,255,0.15)"/>
+    <circle cx="22" cy="19" r="5" fill="#10B981"/>
+    <text x="40" y="24" fill="#E5E7EB" font-family="'JetBrains Mono', monospace" font-size="14" letter-spacing="1">GERLINGEN · REGION STUTTGART · bysolitude.de</text>
+  </g>
+</svg>

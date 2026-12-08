@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SOLITUDE — Kunden-Briefing &amp; Onboarding-Fragebogen</title>
+  <link rel="icon" type="image/svg+xml" href="../assets/logos/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../assets/brand-tokens.css" />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: var(--font-body);
+      background: #E7E4DC;
+      color: var(--text-dark);
+      padding: 28px 16px 64px;
+      line-height: 1.5;
+    }
+    .toolbar {
+      max-width: 210mm;
+      margin: 0 auto 20px;
+      background: var(--bg-dark);
+      color: #FFFFFF;
+      padding: 14px 20px;
+      border-radius: 14px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+    .btn-group { display: flex; gap: 8px; }
+    .btn {
+      padding: 8px 15px;
+      border-radius: 999px;
+      border: 1px solid rgba(255,255,255,0.18);
+      background: transparent;
+      color: #FFFFFF;
+      font-family: var(--font-display);
+      font-weight: 600;
+      font-size: 0.82rem;
+      cursor: pointer;
+      text-decoration: none;
+    }
+    .btn-primary { background: var(--accent); border-color: var(--accent); }
+
+    .a4-page {
+      width: min(210mm, 100%);
+      min-height: 297mm;
+      margin: 0 auto;
+      background: #FFFFFF;
+      padding: 18mm;
+      box-shadow: 0 24px 60px -20px rgba(10, 11, 14, 0.28);
+      font-size: 9.4pt;
+    }
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 14px;
+      border-bottom: 2px solid #0A0B0E;
+    }
+    h1 {
+      margin-top: 18px;
+      font-family: var(--font-display);
+      font-size: 17pt;
+      font-weight: 800;
+    }
+    .lead { color: #525866; margin-top: 4px; margin-bottom: 18px; }
+    .q-block {
+      border: 1px solid #E5E7EB;
+      border-radius: 10px;
+      padding: 14px 16px;
+      margin-bottom: 12px;
+    }
+    .q-block h2 {
+      font-family: var(--font-display);
+      font-size: 10.5pt;
+      margin-bottom: 8px;
+      color: #2563EB;
+    }
+    .q-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    .q-field {
+      background: #F6F5F1;
+      padding: 8px 10px;
+      border-radius: 6px;
+      min-height: 36px;
+    }
+    .q-field label {
+      display: block;
+      font-family: var(--font-mono);
+      font-size: 7.2pt;
+      color: #525866;
+      text-transform: uppercase;
+      margin-bottom: 2px;
+    }
+    [contenteditable="true"]:hover {
+      outline: 1px dashed rgba(37, 99, 235, 0.55);
+      border-radius: 3px;
+    }
+    @media print {
+      body { background: #FFFFFF; padding: 0; }
+      .toolbar { display: none !important; }
+      .a4-page { box-shadow: none; width: 100%; min-height: auto; padding: 14mm; }
+    }
+  </style>
+</head>
+<body>
+  <div class="toolbar">
+    <strong>SOLITUDE — Kunden-Briefing (10 Dakikada Proje Bilgisi Toplama)</strong>
+    <div class="btn-group">
+      <a href="../START-HIER.html" class="btn">← Kontrol Merkezi</a>
+      <button class="btn btn-primary" type="button" onclick="window.print()">Als PDF drucken</button>
+    </div>
+  </div>
+
+  <main class="a4-page">
+    <header class="header">
+      <img src="../assets/logos/solitude-logo-horizontal-dark.svg" alt="SOLITUDE" style="height:26px;" />
+      <span style="font-family:var(--font-mono); font-size:8pt; color:#525866;">PROJEKT-BRIEFING</span>
+    </header>
+
+    <h1>Kick-off Fragebogen für Ihre neue Website</h1>
+    <p class="lead">Mit diesen Eckdaten starten wir direkt in das Design – Sie müssen keine fertigen Texte liefern.</p>
+
+    <section class="q-block">
+      <h2>1. Unternehmensdaten &amp; Impressum</h2>
+      <div class="q-grid">
+        <div class="q-field"><label>Firmenname &amp; Rechtsform</label><div contenteditable="true">[Musterbetrieb GmbH]</div></div>
+        <div class="q-field"><label>Ansprechpartner / Inhaber</label><div contenteditable="true">[Vorname Nachname]</div></div>
+        <div class="q-field"><label>Adresse für Impressum</label><div contenteditable="true">[Straße, PLZ, Ort]</div></div>
+        <div class="q-field"><label>Telefon / WhatsApp &amp; Öffnungszeiten</label><div contenteditable="true">[Mo–Fr 08:00–17:00]</div></div>
+      </div>
+    </section>
+
+    <section class="q-block">
+      <h2>2. Domain, E-Mail &amp; Google</h2>
+      <div class="q-grid">
+        <div class="q-field"><label>Vorhandene Domain &amp; Anbieter</label><div contenteditable="true">[z. B. firma.de bei IONOS / Strato]</div></div>
+        <div class="q-field"><label>Ziel-E-Mail für Kontaktformular</label><div contenteditable="true">[info@firma.de]</div></div>
+      </div>
+    </section>
+
+    <section class="q-block">
+      <h2>3. Leistungen &amp; Zielregion</h2>
+      <div class="q-field" style="margin-bottom:8px;">
+        <label>Die 3 wichtigsten Leistungen, die Sie verkaufen möchten</label>
+        <div contenteditable="true">[1. ... / 2. ... / 3. ...]</div>
+      </div>
+      <div class="q-field">
+        <label>In welchen Städten / Stadtteilen sollen Kunden Sie finden?</label>
+        <div contenteditable="true">[z. B. Gerlingen, Leonberg, Stuttgart-West]</div>
+      </div>
+    </section>
+
+    <section class="q-block">
+      <h2>4. Stil, Logo &amp; Fotos</h2>
+      <div class="q-grid">
+        <div class="q-field"><label>Vorhandenes Logo / Wunschfarben</label><div contenteditable="true">[Logo als PDF/PNG vorhanden? Ja/Nein]</div></div>
+        <div class="q-field"><label>Echte Team-/Betriebsfotos</label><div contenteditable="true">[Werden per WhatsApp/E-Mail geschickt]</div></div>
+      </div>
+    </section>
+
+    <footer style="margin-top:20px; padding-top:10px; border-top:1px solid #D1D5DB; font-family:var(--font-mono); font-size:7.8pt; color:#525866; display:flex; justify-content:space-between;">
+      <span>SOLITUDE · Webdesign &amp; Digitale Präsenz</span>
+      <span>kontakt@bysolitude.de · https://bysolitude.de</span>
+    </footer>
+  </main>
+</body>
+</html>

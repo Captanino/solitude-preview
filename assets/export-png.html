@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SOLITUDE — Tek Tıkla PNG Dışa Aktarıcı (Offline)</title>
+  <link rel="icon" type="image/svg+xml" href="logos/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="brand-tokens.css" />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: var(--font-body);
+      background: var(--bg-dark);
+      color: var(--text-light);
+      padding: 36px 20px 80px;
+      line-height: 1.55;
+    }
+    .container { width: min(1140px, 100%); margin: 0 auto; }
+    .header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      padding-bottom: 24px;
+      border-bottom: 1px solid var(--border-dark);
+    }
+    .nav-pills { display: flex; flex-wrap: wrap; gap: 8px; }
+    .pill {
+      padding: 8px 14px;
+      border-radius: 999px;
+      border: 1px solid rgba(255,255,255,0.16);
+      color: #E5E7EB;
+      text-decoration: none;
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+    }
+    .hero { margin-top: 30px; }
+    h1 { font-family: var(--font-display); font-size: clamp(1.8rem, 3.6vw, 2.6rem); letter-spacing: -0.03em; }
+    .sub { color: var(--text-muted-dark); margin-top: 8px; max-width: 66ch; }
+    .controls {
+      margin-top: 24px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      background: var(--bg-dark-elevated);
+      border: 1px solid var(--border-dark);
+      padding: 14px 18px;
+      border-radius: 14px;
+    }
+    .res-btn {
+      padding: 7px 14px;
+      border-radius: 999px;
+      border: 1px solid rgba(255,255,255,0.18);
+      background: transparent;
+      color: #D1D5DB;
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      cursor: pointer;
+    }
+    .res-btn.active { background: var(--accent); border-color: var(--accent); color: #FFFFFF; }
+    .grid {
+      margin-top: 26px;
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+      gap: 18px;
+    }
+    .card {
+      background: var(--bg-dark-elevated);
+      border: 1px solid var(--border-dark);
+      border-radius: 16px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+    .preview {
+      height: 176px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .preview.light { background: #F6F5F1; }
+    .preview.dark { background: #0A0B0E; border-bottom: 1px solid var(--border-dark); }
+    .preview.checker {
+      background-color: #E5E7EB;
+      background-image: linear-gradient(45deg, #D1D5DB 25%, transparent 25%),
+        linear-gradient(-45deg, #D1D5DB 25%, transparent 25%),
+        linear-gradient(45deg, transparent 75%, #D1D5DB 75%),
+        linear-gradient(-45deg, transparent 75%, #D1D5DB 75%);
+      background-size: 16px 16px;
+      background-position: 0 0, 0 8px, 8px -8px, -8px 0;
+    }
+    .preview svg { max-width: 92%; max-height: 132px; width: auto; height: auto; }
+    .meta { padding: 18px; display: flex; flex-direction: column; gap: 10px; flex: 1; }
+    .meta h3 { font-family: var(--font-display); font-size: 1.05rem; }
+    .meta span { font-family: var(--font-mono); font-size: 0.74rem; color: var(--text-muted-dark); }
+    .dl-btn {
+      margin-top: auto;
+      padding: 10px 14px;
+      border-radius: 10px;
+      border: none;
+      background: var(--accent);
+      color: #FFFFFF;
+      font-family: var(--font-display);
+      font-weight: 600;
+      font-size: 0.86rem;
+      cursor: pointer;
+    }
+    .dl-btn:hover { background: var(--accent-hover); }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="header">
+      <img src="logos/solitude-logo-horizontal-light.svg" alt="SOLITUDE" style="height:26px;" />
+      <nav class="nav-pills">
+        <a class="pill" href="../START-HIER.html">← Kontrol Merkezi</a>
+        <a class="pill" href="../brand-guidelines.html">Brand Book</a>
+        <a class="pill" href="../website/index.html">Ajans Sitesi</a>
+      </nav>
+    </header>
+
+    <section class="hero">
+      <h1>Tek Tıkla PNG İndirici</h1>
+      <p class="sub">
+        WhatsApp Business, LinkedIn, Google İşletme Profili, Instagram ve baskı işleri için tüm SVG logo ve banner'ları internet bağlantısı veya ek program gerekmeden yüksek çözünürlüklü <strong>.png</strong> olarak indirin.
+      </p>
+
+      <div class="controls">
+        <span style="font-family:var(--font-mono); font-size:0.78rem; color:#9CA3AF;">Çözünürlük (Logolar için):</span>
+        <button class="res-btn" data-scale="512">512 px (Web / Avatar)</button>
+        <button class="res-btn active" data-scale="1024">1024 px (HD)</button>
+        <button class="res-btn" data-scale="2000">2000 px (Yüksek Baskı)</button>
+        <button class="res-btn" data-scale="native">Sosyal Medya Doğal Boyut</button>
+      </div>
+    </section>
+
+    <main class="grid" id="assetGrid"></main>
+  </div>
+
+  <script>
+    const ASSETS = [
+      {
+        id: 'solitude-mark-badge',
+        title: 'Uygulama & Sosyal İkon (Badge)',
+        desc: 'Kare koyu zemin üzerinde rozet · 1:1',
+        surface: 'light',
+        w: 64, h: 64,
+        svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" fill="none"><rect x="2" y="2" width="60" height="60" rx="16" fill="#0A0B0E" stroke="rgba(255,255,255,0.14)" stroke-width="1.5"/><g transform="translate(8,8)"><path d="M13 6H42V13H14V20.5H24.5L17.5 27.5H6V13L13 6Z" fill="#F6F5F1"/><path d="M26.5 20.5H28.5L21.5 27.5H19.5L26.5 20.5Z" fill="#2563EB"/><path d="M35 42H6V35H34V27.5H23.5L30.5 20.5H42V35L35 42Z" fill="#F6F5F1"/></g></svg>`
+      },
+      {
+        id: 'solitude-logo-horizontal-dark',
+        title: 'Yatay Logo — Koyu (Şeffaf)',
+        desc: 'Açık zeminli belgeler, teklifler ve sunumlar için',
+        surface: 'checker',
+        w: 280, h: 56,
+        svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 56" width="280" height="56" fill="none"><g transform="translate(4,4)"><path d="M13 6H42V13H14V20.5H24.5L17.5 27.5H6V13L13 6Z" fill="#0A0B0E"/><path d="M26.5 20.5H28.5L21.5 27.5H19.5L26.5 20.5Z" fill="#2563EB"/><path d="M35 42H6V35H34V27.5H23.5L30.5 20.5H42V35L35 42Z" fill="#0A0B0E"/></g><text x="64" y="36" fill="#0A0B0E" font-family="Plus Jakarta Sans, Inter, Arial, sans-serif" font-size="24" font-weight="800" letter-spacing="4.5">SOLITUDE</text><rect x="260" y="29" width="6" height="6" rx="1" fill="#2563EB"/></svg>`
+      },
+      {
+        id: 'solitude-logo-horizontal-light',
+        title: 'Yatay Logo — Açık (Şeffaf)',
+        desc: 'Koyu zeminli siteler, video kapakları ve sunumlar',
+        surface: 'dark',
+        w: 280, h: 56,
+        svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 56" width="280" height="56" fill="none"><g transform="translate(4,4)"><path d="M13 6H42V13H14V20.5H24.5L17.5 27.5H6V13L13 6Z" fill="#F6F5F1"/><path d="M26.5 20.5H28.5L21.5 27.5H19.5L26.5 20.5Z" fill="#3B82F6"/><path d="M35 42H6V35H34V27.5H23.5L30.5 20.5H42V35L35 42Z" fill="#F6F5F1"/></g><text x="64" y="36" fill="#F6F5F1" font-family="Plus Jakarta Sans, Inter, Arial, sans-serif" font-size="24" font-weight="800" letter-spacing="4.5">SOLITUDE</text><rect x="260" y="29" width="6" height="6" rx="1" fill="#3B82F6"/></svg>`
+      },
+      {
+        id: 'solitude-logo-stacked-dark',
+        title: 'Dikey Sloganlı Logo — Koyu',
+        desc: 'WEBDESIGN & DIGITALE PRÄSENZ · Şeffaf PNG',
+        surface: 'checker',
+        w: 260, h: 124,
+        svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 124" width="260" height="124" fill="none"><g transform="translate(106,8)"><path d="M13 6H42V13H14V20.5H24.5L17.5 27.5H6V13L13 6Z" fill="#0A0B0E"/><path d="M26.5 20.5H28.5L21.5 27.5H19.5L26.5 20.5Z" fill="#2563EB"/><path d="M35 42H6V35H34V27.5H23.5L30.5 20.5H42V35L35 42Z" fill="#0A0B0E"/></g><text x="130" y="88" text-anchor="middle" fill="#0A0B0E" font-family="Plus Jakarta Sans, Inter, Arial, sans-serif" font-size="24" font-weight="800" letter-spacing="5">SOLITUDE</text><text x="130" y="109" text-anchor="middle" fill="#525866" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="500" letter-spacing="2.2">WEBDESIGN &amp; DIGITALE PRÄSENZ</text></svg>`
+      },
+      {
+        id: 'whatsapp-profile',
+        title: 'WhatsApp / Instagram Profil Resmi',
+        desc: 'Doğal: 800 × 800 px · Yuvarlak kırpmaya tam uyumlu',
+        surface: 'dark',
+        w: 800, h: 800,
+        native: true,
+        svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" width="800" height="800" fill="none"><defs><radialGradient id="waGlow" cx="50%" cy="40%" r="55%"><stop offset="0%" stop-color="#2563EB" stop-opacity="0.22"/><stop offset="100%" stop-color="#0A0B0E" stop-opacity="0"/></radialGradient></defs><rect width="800" height="800" fill="#0A0B0E"/><rect width="800" height="800" fill="url(#waGlow)"/><circle cx="400" cy="400" r="340" stroke="rgba(255,255,255,0.08)" stroke-width="2"/><g transform="translate(208,208) scale(8)"><path d="M13 6H42V13H14V20.5H24.5L17.5 27.5H6V13L13 6Z" fill="#F6F5F1"/><path d="M26.5 20.5H28.5L21.5 27.5H19.5L26.5 20.5Z" fill="#2563EB"/><path d="M35 42H6V35H34V27.5H23.5L30.5 20.5H42V35L35 42Z" fill="#F6F5F1"/></g></svg>`
+      },
+      {
+        id: 'linkedin-banner',
+        title: 'LinkedIn Kapak Banner',
+        desc: 'Doğal: 1584 × 396 px · Sol avatar boşluğu hesaplı',
+        surface: 'dark',
+        w: 1584, h: 396,
+        native: true,
+        svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1584 396" width="1584" height="396" fill="none"><defs><radialGradient id="liGlow" cx="78%" cy="35%" r="55%"><stop offset="0%" stop-color="#2563EB" stop-opacity="0.30"/><stop offset="100%" stop-color="#0A0B0E" stop-opacity="0"/></radialGradient><pattern id="liGrid" width="44" height="44" patternUnits="userSpaceOnUse"><path d="M 44 0 L 0 0 0 44" fill="none" stroke="rgba(255,255,255,0.045)" stroke-width="1"/></pattern></defs><rect width="1584" height="396" fill="#0A0B0E"/><rect width="1584" height="396" fill="url(#liGrid)"/><rect width="1584" height="396" fill="url(#liGlow)"/><rect x="28" y="28" width="1528" height="340" rx="18" stroke="rgba(255,255,255,0.11)" stroke-width="1.5"/><g transform="translate(420,92)"><g transform="scale(1.1)"><path d="M13 6H42V13H14V20.5H24.5L17.5 27.5H6V13L13 6Z" fill="#F6F5F1"/><path d="M26.5 20.5H28.5L21.5 27.5H19.5L26.5 20.5Z" fill="#3B82F6"/><path d="M35 42H6V35H34V27.5H23.5L30.5 20.5H42V35L35 42Z" fill="#F6F5F1"/></g><text x="72" y="37" fill="#F6F5F1" font-family="Plus Jakarta Sans, Inter, Arial, sans-serif" font-size="30" font-weight="800" letter-spacing="5.5">SOLITUDE</text><rect x="292" y="29" width="8" height="8" rx="1.5" fill="#3B82F6"/></g><text x="420" y="206" fill="#F6F5F1" font-family="Plus Jakarta Sans, Inter, Arial, sans-serif" font-size="38" font-weight="700" letter-spacing="-1">Websites mit Charakter. Gebaut für lokale Unternehmen.</text><text x="420" y="254" fill="#9CA3AF" font-family="Inter, Arial, sans-serif" font-size="20">Webdesign &amp; Relaunch · Lokale Google-Sichtbarkeit · Betreuung ohne Technik-Stress</text><g transform="translate(420,294)"><rect width="465" height="38" rx="19" fill="rgba(255,255,255,0.05)" stroke="rgba(255,255,255,0.15)"/><circle cx="22" cy="19" r="5" fill="#10B981"/><text x="40" y="24" fill="#E5E7EB" font-family="JetBrains Mono, monospace" font-size="14" letter-spacing="1">GERLINGEN · REGION STUTTGART · bysolitude.de</text></g></svg>`
+      },
+      {
+        id: 'google-business-cover',
+        title: 'Google İşletme Profili Kapağı',
+        desc: 'Doğal: 1024 × 576 px · Google Maps kapak görseli',
+        surface: 'dark',
+        w: 1024, h: 576,
+        native: true,
+        svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 576" width="1024" height="576" fill="none"><defs><radialGradient id="gbGlow" cx="76%" cy="28%" r="60%"><stop offset="0%" stop-color="#2563EB" stop-opacity="0.30"/><stop offset="100%" stop-color="#0A0B0E" stop-opacity="0"/></radialGradient><pattern id="gbGrid" width="48" height="48" patternUnits="userSpaceOnUse"><path d="M 48 0 L 0 0 0 48" fill="none" stroke="rgba(255,255,255,0.045)" stroke-width="1"/></pattern></defs><rect width="1024" height="576" fill="#0A0B0E"/><rect width="1024" height="576" fill="url(#gbGrid)"/><rect width="1024" height="576" fill="url(#gbGlow)"/><rect x="36" y="36" width="952" height="504" rx="22" stroke="rgba(255,255,255,0.12)" stroke-width="1.5"/><g transform="translate(84,92)"><g transform="scale(1.15)"><path d="M13 6H42V13H14V20.5H24.5L17.5 27.5H6V13L13 6Z" fill="#F6F5F1"/><path d="M26.5 20.5H28.5L21.5 27.5H19.5L26.5 20.5Z" fill="#3B82F6"/><path d="M35 42H6V35H34V27.5H23.5L30.5 20.5H42V35L35 42Z" fill="#F6F5F1"/></g><text x="72" y="39" fill="#F6F5F1" font-family="Plus Jakarta Sans, Inter, Arial, sans-serif" font-size="30" font-weight="800" letter-spacing="5.5">SOLITUDE</text><rect x="292" y="31" width="8" height="8" rx="1.5" fill="#3B82F6"/></g><text x="84" y="246" fill="#F6F5F1" font-family="Plus Jakarta Sans, Inter, Arial, sans-serif" font-size="48" font-weight="700" letter-spacing="-1.2">Webdesign &amp; Digitale Präsenz</text><text x="84" y="302" fill="#9CA3AF" font-family="Inter, Arial, sans-serif" font-size="24">Webdesign &amp; Relaunch · Local SEO · Betreuung</text><g transform="translate(84,366)"><rect width="260" height="44" rx="22" fill="#2563EB"/><text x="130" y="28" text-anchor="middle" fill="#FFFFFF" font-family="Plus Jakarta Sans, Arial, sans-serif" font-size="16" font-weight="700">Kostenlose Analyse</text></g><line x1="84" y1="458" x2="940" y2="458" stroke="rgba(255,255,255,0.1)"/><text x="84" y="498" fill="#9CA3AF" font-family="JetBrains Mono, monospace" font-size="15" letter-spacing="1.2">REGION STUTTGART · GERLINGEN · LEONBERG</text><text x="940" y="498" text-anchor="end" fill="#60A5FA" font-family="JetBrains Mono, monospace" font-size="15" font-weight="600">bysolitude.de</text></svg>`
+      },
+      {
+        id: 'instagram-showcase-card',
+        title: 'Instagram Gönderi Kartı (1:1)',
+        desc: 'Doğal: 1080 × 1080 px · Vorher / Nachher karşılaştırma',
+        surface: 'dark',
+        w: 1080, h: 1080,
+        native: true,
+        svg: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1080" width="1080" height="1080" fill="none"><defs><radialGradient id="igGlow" cx="50%" cy="20%" r="60%"><stop offset="0%" stop-color="#2563EB" stop-opacity="0.26"/><stop offset="100%" stop-color="#0A0B0E" stop-opacity="0"/></radialGradient></defs><rect width="1080" height="1080" fill="#0A0B0E"/><rect width="1080" height="1080" fill="url(#igGlow)"/><g transform="translate(84,78)"><path d="M13 6H42V13H14V20.5H24.5L17.5 27.5H6V13L13 6Z" fill="#F6F5F1"/><path d="M26.5 20.5H28.5L21.5 27.5H19.5L26.5 20.5Z" fill="#3B82F6"/><path d="M35 42H6V35H34V27.5H23.5L30.5 20.5H42V35L35 42Z" fill="#F6F5F1"/><text x="64" y="34" fill="#F6F5F1" font-family="Plus Jakarta Sans, Arial, sans-serif" font-size="26" font-weight="800" letter-spacing="5">SOLITUDE</text></g><text x="996" y="110" text-anchor="end" fill="#9CA3AF" font-family="JetBrains Mono, monospace" font-size="16" letter-spacing="1.5">RELAUNCH-VERGLEICH</text><text x="84" y="218" fill="#F6F5F1" font-family="Plus Jakarta Sans, Arial, sans-serif" font-size="54" font-weight="700" letter-spacing="-1.5">Der Unterschied in 3 Sekunden.</text><rect x="84" y="286" width="912" height="270" rx="22" fill="#161821" stroke="rgba(239,68,68,0.4)" stroke-width="2"/><rect x="120" y="324" width="188" height="36" rx="18" fill="rgba(239,68,68,0.16)"/><text x="214" y="347" text-anchor="middle" fill="#FCA5A5" font-family="JetBrains Mono, monospace" font-size="15" font-weight="600">VORHER · 2011</text><text x="960" y="347" text-anchor="end" fill="#EF4444" font-family="JetBrains Mono, monospace" font-size="20" font-weight="700">PageSpeed 34 / 100</text><text x="120" y="424" fill="#F6F5F1" font-family="Plus Jakarta Sans, Arial, sans-serif" font-size="32" font-weight="700">⚠ „Nicht sicher“ · Mobil abgeschnitten</text><text x="120" y="476" fill="#9CA3AF" font-family="Inter, Arial, sans-serif" font-size="22">Kunden müssen auf dem Smartphone zoomen und klicken zur Konkurrenz.</text><rect x="84" y="592" width="912" height="296" rx="22" fill="#12141A" stroke="#2563EB" stroke-width="2.5"/><rect x="120" y="632" width="236" height="36" rx="18" fill="rgba(16,185,129,0.18)"/><text x="238" y="655" text-anchor="middle" fill="#6EE7B7" font-family="JetBrains Mono, monospace" font-size="15" font-weight="600">NACHHER · SOLITUDE</text><text x="960" y="655" text-anchor="end" fill="#10B981" font-family="JetBrains Mono, monospace" font-size="20" font-weight="700">PageSpeed 99 / 100</text><text x="120" y="732" fill="#FFFFFF" font-family="Plus Jakarta Sans, Arial, sans-serif" font-size="34" font-weight="700">✓ Mobiloptimiert · Klare Anfrage-Buttons</text><text x="120" y="784" fill="#D1D5DB" font-family="Inter, Arial, sans-serif" font-size="22">Lädt in unter 0,8 Sekunden, inklusive SSL und lokaler Google-Struktur.</text><text x="120" y="838" fill="#60A5FA" font-family="JetBrains Mono, monospace" font-size="18">Kostenlose Website-Analyse → bysolitude.de</text><text x="84" y="996" fill="#9CA3AF" font-family="JetBrains Mono, monospace" font-size="17">GERLINGEN · STUTTGART · LEONBERG</text><text x="996" y="996" text-anchor="end" fill="#F6F5F1" font-family="JetBrains Mono, monospace" font-size="17">kontakt@bysolitude.de</text></svg>`
+      }
+    ];
+
+    let selectedWidth = 1024;
+    document.querySelectorAll('.res-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.res-btn').forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        selectedWidth = btn.dataset.scale === 'native' ? 'native' : Number(btn.dataset.scale);
+      });
+    });
+
+    function svgToBase64Url(svgString) {
+      const bytes = new TextEncoder().encode(svgString);
+      let bin = '';
+      bytes.forEach((b) => { bin += String.fromCharCode(b); });
+      return 'data:image/svg+xml;base64,' + btoa(bin);
+    }
+
+    function downloadPng(asset) {
+      const targetW = (selectedWidth === 'native' || asset.native) ? asset.w : selectedWidth;
+      const targetH = Math.round(targetW * (asset.h / asset.w));
+
+      const img = new Image();
+      img.onload = () => {
+        const canvas = document.createElement('canvas');
+        canvas.width = targetW;
+        canvas.height = targetH;
+        const ctx = canvas.getContext('2d');
+        ctx.drawImage(img, 0, 0, targetW, targetH);
+        const link = document.createElement('a');
+        link.download = `${asset.id}-${targetW}x${targetH}.png`;
+        link.href = canvas.toDataURL('image/png');
+        link.click();
+      };
+      img.src = svgToBase64Url(asset.svg);
+    }
+
+    const grid = document.getElementById('assetGrid');
+    ASSETS.forEach((asset) => {
+      const card = document.createElement('article');
+      card.className = 'card';
+      card.innerHTML = `
+        <div class="preview ${asset.surface}">${asset.svg}</div>
+        <div class="meta">
+          <h3>${asset.title}</h3>
+          <span>${asset.desc}</span>
+          <button class="dl-btn" type="button">PNG İndir</button>
+        </div>
+      `;
+      card.querySelector('.dl-btn').addEventListener('click', () => downloadPng(asset));
+      grid.appendChild(card);
+    });
+  </script>
+</body>
+</html>

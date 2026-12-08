@@ -1,0 +1,4 @@
+﻿Firma;Branche;Stadt;Aktuelle Website;Hauptproblem;Ansprechpartner;Kontakt;Audit gesendet;Follow-Up Datum;Status;Paket;Wert_EUR;Notizen
+[BEISPIEL] Weber Sanitaer;Handwerk;Gerlingen;http://beispiel-weber.de;Kein SSL + Mobil unlesbar;Herr Weber;07156 / 000000;Nein;;Zu pruefen;Starter;690;Notdienst-Button fehlt komplett
+[BEISPIEL] Osteria Vela;Gastronomie;Stuttgart-West;http://beispiel-osteria.de;Speisekarte nur 12MB PDF;Signora Rossi;info@beispiel.de;Ja;2026-12-12;Audit gesendet;Business;1290;Telefonisch nachfassen
+[BEISPIEL] Praxis Dr. Keller;Zahnarzt;Leonberg;http://beispiel-keller.de;Design von 2010;Dr. Keller;07152 / 000000;Nein;;Zu pruefen;Business;1290;Konzept-Demo bereits fertig

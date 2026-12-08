@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 576" width="1024" height="576" fill="none" role="img" aria-label="SOLITUDE Google Business Profile Cover">
+  <defs>
+    <radialGradient id="gbGlow" cx="76%" cy="28%" r="60%">
+      <stop offset="0%" stop-color="#2563EB" stop-opacity="0.30"/>
+      <stop offset="100%" stop-color="#0A0B0E" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="gbGrid" width="48" height="48" patternUnits="userSpaceOnUse">
+      <path d="M 48 0 L 0 0 0 48" fill="none" stroke="rgba(255,255,255,0.045)" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="1024" height="576" fill="#0A0B0E"/>
+  <rect width="1024" height="576" fill="url(#gbGrid)"/>
+  <rect width="1024" height="576" fill="url(#gbGlow)"/>
+  <rect x="36" y="36" width="952" height="504" rx="22" stroke="rgba(255,255,255,0.12)" stroke-width="1.5"/>
+
+  <g transform="translate(84, 92)">
+    <g transform="scale(1.15)">
+      <path d="M13 6H42V13H14V20.5H24.5L17.5 27.5H6V13L13 6Z" fill="#F6F5F1"/>
+      <path d="M26.5 20.5H28.5L21.5 27.5H19.5L26.5 20.5Z" fill="#3B82F6"/>
+      <path d="M35 42H6V35H34V27.5H23.5L30.5 20.5H42V35L35 42Z" fill="#F6F5F1"/>
+    </g>
+    <text x="72" y="39" fill="#F6F5F1" font-family="'Plus Jakarta Sans', 'Inter', sans-serif" font-size="30" font-weight="800" letter-spacing="5.5">SOLITUDE</text>
+    <rect x="292" y="31" width="8" height="8" rx="1.5" fill="#3B82F6"/>
+  </g>
+
+  <text x="84" y="246" fill="#F6F5F1" font-family="'Plus Jakarta Sans', 'Inter', sans-serif" font-size="48" font-weight="700" letter-spacing="-1.2">Webdesign &amp; Digitale Präsenz</text>
+  <text x="84" y="302" fill="#9CA3AF" font-family="'Inter', sans-serif" font-size="24">Webdesign &amp; Relaunch · Local SEO · Betreuung</text>
+
+  <g transform="translate(84, 366)">
+    <rect width="260" height="44" rx="22" fill="#2563EB"/>
+    <text x="130" y="28" text-anchor="middle" fill="#FFFFFF" font-family="'Plus Jakarta Sans', sans-serif" font-size="16" font-weight="700">Kostenlose Analyse</text>
+  </g>
+
+  <line x1="84" y1="458" x2="940" y2="458" stroke="rgba(255,255,255,0.1)"/>
+  <text x="84" y="498" fill="#9CA3AF" font-family="'JetBrains Mono', monospace" font-size="15" letter-spacing="1.2">REGION STUTTGART · GERLINGEN · LEONBERG</text>
+  <text x="940" y="498" text-anchor="end" fill="#60A5FA" font-family="'JetBrains Mono', monospace" font-size="15" font-weight="600">bysolitude.de</text>
+</svg>

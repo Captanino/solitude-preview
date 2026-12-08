@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Zahnarztpraxis Dr. Keller — Leonberg (Konzept-Studie)</title>
+  <link rel="icon" type="image/svg+xml" href="../../assets/logos/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&family=Plus+Jakarta+Sans:wght@600;700&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Inter', sans-serif;
+      background: #F4F8F7;
+      color: #0F2925;
+      line-height: 1.65;
+    }
+    .solitude-bar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: #0A0B0E;
+      color: #F6F5F1;
+      padding: 10px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.75rem;
+      border-bottom: 1px solid rgba(255,255,255,0.12);
+    }
+    .solitude-bar a { color: #60A5FA; text-decoration: none; font-weight: 600; }
+    .container { width: min(1100px, calc(100% - 40px)); margin: 0 auto; }
+    header {
+      padding: 22px 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid rgba(15, 41, 37, 0.1);
+    }
+    .logo-med {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-weight: 700;
+      font-size: 1.15rem;
+    }
+    .cta-pill {
+      background: #0F766E;
+      color: #FFFFFF;
+      text-decoration: none;
+      padding: 11px 20px;
+      border-radius: 999px;
+      font-weight: 600;
+      font-size: 0.88rem;
+    }
+    .hero {
+      padding: 76px 0;
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 36px;
+      align-items: center;
+    }
+    .pill {
+      display: inline-block;
+      background: #D9EFEA;
+      color: #0F5C55;
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      margin-bottom: 16px;
+    }
+    h1 {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: clamp(2rem, 4vw, 3.1rem);
+      line-height: 1.1;
+      letter-spacing: -0.03em;
+    }
+    .hero p { margin-top: 16px; color: #3D5B56; font-size: 1.04rem; }
+    .hours-box {
+      background: #FFFFFF;
+      border: 1px solid rgba(15, 41, 37, 0.12);
+      border-radius: 18px;
+      padding: 28px;
+      box-shadow: 0 12px 32px -12px rgba(15, 41, 37, 0.1);
+    }
+    .hours-row {
+      display: flex;
+      justify-content: space-between;
+      padding: 10px 0;
+      border-bottom: 1px solid #E6F0EE;
+      font-size: 0.92rem;
+    }
+    .hours-row:last-child { border-bottom: none; }
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+      padding-bottom: 72px;
+    }
+    .treat-card {
+      background: #FFFFFF;
+      border: 1px solid rgba(15, 41, 37, 0.1);
+      border-radius: 16px;
+      padding: 26px;
+    }
+    .treat-card h3 { font-family: 'Plus Jakarta Sans', sans-serif; margin-bottom: 8px; }
+    .treat-card p { color: #3D5B56; font-size: 0.92rem; }
+    footer {
+      border-top: 1px solid rgba(15, 41, 37, 0.1);
+      padding: 28px 0;
+      font-size: 0.86rem;
+      color: #4D6B66;
+    }
+    @media (max-width: 820px) {
+      .hero, .grid-3 { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="solitude-bar">
+    <span>SOLITUDE KONZEPT-STUDIE · BRANCHE: ARZTPRAXIS</span>
+    <a href="../index.html#projekte">← Zurück zu SOLITUDE</a>
+  </div>
+
+  <div class="container">
+    <header>
+      <div class="logo-med">Zahnarztpraxis Dr. Keller</div>
+      <a href="#zeiten" class="cta-pill">Termin anfragen</a>
+    </header>
+
+    <section class="hero">
+      <div>
+        <span class="pill">Leonberg · Auch für Angstpatienten</span>
+        <h1>Zahnmedizin mit Ruhe, Zeit und Feingefühl.</h1>
+        <p>Moderne Prophylaxe, schmerzarme Behandlungen und verständliche Aufklärung ohne Zeitdruck – für die ganze Familie in Leonberg und Gerlingen.</p>
+        <div style="margin-top:26px;">
+          <a href="#zeiten" class="cta-pill">Jetzt Wunschtermin anfragen</a>
+        </div>
+      </div>
+
+      <aside class="hours-box" id="zeiten">
+        <strong style="font-family:'Plus Jakarta Sans',sans-serif; font-size:1.1rem; display:block; margin-bottom:12px;">Sprechzeiten</strong>
+        <div class="hours-row"><span>Mo, Di, Do</span><strong>08:00 – 18:00</strong></div>
+        <div class="hours-row"><span>Mittwoch</span><strong>08:00 – 13:00</strong></div>
+        <div class="hours-row"><span>Freitag</span><strong>08:00 – 14:00</strong></div>
+        <p style="margin-top:14px; font-size:0.86rem; color:#0F766E; font-weight:600;">Tel: 07152 / 000 000 · Parkplätze direkt vor der Praxis</p>
+      </aside>
+    </section>
+
+    <section class="grid-3">
+      <article class="treat-card">
+        <h3>Prophylaxe &amp; Reinigung</h3>
+        <p>Sanfte professionelle Zahnreinigung zum langfristigen Erhalt Ihrer natürlichen Zähne.</p>
+      </article>
+      <article class="treat-card">
+        <h3>Ästhetische Zahnheilkunde</h3>
+        <p>Unauffällige Keramikfüllungen, Veneers und schonendes Bleaching auf medizinischem Niveau.</p>
+      </article>
+      <article class="treat-card">
+        <h3>Implantologie</h3>
+        <p>Digital geplante Zahnimplantate für sicheren Halt und ein natürliches Kaugefühl.</p>
+      </article>
+    </section>
+
+    <footer>
+      Fiktive Konzept-Demo erstellt von <strong>SOLITUDE</strong> · Bahnhofstraße 14 · 71229 Leonberg
+    </footer>
+  </div>
+</body>
+</html>

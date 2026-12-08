@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1080" width="1080" height="1080" fill="none" role="img" aria-label="SOLITUDE Instagram Before After Showcase">
+  <defs>
+    <radialGradient id="igGlow" cx="50%" cy="20%" r="60%">
+      <stop offset="0%" stop-color="#2563EB" stop-opacity="0.26"/>
+      <stop offset="100%" stop-color="#0A0B0E" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1080" height="1080" fill="#0A0B0E"/>
+  <rect width="1080" height="1080" fill="url(#igGlow)"/>
+
+  <!-- Header -->
+  <g transform="translate(84, 78)">
+    <path d="M13 6H42V13H14V20.5H24.5L17.5 27.5H6V13L13 6Z" fill="#F6F5F1"/>
+    <path d="M26.5 20.5H28.5L21.5 27.5H19.5L26.5 20.5Z" fill="#3B82F6"/>
+    <path d="M35 42H6V35H34V27.5H23.5L30.5 20.5H42V35L35 42Z" fill="#F6F5F1"/>
+    <text x="64" y="34" fill="#F6F5F1" font-family="'Plus Jakarta Sans', sans-serif" font-size="26" font-weight="800" letter-spacing="5">SOLITUDE</text>
+  </g>
+  <text x="996" y="110" text-anchor="end" fill="#9CA3AF" font-family="'JetBrains Mono', monospace" font-size="16" letter-spacing="1.5">RELAUNCH-VERGLEICH</text>
+
+  <text x="84" y="218" fill="#F6F5F1" font-family="'Plus Jakarta Sans', sans-serif" font-size="54" font-weight="700" letter-spacing="-1.5">Der Unterschied in 3 Sekunden.</text>
+
+  <!-- BEFORE CARD -->
+  <rect x="84" y="286" width="912" height="270" rx="22" fill="#161821" stroke="rgba(239,68,68,0.4)" stroke-width="2"/>
+  <rect x="120" y="324" width="188" height="36" rx="18" fill="rgba(239,68,68,0.16)"/>
+  <text x="214" y="347" text-anchor="middle" fill="#FCA5A5" font-family="'JetBrains Mono', monospace" font-size="15" font-weight="600">VORHER · 2011</text>
+  <text x="960" y="347" text-anchor="end" fill="#EF4444" font-family="'JetBrains Mono', monospace" font-size="20" font-weight="700">PageSpeed 34 / 100</text>
+  <text x="120" y="424" fill="#F6F5F1" font-family="'Plus Jakarta Sans', sans-serif" font-size="32" font-weight="700">⚠ „Nicht sicher“ · Mobil abgeschnitten</text>
+  <text x="120" y="476" fill="#9CA3AF" font-family="'Inter', sans-serif" font-size="22">Kunden müssen auf dem Smartphone zoomen und klicken zur Konkurrenz.</text>
+
+  <!-- AFTER CARD -->
+  <rect x="84" y="592" width="912" height="296" rx="22" fill="#12141A" stroke="#2563EB" stroke-width="2.5"/>
+  <rect x="120" y="632" width="236" height="36" rx="18" fill="rgba(16,185,129,0.18)"/>
+  <text x="238" y="655" text-anchor="middle" fill="#6EE7B7" font-family="'JetBrains Mono', monospace" font-size="15" font-weight="600">NACHHER · SOLITUDE</text>
+  <text x="960" y="655" text-anchor="end" fill="#10B981" font-family="'JetBrains Mono', monospace" font-size="20" font-weight="700">PageSpeed 99 / 100</text>
+  <text x="120" y="732" fill="#FFFFFF" font-family="'Plus Jakarta Sans', sans-serif" font-size="34" font-weight="700">✓ Mobiloptimiert · Klare Anfrage-Buttons</text>
+  <text x="120" y="784" fill="#D1D5DB" font-family="'Inter', sans-serif" font-size="22">Lädt in unter 0,8 Sekunden, inklusive SSL und lokaler Google-Struktur.</text>
+  <text x="120" y="838" fill="#60A5FA" font-family="'JetBrains Mono', monospace" font-size="18">Kostenlose Website-Analyse → bysolitude.de</text>
+
+  <!-- Footer -->
+  <text x="84" y="996" fill="#9CA3AF" font-family="'JetBrains Mono', monospace" font-size="17">GERLINGEN · STUTTGART · LEONBERG</text>
+  <text x="996" y="996" text-anchor="end" fill="#F6F5F1" font-family="'JetBrains Mono', monospace" font-size="17">kontakt@bysolitude.de</text>
+</svg>

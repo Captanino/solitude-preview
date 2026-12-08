@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SOLITUDE — Visitenkarte (85 × 55 mm Print)</title>
+  <link rel="icon" type="image/svg+xml" href="../assets/logos/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../assets/brand-tokens.css" />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: var(--font-body);
+      background: #E7E4DC;
+      color: var(--text-dark);
+      min-height: 100vh;
+      padding: 36px 20px 64px;
+    }
+    .toolbar {
+      max-width: 780px;
+      margin: 0 auto 32px;
+      background: var(--bg-dark);
+      color: #FFFFFF;
+      padding: 16px 22px;
+      border-radius: 14px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+    .toolbar p { font-size: 0.86rem; color: #D1D5DB; }
+    .toolbar-actions { display: flex; gap: 10px; }
+    .btn {
+      padding: 9px 16px;
+      border-radius: 999px;
+      border: 1px solid rgba(255,255,255,0.18);
+      background: transparent;
+      color: #FFFFFF;
+      font-family: var(--font-display);
+      font-weight: 600;
+      font-size: 0.84rem;
+      cursor: pointer;
+      text-decoration: none;
+    }
+    .btn-primary { background: var(--accent); border-color: var(--accent); }
+
+    .sheet {
+      max-width: 780px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 32px;
+    }
+    .side-label {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      color: #525866;
+      margin-bottom: 8px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    /* Standard EU Business Card: 85mm x 55mm (scaled nicely on screen via mm units) */
+    .card {
+      width: 85mm;
+      height: 55mm;
+      border-radius: 3mm;
+      overflow: hidden;
+      box-shadow: 0 20px 44px -16px rgba(10, 11, 14, 0.35);
+      position: relative;
+    }
+
+    /* Front: Obsidian Minimalist */
+    .card-front {
+      background: #0A0B0E;
+      color: #F6F5F1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 7mm;
+    }
+    .card-front img { width: 42mm; height: auto; }
+    .front-corner {
+      position: absolute;
+      bottom: 4.5mm;
+      font-family: var(--font-mono);
+      font-size: 6.2pt;
+      letter-spacing: 0.14em;
+      color: #9CA3AF;
+    }
+
+    /* Back: Warm Alabaster */
+    .card-back {
+      background: #F6F5F1;
+      color: #0A0B0E;
+      padding: 6.5mm 7mm;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      border: 0.2mm solid rgba(10, 11, 14, 0.14);
+    }
+    .back-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+    }
+    .person-name {
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: 11.5pt;
+      letter-spacing: -0.02em;
+    }
+    .person-role {
+      font-family: var(--font-mono);
+      font-size: 6.8pt;
+      color: #2563EB;
+      margin-top: 1mm;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+    .back-bottom {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 4mm;
+    }
+    .contact-lines {
+      font-size: 7.4pt;
+      line-height: 1.55;
+      color: #27272A;
+    }
+    .contact-lines strong { font-weight: 600; color: #0A0B0E; }
+    .qr-box {
+      width: 14mm;
+      height: 14mm;
+      border: 0.35mm solid #0A0B0E;
+      border-radius: 1.5mm;
+      padding: 1.2mm;
+      background: #FFFFFF;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    [contenteditable="true"]:hover {
+      outline: 1px dashed rgba(37, 99, 235, 0.6);
+      border-radius: 2px;
+    }
+
+    @media print {
+      body { background: #FFFFFF; padding: 10mm; }
+      .toolbar, .side-label { display: none !important; }
+      .card { box-shadow: none; page-break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+  <div class="toolbar">
+    <div>
+      <strong>SOLITUDE Visitenkarte (85 × 55 mm)</strong>
+      <p>Arka yüzdeki metinlere tıklayarak kendi adınızı/numaranızı doğrudan düzenleyebilirsiniz.</p>
+    </div>
+    <div class="toolbar-actions">
+      <a href="../brand-guidelines.html" class="btn">← Brand Book</a>
+      <button class="btn btn-primary" onclick="window.print()">Als PDF drucken</button>
+    </div>
+  </div>
+
+  <main class="sheet">
+    <div>
+      <div class="side-label">Vorderseite (Ön Yüz — Obsidian)</div>
+      <section class="card card-front">
+        <img src="../assets/logos/solitude-logo-stacked-light.svg" alt="SOLITUDE" />
+        <span class="front-corner">GERLINGEN · STUTTGART</span>
+      </section>
+    </div>
+
+    <div>
+      <div class="side-label">Rückseite (Arka Yüz — Düzenlenebilir)</div>
+      <section class="card card-back">
+        <div class="back-top">
+          <div>
+            <div class="person-name" contenteditable="true">[Vorname Nachname]</div>
+            <div class="person-role" contenteditable="true">Inhaber · Webdesign &amp; Digitale Präsenz</div>
+          </div>
+          <img src="../assets/logos/solitude-mark-dark.svg" alt="SOLITUDE Mark" style="width:7mm; height:7mm;" />
+        </div>
+
+        <div class="back-bottom">
+          <div class="contact-lines" contenteditable="true">
+            <strong>T</strong> +49 170 0000000<br />
+            <strong>E</strong> kontakt@bysolitude.de<br />
+            <strong>W</strong> https://bysolitude.de<br />
+            70839 Gerlingen · Region Stuttgart
+          </div>
+
+          <div class="qr-box" title="QR Code Platzhalter (bysolitude.de)">
+            <svg viewBox="0 0 24 24" width="100%" height="100%" fill="#0A0B0E">
+              <rect x="1" y="1" width="7" height="7" rx="1"/>
+              <rect x="2.5" y="2.5" width="4" height="4" fill="#FFF"/>
+              <rect x="3.5" y="3.5" width="2" height="2"/>
+              <rect x="16" y="1" width="7" height="7" rx="1"/>
+              <rect x="17.5" y="2.5" width="4" height="4" fill="#FFF"/>
+              <rect x="18.5" y="3.5" width="2" height="2"/>
+              <rect x="1" y="16" width="7" height="7" rx="1"/>
+              <rect x="2.5" y="17.5" width="4" height="4" fill="#FFF"/>
+              <rect x="3.5" y="18.5" width="2" height="2"/>
+              <rect x="10" y="2" width="2" height="2"/>
+              <rect x="12" y="4" width="2" height="2"/>
+              <rect x="10" y="8" width="4" height="2"/>
+              <rect x="2" y="10" width="4" height="2"/>
+              <rect x="8" y="12" width="4" height="2"/>
+              <rect x="14" y="10" width="2" height="4"/>
+              <rect x="18" y="12" width="5" height="2"/>
+              <rect x="10" y="16" width="2" height="5"/>
+              <rect x="14" y="16" width="4" height="2"/>
+              <rect x="16" y="20" width="7" height="3"/>
+              <rect x="20" y="16" width="3" height="2"/>
+            </svg>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+</body>
+</html>

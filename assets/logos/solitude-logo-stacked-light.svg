@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 124" width="260" height="124" fill="none" role="img" aria-label="SOLITUDE Stacked Logo Light">
+  <title>SOLITUDE — Webdesign &amp; Digitale Präsenz</title>
+  <g transform="translate(106, 8)">
+    <path d="M13 6H42V13H14V20.5H24.5L17.5 27.5H6V13L13 6Z" fill="#F6F5F1"/>
+    <path d="M26.5 20.5H28.5L21.5 27.5H19.5L26.5 20.5Z" fill="#3B82F6"/>
+    <path d="M35 42H6V35H34V27.5H23.5L30.5 20.5H42V35L35 42Z" fill="#F6F5F1"/>
+  </g>
+  <text x="130" y="88" text-anchor="middle" fill="#F6F5F1" font-family="'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif" font-size="24" font-weight="800" letter-spacing="5">SOLITUDE</text>
+  <text x="130" y="109" text-anchor="middle" fill="#9CA3AF" font-family="'JetBrains Mono', monospace" font-size="9.5" font-weight="500" letter-spacing="2.2">WEBDESIGN &amp; DIGITALE PRÄSENZ</text>
+</svg>
