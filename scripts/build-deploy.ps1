@@ -51,7 +51,7 @@ Get-ChildItem -Path $distDir -Recurse -Filter "*.html" | ForEach-Object {
   foreach ($m in $matches) {
     $val = $m.Groups[1].Value
     if ($val -match '^(https?:|mailto:|tel:|#|data:)') { continue }
-    $clean = ($val -split '#')[0]
+    $clean = ($val -split '[?#]')[0]
     if ([string]::IsNullOrWhiteSpace($clean)) { continue }
     $target = Join-Path $htmlFile.DirectoryName $clean
     if (-not (Test-Path $target)) {
