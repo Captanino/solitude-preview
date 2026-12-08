@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Brenner Kfz-Meisterbetrieb &amp; Technik · Leonberg</title>
+  <link rel="icon" type="image/svg+xml" href="../../../assets/logos/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --asphalt: #0D0F12;
+      --steel: #171A20;
+      --paper: #F7F7F5;
+      --white: #FFFFFF;
+      --ink: #111317;
+      --muted: #5B616E;
+      --signal: #D9381E;
+      --line-dark: rgba(255, 255, 255, 0.1);
+      --line-light: rgba(17, 19, 23, 0.11);
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--paper);
+      color: var(--ink);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; text-decoration: none; }
+    .container { width: min(1160px, calc(100% - 44px)); margin: 0 auto; }
+
+    /* Top Strip */
+    .top-strip {
+      background: #07080A;
+      color: #D1D5DB;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.72rem;
+      padding: 8px 0;
+      border-bottom: 1px solid var(--line-dark);
+    }
+    .top-strip-inner {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    /* Header */
+    header {
+      background: var(--asphalt);
+      color: var(--white);
+      border-bottom: 1px solid var(--line-dark);
+      position: sticky;
+      top: 0;
+      z-index: 40;
+    }
+    .nav-inner {
+      height: 70px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+    }
+    .logo-auto {
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 700;
+      font-size: 1.18rem;
+      letter-spacing: 0.02em;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .logo-bar { width: 4px; height: 20px; background: var(--signal); display: inline-block; }
+    .nav-links { display: flex; gap: 24px; font-size: 0.88rem; color: #D1D5DB; }
+    .nav-links a:hover { color: #FFFFFF; }
+    .btn-red {
+      background: var(--signal);
+      color: #FFFFFF;
+      padding: 10px 18px;
+      border-radius: 6px;
+      font-weight: 600;
+      font-size: 0.86rem;
+      border: none;
+      cursor: pointer;
+    }
+
+    /* Hero */
+    .hero {
+      background: var(--asphalt);
+      color: var(--white);
+      padding: 72px 0 80px;
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.18fr 0.82fr;
+      gap: 36px;
+      align-items: center;
+    }
+    .tag {
+      display: inline-block;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.72rem;
+      color: #FCA5A5;
+      border: 1px solid rgba(217, 56, 30, 0.5);
+      background: rgba(217, 56, 30, 0.14);
+      padding: 4px 10px;
+      border-radius: 4px;
+      margin-bottom: 16px;
+    }
+    h1 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: clamp(2.2rem, 4.6vw, 3.6rem);
+      line-height: 1.05;
+      letter-spacing: -0.03em;
+    }
+    .hero p { margin-top: 16px; color: #9CA3AF; font-size: 1.04rem; max-width: 52ch; }
+    .hero-btns { margin-top: 26px; display: flex; flex-wrap: wrap; gap: 12px; }
+    .btn-outline-w {
+      border: 1px solid rgba(255,255,255,0.22);
+      color: #FFFFFF;
+      padding: 10px 18px;
+      border-radius: 6px;
+      font-size: 0.88rem;
+    }
+
+    .status-panel {
+      background: var(--steel);
+      border: 1px solid var(--line-dark);
+      border-radius: 10px;
+      padding: 26px;
+    }
+    .status-panel h3 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 1.1rem;
+      margin-bottom: 14px;
+    }
+    .st-row {
+      display: flex;
+      justify-content: space-between;
+      padding: 10px 0;
+      border-bottom: 1px solid var(--line-dark);
+      font-size: 0.88rem;
+    }
+    .st-row:last-child { border-bottom: none; }
+    .st-row span { color: #9CA3AF; }
+
+    /* Interactive Calculator */
+    .section { padding: 72px 0; }
+    .calc-wrap {
+      background: var(--white);
+      border: 1px solid var(--line-light);
+      border-radius: 12px;
+      padding: 32px;
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 32px;
+      box-shadow: 0 18px 42px -24px rgba(0, 0, 0, 0.14);
+    }
+    .calc-wrap h2 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 1.75rem;
+      letter-spacing: -0.02em;
+    }
+    .cls-tabs {
+      margin-top: 18px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .cls-btn {
+      padding: 8px 14px;
+      border: 1px solid var(--line-light);
+      background: var(--paper);
+      border-radius: 6px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .cls-btn.active {
+      background: var(--asphalt);
+      color: #FFFFFF;
+      border-color: var(--asphalt);
+    }
+    .service-checks {
+      margin-top: 18px;
+      display: grid;
+      gap: 10px;
+    }
+    .chk-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px 14px;
+      border: 1px solid var(--line-light);
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 0.9rem;
+    }
+    .chk-row input { margin-right: 10px; accent-color: var(--signal); }
+    .chk-price { font-family: 'JetBrains Mono', monospace; font-size: 0.82rem; color: var(--muted); }
+
+    .calc-summary {
+      background: var(--asphalt);
+      color: #FFFFFF;
+      border-radius: 10px;
+      padding: 26px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .sum-label {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.72rem;
+      color: #9CA3AF;
+      text-transform: uppercase;
+    }
+    .sum-total {
+      margin-top: 8px;
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 2.5rem;
+      font-weight: 700;
+    }
+    .sum-list {
+      margin-top: 16px;
+      padding-top: 14px;
+      border-top: 1px solid var(--line-dark);
+      font-size: 0.85rem;
+      color: #D1D5DB;
+      display: grid;
+      gap: 6px;
+    }
+
+    /* Services Grid */
+    .svc-grid {
+      margin-top: 32px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+    .svc-card {
+      background: var(--white);
+      border: 1px solid var(--line-light);
+      border-radius: 10px;
+      padding: 24px;
+    }
+    .svc-num { font-family: 'JetBrains Mono', monospace; font-size: 0.74rem; color: var(--signal); }
+    .svc-card h3 { font-family: 'Space Grotesk', sans-serif; font-size: 1.15rem; margin-top: 8px; }
+    .svc-card p { margin-top: 8px; font-size: 0.88rem; color: var(--muted); }
+
+    .booking-box {
+      background: var(--white);
+      border: 1px solid var(--line-light);
+      border-radius: 12px;
+      padding: 32px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 28px;
+      align-items: center;
+    }
+    .booking-note {
+      background: var(--paper);
+      border: 1px solid var(--line-light);
+      padding: 16px;
+      border-radius: 8px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.8rem;
+    }
+
+    footer {
+      background: var(--asphalt);
+      color: #9CA3AF;
+      padding: 28px 0;
+      font-size: 0.82rem;
+    }
+    @media (max-width: 860px) {
+      .hero-grid, .calc-wrap, .svc-grid, .booking-box { grid-template-columns: 1fr; }
+      .nav-links { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="top-strip">
+    <div class="container top-strip-inner">
+      <span>BRENNER KFZ-MEISTERBETRIEB · HERTICHSTRASSE 28 · 71229 LEONBERG</span>
+      <span>MO–FR 07:30–18:00 · TEL: 07152 / 000 000</span>
+    </div>
+  </div>
+
+  <header>
+    <div class="container nav-inner">
+      <a href="#top" class="logo-auto"><span class="logo-bar"></span> BRENNER KFZ-TECHNIK</a>
+      <nav class="nav-links">
+        <a href="#rechner">Preis-Rechner</a>
+        <a href="#leistungen">Werkstatt</a>
+        <a href="#termin">Termin</a>
+      </nav>
+      <a href="#termin" class="btn-red">Werkstatt-Termin</a>
+    </div>
+  </header>
+
+  <section class="hero" id="top">
+    <div class="container hero-grid">
+      <div>
+        <span class="tag">FREIE MEISTERWERKSTATT · ALLE MARKEN &amp; E-FAHRZEUGE</span>
+        <h1>Ehrliche Diagnose. Präzise Wartung nach Herstellervorgabe.</h1>
+        <p>Von der jährlichen Inspektion mit voller Herstellergarantie bis zu HU/AU im Haus, Bremsenservice und Hochvolt-Technik für E-Autos und Hybride.</p>
+        <div class="hero-btns">
+          <a href="#rechner" class="btn-red">Inspektions-Richtpreis berechnen</a>
+          <a href="#leistungen" class="btn-outline-w">Leistungen ansehen</a>
+        </div>
+      </div>
+
+      <aside class="status-panel">
+        <h3>Werkstatt-Standards</h3>
+        <div class="st-row"><span>Herstellergarantie</span><strong>Bleibt 100 % erhalten</strong></div>
+        <div class="st-row"><span>HU / AU im Haus</span><strong>Jeden Di &amp; Do</strong></div>
+        <div class="st-row"><span>Ersatzwagen</span><strong>Ab 25 € / Tag</strong></div>
+        <div class="st-row"><span>Kundenbewertung</span><strong>4,9 ★ (210 Bewertungen)</strong></div>
+      </aside>
+    </div>
+  </section>
+
+  <section class="section" id="rechner">
+    <div class="container">
+      <div class="calc-wrap">
+        <div>
+          <h2>Transparenter Service-Rechner</h2>
+          <p style="color:var(--muted); font-size:0.92rem; margin-top:4px;">Wählen Sie Ihre Fahrzeugklasse und gewünschten Leistungen für eine erste Orientierung:</p>
+
+          <div class="cls-tabs" role="group" aria-label="Fahrzeugklasse">
+            <button type="button" class="cls-btn active" data-mult="1">Kleinwagen / Kompakt</button>
+            <button type="button" class="cls-btn" data-mult="1.2">Limousine / Kombi</button>
+            <button type="button" class="cls-btn" data-mult="1.35">SUV / Transporter</button>
+          </div>
+
+          <div class="service-checks" id="calcChecks">
+            <label class="chk-row">
+              <span><input type="checkbox" data-base="220" data-name="Inspektion nach Herstellervorgabe" checked /> Inspektion nach Herstellervorgabe</span>
+              <span class="chk-price">ab 220 €</span>
+            </label>
+            <label class="chk-row">
+              <span><input type="checkbox" data-base="145" data-name="HU / AU Abnahme im Haus" /> HU / AU Abnahme im Haus</span>
+              <span class="chk-price">145 €</span>
+            </label>
+            <label class="chk-row">
+              <span><input type="checkbox" data-base="180" data-name="Bremsenservice Vorderachse" /> Bremsenservice (Klötze &amp; Prüfung)</span>
+              <span class="chk-price">ab 180 €</span>
+            </label>
+            <label class="chk-row">
+              <span><input type="checkbox" data-base="89" data-name="Klimaanlagen-Wartung &amp; Desinfektion" /> Klimawartung &amp; Desinfektion</span>
+              <span class="chk-price">89 €</span>
+            </label>
+            <label class="chk-row">
+              <span><input type="checkbox" data-base="55" data-name="Räderwechsel inkl. Einlagerung" /> Räderwechsel inkl. Saison-Einlagerung</span>
+              <span class="chk-price">55 €</span>
+            </label>
+          </div>
+        </div>
+
+        <div class="calc-summary">
+          <div>
+            <span class="sum-label">UNVERBINDLICHER RICHTPREIS</span>
+            <div class="sum-total" id="calcTotal">ab 220 €</div>
+            <div class="sum-list" id="calcItems"></div>
+          </div>
+          <a href="#termin" class="btn-red" id="transferBtn" style="text-align:center; margin-top:20px;">Auswahl für Termin übernehmen →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="leistungen" style="padding-top:10px;">
+    <div class="container">
+      <h2 style="font-family:'Space Grotesk',sans-serif; font-size:1.9rem;">Unsere Meister-Leistungen</h2>
+      <div class="svc-grid">
+        <article class="svc-card">
+          <span class="svc-num">01 / DIAGNOSE</span>
+          <h3>Elektronik &amp; Fehlerspeicher</h3>
+          <p>Markenübergreifende Systemdiagnose für Verbrenner, Hybrid- und Elektrofahrzeuge ohne langes Teiletauschen.</p>
+        </article>
+        <article class="svc-card">
+          <span class="svc-num">02 / SICHERHEIT</span>
+          <h3>Fahrwerk, Bremsen &amp; Achsvermessung</h3>
+          <p>Präzise 3D-Achsvermessung und Erstausrüster-Ersatzteile für sicheres Fahrverhalten.</p>
+        </article>
+        <article class="svc-card">
+          <span class="svc-num">03 / SAISON</span>
+          <h3>Reifenservice &amp; Einlagerung</h3>
+          <p>Auswuchten, RDKS-Programmierung und fachgerechte Einlagerung Ihrer Sommerräder oder Winterräder.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="termin" style="padding-top:10px;">
+    <div class="container booking-box">
+      <div>
+        <h2 style="font-family:'Space Grotesk',sans-serif; font-size:1.75rem;">Direkt Termin anfragen</h2>
+        <p style="color:var(--muted); margin-top:8px;">Rufen Sie uns direkt unter <strong>07152 / 000 000</strong> an oder senden Sie Ihre gewählte Service-Auswahl bequem per Klick.</p>
+      </div>
+      <div class="booking-note" id="bookingOutput">
+        Ausgewählte Leistungen: Inspektion nach Herstellervorgabe · Fahrzeugklasse: Kleinwagen / Kompakt
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container" style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:12px;">
+      <span>Brenner Kfz-Meisterbetrieb · Hertichstraße 28 · 71229 Leonberg</span>
+      <span>Fiktives Showcase-Projekt erstellt von <strong>SOLITUDE</strong></span>
+    </div>
+  </footer>
+
+  <script>
+    let mult = 1;
+    let clsName = 'Kleinwagen / Kompakt';
+    const clsBtns = document.querySelectorAll('.cls-btn');
+    const checks = document.querySelectorAll('#calcChecks input[type="checkbox"]');
+    const totalEl = document.getElementById('calcTotal');
+    const itemsEl = document.getElementById('calcItems');
+    const bookingEl = document.getElementById('bookingOutput');
+
+    function updateCalc() {
+      let sum = 0;
+      const names = [];
+      checks.forEach((c) => {
+        if (c.checked) {
+          sum += Math.round(Number(c.dataset.base) * mult);
+          names.push(c.dataset.name);
+        }
+      });
+      totalEl.textContent = sum > 0 ? `ab ${sum} €` : '0 €';
+      itemsEl.innerHTML = names.length
+        ? names.map((n) => `<span>✓ ${n}</span>`).join('')
+        : '<span>Bitte mindestens eine Leistung wählen.</span>';
+      bookingEl.textContent = `Ausgewählte Leistungen: ${names.join(', ') || 'Keine'} · Fahrzeugklasse: ${clsName} · Richtpreis: ab ${sum} €`;
+    }
+
+    clsBtns.forEach((b) => {
+      b.addEventListener('click', () => {
+        clsBtns.forEach((x) => x.classList.remove('active'));
+        b.classList.add('active');
+        mult = Number(b.dataset.mult);
+        clsName = b.textContent;
+        updateCalc();
+      });
+    });
+    checks.forEach((c) => c.addEventListener('change', updateCalc));
+    updateCalc();
+  </script>
+</body>
+</html>

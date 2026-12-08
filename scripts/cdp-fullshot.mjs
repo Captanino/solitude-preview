@@ -103,6 +103,8 @@ try {
   ws.close();
 } finally {
   chrome.kill();
-  await sleep(250);
-  fs.rmSync(userDir, { recursive: true, force: true });
+  await sleep(450);
+  try {
+    fs.rmSync(userDir, { recursive: true, force: true });
+  } catch {}
 }

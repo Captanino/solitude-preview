@@ -5,6 +5,9 @@ $outDir = Join-Path $root "assets\previews"
 $cdpScript = Join-Path $PSScriptRoot "cdp-fullshot.mjs"
 New-Item -ItemType Directory -Path $outDir -Force | Out-Null
 
+# Clean up old preview files so only dedicated 3D Showcase projects remain
+Get-ChildItem -Path $outDir -File | Remove-Item -Force -ErrorAction SilentlyContinue
+
 $chrome = "C:\Program Files\Google\Chrome\Application\chrome.exe"
 if (-not (Test-Path $chrome)) {
   $chrome = "C:\Program Files (x86)\Google\Chrome\Application\chrome.exe"
@@ -17,10 +20,9 @@ $ffmpeg = (Get-Command ffmpeg -ErrorAction Stop).Source
 $node = (Get-Command node -ErrorAction Stop).Source
 
 $targets = @(
-  @{ slug = "lavanta-market"; path = "website\projects\lavanta-market\index.html" },
-  @{ slug = "weber-sanitaer"; path = "website\demos\weber-sanitaer.html" },
-  @{ slug = "osteria-vela";   path = "website\demos\osteria-vela.html" },
-  @{ slug = "praxis-keller";  path = "website\demos\praxis-keller.html" }
+  @{ slug = "lavanta-market";   path = "website\projects\lavanta-market\index.html" },
+  @{ slug = "atelier-kraft";    path = "website\projects\atelier-kraft\index.html" },
+  @{ slug = "autohaus-brenner"; path = "website\projects\autohaus-brenner\index.html" }
 )
 
 foreach ($t in $targets) {
@@ -42,11 +44,9 @@ foreach ($t in $targets) {
   $prevEAP = $ErrorActionPreference
   $ErrorActionPreference = "Continue"
 
-  # 1. Poster JPEG (960x600 top hero)
   & $ffmpeg -y -loglevel error -i $rawPng -vf "crop=1280:800:0:0,scale=960:600" -q:v 4 $posterJpg
   $ffCode1 = $LASTEXITCODE
 
-  # 2. 6-second seamless sinusoidal vertical scroll walkthrough MP4
   & $ffmpeg -y -loglevel error -loop 1 -i $rawPng -t 6 `
     -vf "crop=1280:800:0:'(ih-800)*(0.5-0.5*cos(2*PI*t/6))',scale=960:600" `
     -r 30 -c:v libx264 -pix_fmt yuv420p -movflags +faststart -crf 24 -an `

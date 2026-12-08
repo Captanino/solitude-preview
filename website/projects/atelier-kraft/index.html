@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Atelier KRAFT — Architektur &amp; Innenausbau · Stuttgart</title>
+  <link rel="icon" type="image/svg+xml" href="../../../assets/logos/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --stone: #F3F1EC;
+      --paper: #FAF9F6;
+      --ink: #141413;
+      --muted: #62605B;
+      --bronze: #9A5B3A;
+      --line: rgba(20, 20, 19, 0.12);
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--stone);
+      color: var(--ink);
+      font-family: 'Inter', -apple-system, sans-serif;
+      font-size: 15px;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; text-decoration: none; }
+    .container { width: min(1220px, calc(100% - 48px)); margin: 0 auto; }
+
+    /* Top Bar */
+    .topbar {
+      border-bottom: 1px solid var(--line);
+      background: rgba(243, 241, 236, 0.9);
+      backdrop-filter: blur(12px);
+      position: sticky;
+      top: 0;
+      z-index: 40;
+    }
+    .topbar-inner {
+      height: 68px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+    }
+    .brand {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 1.55rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+    }
+    .brand span {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.68rem;
+      color: var(--muted);
+      letter-spacing: 0.1em;
+    }
+    .nav { display: flex; gap: 28px; font-size: 0.86rem; color: var(--muted); }
+    .nav a:hover { color: var(--ink); }
+    .nav-cta {
+      padding: 9px 18px;
+      border: 1px solid var(--ink);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.74rem;
+      letter-spacing: 0.06em;
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+    .nav-cta:hover { background: var(--ink); color: var(--stone); }
+
+    /* Hero */
+    .hero {
+      padding: 64px 0 72px;
+      border-bottom: 1px solid var(--line);
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 48px;
+      align-items: end;
+    }
+    .coords {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.72rem;
+      letter-spacing: 0.12em;
+      color: var(--bronze);
+      margin-bottom: 18px;
+    }
+    h1 {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: clamp(2.8rem, 5.8vw, 4.9rem);
+      font-weight: 500;
+      line-height: 0.98;
+      letter-spacing: -0.02em;
+    }
+    h1 em { font-style: italic; color: var(--bronze); font-weight: 400; }
+    .hero-lead {
+      margin-top: 24px;
+      max-width: 50ch;
+      color: var(--muted);
+      font-size: 1rem;
+    }
+    .hero-actions {
+      margin-top: 28px;
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+    .btn-dark {
+      background: var(--ink);
+      color: var(--stone);
+      padding: 13px 24px;
+      font-size: 0.86rem;
+      font-weight: 500;
+    }
+    .btn-line {
+      border: 1px solid var(--line);
+      padding: 13px 24px;
+      font-size: 0.86rem;
+      background: var(--paper);
+    }
+    .elevation-frame {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      padding: 24px;
+    }
+    .elevation-meta {
+      margin-top: 12px;
+      padding-top: 10px;
+      border-top: 1px solid var(--line);
+      display: flex;
+      justify-content: space-between;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.7rem;
+      color: var(--muted);
+    }
+
+    /* Key Figures Strip */
+    .figures {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      border-bottom: 1px solid var(--line);
+    }
+    .fig-cell {
+      padding: 24px 0;
+      border-right: 1px solid var(--line);
+      padding-inline: 22px;
+    }
+    .fig-cell:first-child { padding-left: 0; }
+    .fig-cell:last-child { border-right: none; }
+    .fig-num {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 2.2rem;
+      font-weight: 600;
+      line-height: 1;
+    }
+    .fig-label {
+      margin-top: 6px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.7rem;
+      color: var(--muted);
+      text-transform: uppercase;
+    }
+
+    /* Interactive Project Index */
+    .section { padding: 72px 0; border-bottom: 1px solid var(--line); }
+    .sec-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      flex-wrap: wrap;
+      gap: 18px;
+      margin-bottom: 34px;
+    }
+    .sec-head h2 {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: clamp(2rem, 3.6vw, 2.9rem);
+      font-weight: 500;
+      line-height: 1.05;
+    }
+    .filter-bar { display: flex; gap: 8px; flex-wrap: wrap; }
+    .f-btn {
+      border: 1px solid var(--line);
+      background: transparent;
+      padding: 8px 15px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.74rem;
+      cursor: pointer;
+      color: var(--muted);
+    }
+    .f-btn.active {
+      background: var(--ink);
+      color: var(--stone);
+      border-color: var(--ink);
+    }
+
+    .work-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+    .work-card {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.25s ease, border-color 0.25s ease;
+    }
+    .work-card:hover {
+      transform: translateY(-3px);
+      border-color: var(--ink);
+    }
+    .work-card.is-hidden { display: none; }
+    .work-blueprint {
+      height: 190px;
+      background: #ECE9E1;
+      border-bottom: 1px solid var(--line);
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .work-id {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.68rem;
+      color: var(--muted);
+      display: flex;
+      justify-content: space-between;
+    }
+    .work-body { padding: 22px; flex: 1; display: flex; flex-direction: column; }
+    .work-body h3 {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 1.45rem;
+      font-weight: 600;
+    }
+    .work-body p { margin-top: 8px; color: var(--muted); font-size: 0.88rem; }
+    .work-specs {
+      margin-top: 16px;
+      padding-top: 12px;
+      border-top: 1px solid var(--line);
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.7rem;
+      color: var(--muted);
+    }
+    .work-specs strong { color: var(--ink); display: block; font-weight: 500; }
+
+    /* Haltung / HOAI */
+    .hoai-grid {
+      display: grid;
+      grid-template-columns: 0.9fr 1.1fr;
+      gap: 48px;
+      align-items: start;
+    }
+    .hoai-list { border-top: 1px solid var(--line); }
+    .hoai-row {
+      padding: 18px 0;
+      border-bottom: 1px solid var(--line);
+      display: grid;
+      grid-template-columns: 90px 1fr;
+      gap: 16px;
+    }
+    .hoai-row span {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.74rem;
+      color: var(--bronze);
+    }
+    .hoai-row h4 { font-size: 1rem; font-weight: 600; margin-bottom: 4px; }
+    .hoai-row p { font-size: 0.88rem; color: var(--muted); }
+
+    /* Contact */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 40px;
+      align-items: center;
+    }
+    .contact-box {
+      background: var(--ink);
+      color: var(--stone);
+      padding: 34px;
+    }
+    .contact-box h3 {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 1.9rem;
+      font-weight: 500;
+    }
+    .contact-box p { margin-top: 10px; color: #C7C4BC; font-size: 0.92rem; }
+    .contact-meta {
+      margin-top: 22px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.78rem;
+      display: grid;
+      gap: 6px;
+      color: #EAE7DF;
+    }
+
+    footer {
+      padding: 28px 0;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.72rem;
+      color: var(--muted);
+    }
+    .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    @media (max-width: 900px) {
+      .hero-grid, .figures, .work-grid, .hoai-grid, .contact-grid { grid-template-columns: 1fr; }
+      .nav { display: none; }
+      .fig-cell { border-right: none; border-bottom: 1px solid var(--line); padding-left: 0; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a href="#top" class="brand">ATELIER KRAFT <span>STUTTGART</span></a>
+      <nav class="nav">
+        <a href="#bauten">Ausgewählte Bauten</a>
+        <a href="#haltung">Arbeitsweise</a>
+        <a href="#kontakt">Erstgespräch</a>
+      </nav>
+      <a href="#kontakt" class="nav-cta">TERMIN VEREINBAREN</a>
+    </div>
+  </header>
+
+  <section class="hero" id="top">
+    <div class="container hero-grid">
+      <div>
+        <div class="coords">48°46'30"N · 09°10'38"E · ARCHITEKTUR &amp; INNENAUSBAU</div>
+        <h1>Räume von <em>ruhiger Präzision</em> für Bestand und Neubau.</h1>
+        <p class="hero-lead">
+          Atelier KRAFT plant zeitlose Wohn- und Gewerbebauten in Stuttgart und Umgebung – vom ersten Vorentwurf über die Genehmigungsplanung bis zur präzisen Bauleitung vor Ort.
+        </p>
+        <div class="hero-actions">
+          <a href="#bauten" class="btn-dark">Werkverzeichnis ansehen</a>
+          <a href="#kontakt" class="btn-line">Unverbindliche Machbarkeit prüfen</a>
+        </div>
+      </div>
+
+      <div class="elevation-frame">
+        <svg viewBox="0 0 420 250" width="100%" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Architektonische Aufrisszeichnung">
+          <line x1="20" y1="215" x2="400" y2="215" stroke="#141413" stroke-width="1.5"/>
+          <rect x="62" y="95" width="296" height="120" stroke="#141413" stroke-width="1.4" fill="#F3F1EC"/>
+          <rect x="92" y="55" width="166" height="40" stroke="#141413" stroke-width="1.4" fill="#FAF9F6"/>
+          <line x1="168" y1="95" x2="168" y2="215" stroke="#141413" stroke-width="1"/>
+          <rect x="190" y="118" width="142" height="97" stroke="#9A5B3A" stroke-width="1.2"/>
+          <line x1="237" y1="118" x2="237" y2="215" stroke="#9A5B3A" stroke-width="0.9"/>
+          <line x1="285" y1="118" x2="285" y2="215" stroke="#9A5B3A" stroke-width="0.9"/>
+          <rect x="84" y="128" width="60" height="48" stroke="#141413" stroke-width="1"/>
+          <line x1="40" y1="55" x2="40" y2="215" stroke="#9A5B3A" stroke-width="0.8" stroke-dasharray="3 3"/>
+          <text x="26" y="140" fill="#9A5B3A" font-family="JetBrains Mono, monospace" font-size="9" transform="rotate(-90 26 140)">+7,40 m</text>
+        </svg>
+        <div class="elevation-meta">
+          <span>SCHNITT A–A · HAUS AM KÄLLESBERG</span>
+          <span>M 1:100</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="container figures">
+    <div class="fig-cell">
+      <div class="fig-num">42</div>
+      <div class="fig-label">Realisierte Projekte</div>
+    </div>
+    <div class="fig-cell">
+      <div class="fig-num">HOAI 1–8</div>
+      <div class="fig-label">Durchgängige Leistung</div>
+    </div>
+    <div class="fig-cell">
+      <div class="fig-num">14 Jahre</div>
+      <div class="fig-label">Praxis in Baden-Württemberg</div>
+    </div>
+    <div class="fig-cell">
+      <div class="fig-num">Festbudget</div>
+      <div class="fig-label">Transparente Kostenkontrolle</div>
+    </div>
+  </section>
+
+  <section class="section" id="bauten">
+    <div class="container">
+      <div class="sec-head">
+        <div>
+          <div class="coords" style="margin-bottom:8px;">01 / WERKVERZEICHNIS</div>
+          <h2>Ausgewählte Bauten &amp; Umbauten</h2>
+        </div>
+        <div class="filter-bar" role="group" aria-label="Projektkategorie filtern">
+          <button type="button" class="f-btn active" data-filter="alle">Alle</button>
+          <button type="button" class="f-btn" data-filter="wohnbau">Wohnbau</button>
+          <button type="button" class="f-btn" data-filter="gewerbe">Gewerbe</button>
+          <button type="button" class="f-btn" data-filter="sanierung">Sanierung</button>
+        </div>
+      </div>
+
+      <div class="work-grid">
+        <article class="work-card" data-cat="wohnbau">
+          <div class="work-blueprint">
+            <div class="work-id"><span>PRJ-014</span><span>WOHNBAU</span></div>
+            <svg viewBox="0 0 260 110" width="100%" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <rect x="20" y="25" width="220" height="70" stroke="#141413" stroke-width="1.2"/>
+              <line x1="120" y1="25" x2="120" y2="95" stroke="#141413" stroke-width="1"/>
+              <rect x="140" y="42" width="80" height="53" stroke="#9A5B3A" stroke-width="1"/>
+            </svg>
+          </div>
+          <div class="work-body">
+            <h3>Haus am Killesberg</h3>
+            <p>Monolithischer Hangbau aus Sichtbeton und geölter Weißtanne mit zurückhaltender Straßenfassade.</p>
+            <div class="work-specs">
+              <div><strong>285 m² BGF</strong>Fläche</div>
+              <div><strong>LP 1–8</strong>Stuttgart-Nord</div>
+            </div>
+          </div>
+        </article>
+
+        <article class="work-card" data-cat="gewerbe">
+          <div class="work-blueprint">
+            <div class="work-id"><span>PRJ-019</span><span>GEWERBE</span></div>
+            <svg viewBox="0 0 260 110" width="100%" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <rect x="18" y="34" width="224" height="58" stroke="#141413" stroke-width="1.2"/>
+              <line x1="74" y1="34" x2="74" y2="92" stroke="#9A5B3A" stroke-width="1"/>
+              <line x1="130" y1="34" x2="130" y2="92" stroke="#9A5B3A" stroke-width="1"/>
+              <line x1="186" y1="34" x2="186" y2="92" stroke="#9A5B3A" stroke-width="1"/>
+            </svg>
+          </div>
+          <div class="work-body">
+            <h3>Kanzlei am Schlossplatz</h3>
+            <p>Akustisch ruhiger Innenausbau in einer denkmalgeschützten Beletage mit maßgefertigten Eichenmöbeln.</p>
+            <div class="work-specs">
+              <div><strong>410 m² BGF</strong>Fläche</div>
+              <div><strong>LP 3–8</strong>Stuttgart-Mitte</div>
+            </div>
+          </div>
+        </article>
+
+        <article class="work-card" data-cat="sanierung">
+          <div class="work-blueprint">
+            <div class="work-id"><span>PRJ-023</span><span>SANIERUNG</span></div>
+            <svg viewBox="0 0 260 110" width="100%" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <polygon points="30,92 30,45 130,18 230,45 230,92" stroke="#141413" stroke-width="1.2"/>
+              <rect x="96" y="52" width="68" height="40" stroke="#9A5B3A" stroke-width="1"/>
+            </svg>
+          </div>
+          <div class="work-body">
+            <h3>Weingut-Scheune Fellbach</h3>
+            <p>Energetische Kernsanierung eines historischen Fachwerkbaus zum Verkostungs- und Verkaufsraum.</p>
+            <div class="work-specs">
+              <div><strong>340 m² BGF</strong>Fläche</div>
+              <div><strong>KfW 55 EE</strong>Fellbach</div>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="haltung">
+    <div class="container hoai-grid">
+      <div>
+        <div class="coords" style="margin-bottom:8px;">02 / ARBEITSWEISE</div>
+        <h2 style="font-family:'Cormorant Garamond',serif; font-size:2.5rem; font-weight:500; line-height:1.05;">Klarheit vor Baubeginn spart Zeit und Budget.</h2>
+        <p style="margin-top:14px; color:var(--muted);">Wir begleiten private Bauherren und mittelständische Unternehmen strukturiert durch alle Phasen – ohne überraschende Nachträge.</p>
+      </div>
+      <div class="hoai-list">
+        <div class="hoai-row">
+          <span>PHASE 01</span>
+          <div>
+            <h4>Grundlagenermittlung &amp; Machbarkeit</h4>
+            <p>Prüfung von Bebauungsplan, Bausubstanz und realistischem Kostenrahmen vor dem ersten Strich.</p>
+          </div>
+        </div>
+        <div class="hoai-row">
+          <span>PHASE 02</span>
+          <div>
+            <h4>Entwurf &amp; Bauantrag</h4>
+            <p>Funktionale Grundrisse, Materialbemusterung und vollständige Einreichung bei der Baubehörde.</p>
+          </div>
+        </div>
+        <div class="hoai-row">
+          <span>PHASE 03</span>
+          <div>
+            <h4>Ausschreibung &amp; Bauleitung</h4>
+            <p>Koordination regionaler Handwerksbetriebe sowie wöchentliche Termin- und Qualitätskontrolle vor Ort.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="kontakt" style="border-bottom:none;">
+    <div class="container contact-grid">
+      <div>
+        <div class="coords" style="margin-bottom:8px;">03 / KONTAKT</div>
+        <h2 style="font-family:'Cormorant Garamond',serif; font-size:2.5rem; font-weight:500; line-height:1.05;">Planen Sie einen Neubau oder Umbau?</h2>
+        <p style="margin-top:12px; color:var(--muted);">Gerne besprechen wir Ihr Grundstück oder Bestandsobjekt in einem ersten unverbindlichen Atelier-Gespräch.</p>
+      </div>
+      <div class="contact-box">
+        <h3>Atelier KRAFT GmbH</h3>
+        <p>Termine nach persönlicher Vereinbarung in unserem Stuttgarter Studio oder direkt bei Ihnen vor Ort.</p>
+        <div class="contact-meta">
+          <span>ADRESSE: Königstraße 48 · 70173 Stuttgart</span>
+          <span>TELEFON: 0711 / 000 000</span>
+          <span>E-MAIL: studio@atelier-kraft-beispiel.de</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container footer-inner">
+      <span>© ATELIER KRAFT · STUTTGART</span>
+      <span>Fiktives Showcase-Projekt erstellt von <strong>SOLITUDE</strong></span>
+    </div>
+  </footer>
+
+  <script>
+    const buttons = document.querySelectorAll('.f-btn');
+    const cards = document.querySelectorAll('.work-card');
+    buttons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        buttons.forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        const f = btn.dataset.filter;
+        cards.forEach((c) => {
+          c.classList.toggle('is-hidden', f !== 'alle' && c.dataset.cat !== f);
+        });
+      });
+    });
+  </script>
+</body>
+</html>

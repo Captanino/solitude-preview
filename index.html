@@ -1,11 +1,11 @@
 <!DOCTYPE html>
-<html lang="tr">
+<html lang="de">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>SOLITUDE — Marka &amp; Web Sitesi Önizleme Paneli</title>
-  <meta property="og:title" content="SOLITUDE — Marka & Web Sitesi Önizleme Paneli" />
-  <meta property="og:description" content="Webdesign & Digitale Präsenz · Ana ajans sitesi, canlı sektör demoları ve görsel kimlik önizlemesi." />
+  <title>SOLITUDE — Marken- &amp; Website-Vorschau</title>
+  <meta property="og:title" content="SOLITUDE — Marken- & Website-Vorschau" />
+  <meta property="og:description" content="Webdesign & Digitale Präsenz · Agentur-Website, 3D Live-Showcase, Konzept-Studien und Marken-Identität." />
   <meta property="og:image" content="assets/logos/og-image.svg" />
   <link rel="icon" type="image/svg+xml" href="assets/logos/favicon.svg" />
 
@@ -98,9 +98,7 @@
       border-color: rgba(255, 255, 255, 0.34);
     }
 
-    .hero {
-      padding: 46px 0 38px;
-    }
+    .hero { padding: 46px 0 38px; }
     .hero h1 {
       font-family: var(--font-display);
       font-size: clamp(2rem, 4.6vw, 3.35rem);
@@ -116,12 +114,11 @@
     }
     .hero p {
       margin-top: 14px;
-      max-width: 62ch;
+      max-width: 64ch;
       color: var(--text-muted-dark);
       font-size: 1.03rem;
     }
 
-    /* Featured Main Site Card */
     .featured-card {
       margin-top: 28px;
       background: linear-gradient(135deg, rgba(37, 99, 235, 0.16) 0%, rgba(18, 20, 26, 0.96) 55%);
@@ -152,7 +149,7 @@
     .featured-card p {
       margin-top: 8px;
       color: #D1D5DB;
-      max-width: 56ch;
+      max-width: 58ch;
       font-size: 0.95rem;
     }
     .btn-primary {
@@ -175,97 +172,7 @@
       transform: translateY(-2px);
     }
 
-    /* Section Headers & Grid */
-    .section-head {
-      margin-top: 48px;
-      margin-bottom: 18px;
-      display: flex;
-      justify-content: space-between;
-      align-items: baseline;
-      flex-wrap: wrap;
-      gap: 10px;
-    }
-    .section-head h3 {
-      font-family: var(--font-display);
-      font-size: 1.3rem;
-      font-weight: 700;
-      letter-spacing: -0.02em;
-    }
-    .section-head span {
-      font-family: var(--font-mono);
-      font-size: 0.76rem;
-      color: var(--text-muted-dark);
-    }
-
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 16px;
-    }
-    .card {
-      background: var(--bg-dark-elevated);
-      border: 1px solid var(--border-dark);
-      border-radius: 16px;
-      padding: 22px;
-      text-decoration: none;
-      color: inherit;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-      transition: transform 0.22s ease, border-color 0.22s ease;
-    }
-    .card:hover {
-      transform: translateY(-3px);
-      border-color: rgba(59, 130, 246, 0.55);
-    }
-    .card-kicker {
-      font-family: var(--font-mono);
-      font-size: 0.72rem;
-      color: #60A5FA;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-    }
-    .card h4 {
-      font-family: var(--font-display);
-      font-size: 1.08rem;
-      font-weight: 700;
-    }
-    .card p {
-      font-size: 0.88rem;
-      color: var(--text-muted-dark);
-      flex: 1;
-    }
-    .card-open {
-      margin-top: 8px;
-      font-family: var(--font-mono);
-      font-size: 0.78rem;
-      color: #93C5FD;
-    }
-
-    .toast {
-      position: fixed;
-      bottom: 24px;
-      right: 24px;
-      background: #12141A;
-      border: 1px solid rgba(16, 185, 129, 0.5);
-      color: #A7F3D0;
-      padding: 11px 18px;
-      border-radius: 10px;
-      font-family: var(--font-mono);
-      font-size: 0.8rem;
-      opacity: 0;
-      transform: translateY(8px);
-      transition: opacity 0.2s ease, transform 0.2s ease;
-      pointer-events: none;
-      z-index: 50;
-    }
-    .toast.show { opacity: 1; transform: translateY(0); }
-
-    @media (max-width: 900px) {
-      .grid { grid-template-columns: 1fr; }
-    }
-
-    /* 3D Kinetic Moving Showcase */
+    /* 3D Kinetic Moving Showcase (Strictly Full Projects) */
     .showcase-band {
       position: relative;
       z-index: 2;
@@ -317,17 +224,17 @@
     .marquee-track {
       display: flex;
       width: max-content;
-      animation: panelMarquee 36s linear infinite;
+      animation: panelMarquee 32s linear infinite;
     }
     .marquee-track.is-paused { animation-play-state: paused; }
-    .marquee-group { display: flex; gap: 20px; padding-right: 20px; }
+    .marquee-group { display: flex; gap: 22px; padding-right: 22px; }
     @keyframes panelMarquee {
       0% { transform: translate3d(0,0,0); }
       100% { transform: translate3d(-50%,0,0); }
     }
     .sc-card {
       position: relative;
-      width: 360px;
+      width: 380px;
       flex-shrink: 0;
       border-radius: 18px;
       background: #12141A;
@@ -417,8 +324,93 @@
     .sc-foot h4 { font-family: var(--font-display); font-size: 1rem; font-weight: 700; color: #FFFFFF; }
     .sc-foot span { font-size: 0.78rem; color: var(--text-muted-dark); }
     .sc-go { font-family: var(--font-mono); font-size: 0.74rem; color: #60A5FA !important; white-space: nowrap; }
-    @media (max-width: 640px) { .sc-card { width: 290px; } }
-    @media (prefers-reduced-motion: reduce) { .marquee-track { animation: none; } }
+
+    /* Grids */
+    .section-head {
+      margin-top: 48px;
+      margin-bottom: 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .section-head h3 {
+      font-family: var(--font-display);
+      font-size: 1.3rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+    .section-head span {
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      color: var(--text-muted-dark);
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+    .card {
+      background: var(--bg-dark-elevated);
+      border: 1px solid var(--border-dark);
+      border-radius: 16px;
+      padding: 22px;
+      text-decoration: none;
+      color: inherit;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      transition: transform 0.22s ease, border-color 0.22s ease;
+    }
+    .card:hover {
+      transform: translateY(-3px);
+      border-color: rgba(59, 130, 246, 0.55);
+    }
+    .card-kicker {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: #60A5FA;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+    .card h4 { font-family: var(--font-display); font-size: 1.08rem; font-weight: 700; }
+    .card p { font-size: 0.88rem; color: var(--text-muted-dark); flex: 1; }
+    .card-open {
+      margin-top: 8px;
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      color: #93C5FD;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      background: #12141A;
+      border: 1px solid rgba(16, 185, 129, 0.5);
+      color: #A7F3D0;
+      padding: 11px 18px;
+      border-radius: 10px;
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      opacity: 0;
+      transform: translateY(8px);
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      pointer-events: none;
+      z-index: 50;
+    }
+    .toast.show { opacity: 1; transform: translateY(0); }
+
+    @media (max-width: 900px) {
+      .grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 640px) {
+      .sc-card { width: 300px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .marquee-track { animation: none; }
+    }
   </style>
 </head>
 <body>
@@ -429,40 +421,42 @@
     <header class="topbar">
       <img src="assets/logos/solitude-logo-horizontal-light.svg" alt="SOLITUDE" style="height:26px;" />
       <div class="topbar-right">
-        <span class="draft-pill">● ÖNİZLEME / TASLAK · İSİM &amp; LOGO DEĞİŞTİRİLEBİLİR</span>
-        <button class="copy-btn" id="copyUrlBtn" type="button">Bağlantıyı Kopyala</button>
+        <span class="draft-pill">● ENTWURF · NAME &amp; LOGO ANPASSBAR</span>
+        <button class="copy-btn" id="copyUrlBtn" type="button">Link kopieren</button>
       </div>
     </header>
 
     <section class="hero">
-      <h1>Marka &amp; Web Sitesi <em>Önizleme Paneli</em></h1>
+      <h1>Marken- &amp; Website-<em>Vorschau</em></h1>
       <p>
-        Yerel işletmeler için hazırlanan yeni web tasarım ajansı konseptinin canlı taslaklarını, örnek müşteri demolarını ve baskı/sunum materyallerini aşağıdan tek tıkla inceleyebilirsiniz.
+        Zentrale Übersicht der neuen Webdesign-Agentur für lokale Unternehmen: vollständige Agentur-Website, interaktiver 3D Live-Showcase umgesetzter Projekte, Branchen-Konzeptstudien und der Konfigurator für über 70 Branchen.
       </p>
 
       <div class="featured-card">
         <div>
-          <span class="featured-kicker">01 / ANA AJANS VİTRİNİ (ALMANCA)</span>
-          <h2>SOLITUDE Ana Web Sitesini Aç</h2>
-          <p>Sürüklenebilir Vorher/Nachher karşılaştırma ekranı, fare takipli Bento hizmet kartları, paket fiyatları ve analiz formu.</p>
+          <span class="featured-kicker">01 / HAUPTWEBSITE (DEUTSCH)</span>
+          <h2>SOLITUDE Agentur-Website öffnen</h2>
+          <p>Mit Vorher/Nachher-Vergleichsregler, Bento-Leistungen, 3D Live-Showcase, 72+ Branchen-Bibliothek und interaktivem Website-Konfigurator.</p>
         </div>
-        <a class="btn-primary" href="website/index.html">Web Sitesini Aç →</a>
+        <a class="btn-primary" href="website/index.html">Agentur-Website öffnen →</a>
       </div>
     </section>
   </div>
 
-  <!-- 3D Hareketli Proje Vitrini -->
-  <section class="showcase-band" aria-label="3D Hareketli Proje Vitrini">
+  <!-- ======================================================================
+       SECTION 1: 3D LIVE-SHOWCASE (NUR VOLLSTÄNDIGE REFERENZ-PROJEKTE)
+       ====================================================================== -->
+  <section class="showcase-band" aria-label="3D Live-Showcase">
     <div class="container">
       <div class="showcase-top">
         <div>
-          <h3>3D Hareketli Proje Vitrini (Yaptığım &amp; Örnek Siteler)</h3>
-          <p>Kartın üzerine fareyi getirince büyür, 3D eğilir ve canlı önizleme videosu oynar — tıklayınca doğrudan siteye gider.</p>
+          <h3>3D Live-Showcase (Ausgewählte Projekte)</h3>
+          <p>Fahren Sie mit der Maus über eine Karte – sie vergrößert sich in 3D und spielt die Video-Vorschau ab. Ein Klick öffnet die vollständige Website.</p>
         </div>
         <div class="sc-controls">
-          <button type="button" class="sc-btn" id="panelScPrev" aria-label="Sola kaydır">←</button>
-          <button type="button" class="sc-btn" id="panelScToggle" aria-pressed="false">❚❚ Durdur</button>
-          <button type="button" class="sc-btn" id="panelScNext" aria-label="Sağa kaydır">→</button>
+          <button type="button" class="sc-btn" id="panelScPrev" aria-label="Nach links">←</button>
+          <button type="button" class="sc-btn" id="panelScToggle" aria-pressed="false">❚❚ Pause</button>
+          <button type="button" class="sc-btn" id="panelScNext" aria-label="Nach rechts">→</button>
         </div>
       </div>
     </div>
@@ -473,8 +467,8 @@
           <a href="website/projects/lavanta-market/index.html" target="_blank" rel="noopener" class="sc-card" data-panel-tilt>
             <div class="sc-chrome">
               <div class="sc-dots"><span></span><span></span><span></span></div>
-              <span class="sc-badge sc-badge-real">GERÇEK PROJE</span>
-              <span class="sc-live">● VİDEO</span>
+              <span class="sc-badge sc-badge-real">REALPROJEKT</span>
+              <span class="sc-live">● VIDEO</span>
             </div>
             <div class="sc-media">
               <img src="assets/previews/lavanta-market-poster.jpg" alt="Lavanta Markt &amp; Paket" loading="lazy" />
@@ -484,69 +478,49 @@
             <div class="sc-foot">
               <div>
                 <h4>Lavanta Markt &amp; Paket</h4>
-                <span>Gailingen · Gerçek İşletme Projesi</span>
+                <span>Gailingen am Hochrhein · Einzelhandel</span>
               </div>
-              <span class="sc-go">Siteye Git ↗</span>
+              <span class="sc-go">Öffnen ↗</span>
             </div>
           </a>
 
-          <a href="website/demos/weber-sanitaer.html" target="_blank" rel="noopener" class="sc-card" data-panel-tilt>
+          <a href="website/projects/atelier-kraft/index.html" target="_blank" rel="noopener" class="sc-card" data-panel-tilt>
             <div class="sc-chrome">
               <div class="sc-dots"><span></span><span></span><span></span></div>
-              <span class="sc-badge">KONSEPT DEMO</span>
-              <span class="sc-live">● VİDEO</span>
+              <span class="sc-badge sc-badge-real">SHOWCASE-PROJEKT</span>
+              <span class="sc-live">● VIDEO</span>
             </div>
             <div class="sc-media">
-              <img src="assets/previews/weber-sanitaer-poster.jpg" alt="Weber Sanitär &amp; Heizung" loading="lazy" />
-              <video src="assets/previews/weber-sanitaer-preview.mp4" poster="assets/previews/weber-sanitaer-poster.jpg" muted loop playsinline preload="metadata"></video>
+              <img src="assets/previews/atelier-kraft-poster.jpg" alt="Atelier KRAFT Architektur" loading="lazy" />
+              <video src="assets/previews/atelier-kraft-preview.mp4" poster="assets/previews/atelier-kraft-poster.jpg" muted loop playsinline preload="metadata"></video>
               <div class="sc-sheen" aria-hidden="true"></div>
             </div>
             <div class="sc-foot">
               <div>
-                <h4>Weber Sanitär &amp; Heizung</h4>
-                <span>Gerlingen · Handwerk</span>
+                <h4>Atelier KRAFT</h4>
+                <span>Stuttgart · Architektur &amp; Innenausbau</span>
               </div>
-              <span class="sc-go">Siteye Git ↗</span>
+              <span class="sc-go">Öffnen ↗</span>
             </div>
           </a>
 
-          <a href="website/demos/osteria-vela.html" target="_blank" rel="noopener" class="sc-card" data-panel-tilt>
+          <a href="website/projects/autohaus-brenner/index.html" target="_blank" rel="noopener" class="sc-card" data-panel-tilt>
             <div class="sc-chrome">
               <div class="sc-dots"><span></span><span></span><span></span></div>
-              <span class="sc-badge">KONSEPT DEMO</span>
-              <span class="sc-live">● VİDEO</span>
+              <span class="sc-badge sc-badge-real">SHOWCASE-PROJEKT</span>
+              <span class="sc-live">● VIDEO</span>
             </div>
             <div class="sc-media">
-              <img src="assets/previews/osteria-vela-poster.jpg" alt="Osteria Vela" loading="lazy" />
-              <video src="assets/previews/osteria-vela-preview.mp4" poster="assets/previews/osteria-vela-poster.jpg" muted loop playsinline preload="metadata"></video>
+              <img src="assets/previews/autohaus-brenner-poster.jpg" alt="Brenner Kfz-Meisterbetrieb" loading="lazy" />
+              <video src="assets/previews/autohaus-brenner-preview.mp4" poster="assets/previews/autohaus-brenner-poster.jpg" muted loop playsinline preload="metadata"></video>
               <div class="sc-sheen" aria-hidden="true"></div>
             </div>
             <div class="sc-foot">
               <div>
-                <h4>Osteria Vela</h4>
-                <span>Stuttgart-West · Gastronomi</span>
+                <h4>Brenner Kfz-Technik</h4>
+                <span>Leonberg · Kfz-Meisterbetrieb</span>
               </div>
-              <span class="sc-go">Siteye Git ↗</span>
-            </div>
-          </a>
-
-          <a href="website/demos/praxis-keller.html" target="_blank" rel="noopener" class="sc-card" data-panel-tilt>
-            <div class="sc-chrome">
-              <div class="sc-dots"><span></span><span></span><span></span></div>
-              <span class="sc-badge">KONSEPT DEMO</span>
-              <span class="sc-live">● VİDEO</span>
-            </div>
-            <div class="sc-media">
-              <img src="assets/previews/praxis-keller-poster.jpg" alt="Praxis Dr. Keller" loading="lazy" />
-              <video src="assets/previews/praxis-keller-preview.mp4" poster="assets/previews/praxis-keller-poster.jpg" muted loop playsinline preload="metadata"></video>
-              <div class="sc-sheen" aria-hidden="true"></div>
-            </div>
-            <div class="sc-foot">
-              <div>
-                <h4>Zahnarztpraxis Dr. Keller</h4>
-                <span>Leonberg · Diş Kliniği</span>
-              </div>
-              <span class="sc-go">Siteye Git ↗</span>
+              <span class="sc-go">Öffnen ↗</span>
             </div>
           </a>
         </div>
@@ -555,8 +529,8 @@
           <a href="website/projects/lavanta-market/index.html" target="_blank" rel="noopener" class="sc-card" tabindex="-1" data-panel-tilt>
             <div class="sc-chrome">
               <div class="sc-dots"><span></span><span></span><span></span></div>
-              <span class="sc-badge sc-badge-real">GERÇEK PROJE</span>
-              <span class="sc-live">● VİDEO</span>
+              <span class="sc-badge sc-badge-real">REALPROJEKT</span>
+              <span class="sc-live">● VIDEO</span>
             </div>
             <div class="sc-media">
               <img src="assets/previews/lavanta-market-poster.jpg" alt="" loading="lazy" />
@@ -566,69 +540,49 @@
             <div class="sc-foot">
               <div>
                 <h4>Lavanta Markt &amp; Paket</h4>
-                <span>Gailingen · Gerçek İşletme Projesi</span>
+                <span>Gailingen am Hochrhein · Einzelhandel</span>
               </div>
-              <span class="sc-go">Siteye Git ↗</span>
+              <span class="sc-go">Öffnen ↗</span>
             </div>
           </a>
 
-          <a href="website/demos/weber-sanitaer.html" target="_blank" rel="noopener" class="sc-card" tabindex="-1" data-panel-tilt>
+          <a href="website/projects/atelier-kraft/index.html" target="_blank" rel="noopener" class="sc-card" tabindex="-1" data-panel-tilt>
             <div class="sc-chrome">
               <div class="sc-dots"><span></span><span></span><span></span></div>
-              <span class="sc-badge">KONSEPT DEMO</span>
-              <span class="sc-live">● VİDEO</span>
+              <span class="sc-badge sc-badge-real">SHOWCASE-PROJEKT</span>
+              <span class="sc-live">● VIDEO</span>
             </div>
             <div class="sc-media">
-              <img src="assets/previews/weber-sanitaer-poster.jpg" alt="" loading="lazy" />
-              <video src="assets/previews/weber-sanitaer-preview.mp4" poster="assets/previews/weber-sanitaer-poster.jpg" muted loop playsinline preload="metadata"></video>
+              <img src="assets/previews/atelier-kraft-poster.jpg" alt="" loading="lazy" />
+              <video src="assets/previews/atelier-kraft-preview.mp4" poster="assets/previews/atelier-kraft-poster.jpg" muted loop playsinline preload="metadata"></video>
               <div class="sc-sheen" aria-hidden="true"></div>
             </div>
             <div class="sc-foot">
               <div>
-                <h4>Weber Sanitär &amp; Heizung</h4>
-                <span>Gerlingen · Handwerk</span>
+                <h4>Atelier KRAFT</h4>
+                <span>Stuttgart · Architektur &amp; Innenausbau</span>
               </div>
-              <span class="sc-go">Siteye Git ↗</span>
+              <span class="sc-go">Öffnen ↗</span>
             </div>
           </a>
 
-          <a href="website/demos/osteria-vela.html" target="_blank" rel="noopener" class="sc-card" tabindex="-1" data-panel-tilt>
+          <a href="website/projects/autohaus-brenner/index.html" target="_blank" rel="noopener" class="sc-card" tabindex="-1" data-panel-tilt>
             <div class="sc-chrome">
               <div class="sc-dots"><span></span><span></span><span></span></div>
-              <span class="sc-badge">KONSEPT DEMO</span>
-              <span class="sc-live">● VİDEO</span>
+              <span class="sc-badge sc-badge-real">SHOWCASE-PROJEKT</span>
+              <span class="sc-live">● VIDEO</span>
             </div>
             <div class="sc-media">
-              <img src="assets/previews/osteria-vela-poster.jpg" alt="" loading="lazy" />
-              <video src="assets/previews/osteria-vela-preview.mp4" poster="assets/previews/osteria-vela-poster.jpg" muted loop playsinline preload="metadata"></video>
+              <img src="assets/previews/autohaus-brenner-poster.jpg" alt="" loading="lazy" />
+              <video src="assets/previews/autohaus-brenner-preview.mp4" poster="assets/previews/autohaus-brenner-poster.jpg" muted loop playsinline preload="metadata"></video>
               <div class="sc-sheen" aria-hidden="true"></div>
             </div>
             <div class="sc-foot">
               <div>
-                <h4>Osteria Vela</h4>
-                <span>Stuttgart-West · Gastronomi</span>
+                <h4>Brenner Kfz-Technik</h4>
+                <span>Leonberg · Kfz-Meisterbetrieb</span>
               </div>
-              <span class="sc-go">Siteye Git ↗</span>
-            </div>
-          </a>
-
-          <a href="website/demos/praxis-keller.html" target="_blank" rel="noopener" class="sc-card" tabindex="-1" data-panel-tilt>
-            <div class="sc-chrome">
-              <div class="sc-dots"><span></span><span></span><span></span></div>
-              <span class="sc-badge">KONSEPT DEMO</span>
-              <span class="sc-live">● VİDEO</span>
-            </div>
-            <div class="sc-media">
-              <img src="assets/previews/praxis-keller-poster.jpg" alt="" loading="lazy" />
-              <video src="assets/previews/praxis-keller-preview.mp4" poster="assets/previews/praxis-keller-poster.jpg" muted loop playsinline preload="metadata"></video>
-              <div class="sc-sheen" aria-hidden="true"></div>
-            </div>
-            <div class="sc-foot">
-              <div>
-                <h4>Zahnarztpraxis Dr. Keller</h4>
-                <span>Leonberg · Diş Kliniği</span>
-              </div>
-              <span class="sc-go">Siteye Git ↗</span>
+              <span class="sc-go">Öffnen ↗</span>
             </div>
           </a>
         </div>
@@ -636,72 +590,83 @@
     </div>
   </section>
 
+  <!-- ======================================================================
+       SECTION 2: BRANCHEN-KONZEPT-STUDIEN (SAUBER GETRENNT VOM 3D SHOWCASE)
+       ====================================================================== -->
   <div class="container">
-
     <div class="section-head">
-      <h3>Canlı Sektör Demoları (Konzept-Studien)</h3>
-      <span>3 FARKLI YEREL İŞLETME ÖRNEĞİ</span>
+      <h3>Branchen-Konzept-Studien</h3>
+      <span>3 SEPARATE DESIGN-STUDIEN</span>
     </div>
     <section class="grid">
       <a class="card" href="website/demos/weber-sanitaer.html">
-        <span class="card-kicker">Demo 01 · Handwerk</span>
+        <span class="card-kicker">Konzept 01 · Handwerk</span>
         <h4>Weber Sanitär &amp; Heizung</h4>
-        <p>Gerlingen tesisat ve ısıtma ustası için 24 saat acil hat ve güven odaklı tasarım.</p>
-        <span class="card-open">Demoyu Aç →</span>
+        <p>Vertrauensstarker Auftritt für Meisterbetriebe in Gerlingen mit 24h Notdienst-Fokus.</p>
+        <span class="card-open">Konzept-Demo öffnen →</span>
       </a>
       <a class="card" href="website/demos/osteria-vela.html">
-        <span class="card-kicker">Demo 02 · Gastronomi</span>
+        <span class="card-kicker">Konzept 02 · Gastronomie</span>
         <h4>Osteria Vela (Stuttgart)</h4>
-        <p>PDF menü karmaşası yerine mobilde rahat okunan şık restoran sitesi.</p>
-        <span class="card-open">Demoyu Aç →</span>
+        <p>Atmosphärische Restaurant-Website ohne PDF-Chaos – mobil lesbare Karte &amp; Reservierung.</p>
+        <span class="card-open">Konzept-Demo öffnen →</span>
       </a>
       <a class="card" href="website/demos/praxis-keller.html">
-        <span class="card-kicker">Demo 03 · Sağlık</span>
+        <span class="card-kicker">Konzept 03 · Medizin</span>
         <h4>Zahnarztpraxis Dr. Keller</h4>
-        <p>Leonberg diş kliniği için sakin, ferah ve randevu odaklı hasta deneyimi.</p>
-        <span class="card-open">Demoyu Aç →</span>
+        <p>Ruhige, vertrauensbildende Patientenführung für Praxen in Leonberg.</p>
+        <span class="card-open">Konzept-Demo öffnen →</span>
       </a>
     </section>
 
+    <!-- ======================================================================
+         SECTION 3: BRANCHEN-BIBLIOTHEK & MARKEN-IDENTITÄT
+         ====================================================================== -->
     <div class="section-head">
-      <h3>Görsel Kimlik &amp; Örnek İş Belgeleri</h3>
-      <span>TASLAK MATERYALLER</span>
+      <h3>Branchen-Bibliothek, Konfigurator &amp; Markenunterlagen</h3>
+      <span>KOMPLETTES MARKENPAKET</span>
     </div>
     <section class="grid">
+      <a class="card" href="website/index.html#katalog">
+        <span class="card-kicker">72+ Branchen</span>
+        <h4>Konzept-Bibliothek &amp; Konfigurator</h4>
+        <p>Nach Branche &amp; Stil filtern, Live-Vorschau testen und eigene Wunsch-Website direkt konfigurieren.</p>
+        <span class="card-open">Bibliothek öffnen →</span>
+      </a>
       <a class="card" href="brand-guidelines.html">
-        <span class="card-kicker">Marka Kitabı</span>
+        <span class="card-kicker">Brand Book</span>
         <h4>Brand Guidelines</h4>
-        <p>Logo çeşitleri, canlı arka plan test aracı, kopyalanabilir renk paleti ve tipografi.</p>
-        <span class="card-open">İncele →</span>
+        <p>Logo-Varianten, Hintergrund-Tester, kopierbare Farbwerte und Typografie-System.</p>
+        <span class="card-open">Ansehen →</span>
       </a>
       <a class="card" href="templates/visitenkarte.html">
-        <span class="card-kicker">Baskı Taslağı</span>
-        <h4>Çift Yüzlü Kartvizit</h4>
-        <p>85 × 55 mm baskıya hazır, ön yüz koyu Obsidian, arka yüz düzenlenebilir kartvizit.</p>
-        <span class="card-open">Görüntüle →</span>
+        <span class="card-kicker">Print (85 × 55 mm)</span>
+        <h4>Zweiseitige Visitenkarte</h4>
+        <p>Druckfertige Visitenkarte mit editierbarer Rückseite und PDF-Export.</p>
+        <span class="card-open">Ansehen →</span>
       </a>
       <a class="card" href="templates/website-audit-report.html">
-        <span class="card-kicker">Müşteri Analizi</span>
-        <h4>Website-Check PDF Raporu</h4>
-        <p>Mevcut sitelerdeki hataları gösteren A4 ön inceleme raporu taslağı.</p>
-        <span class="card-open">Görüntüle →</span>
+        <span class="card-kicker">Kunden-Check</span>
+        <h4>Website-Check PDF-Report</h4>
+        <p>A4-Kurzanalyse zur direkten Aufdeckung von Mobil- und SSL-Fehlern bei Bestandskunden.</p>
+        <span class="card-open">Ansehen →</span>
       </a>
       <a class="card" href="templates/angebot-und-rechnung.html">
-        <span class="card-kicker">Teklif &amp; Fatura</span>
-        <h4>Angebot / Rechnung Şablonu</h4>
-        <p>Otomatik Euro hesaplayan Almanca A4 teklif ve fatura taslağı.</p>
-        <span class="card-open">Görüntüle →</span>
+        <span class="card-kicker">Finanzen (§ 19 UStG)</span>
+        <h4>Angebot &amp; Rechnung</h4>
+        <p>Interaktiver A4-Generator mit Live-Berechnung für Angebote und Rechnungen.</p>
+        <span class="card-open">Ansehen →</span>
       </a>
       <a class="card" href="assets/export-png.html">
-        <span class="card-kicker">Logo Araçları</span>
-        <h4>Tek Tıkla PNG İndirici</h4>
-        <p>Logo ve sosyal medya banner'larını yüksek çözünürlüklü PNG olarak indirme paneli.</p>
-        <span class="card-open">Aç →</span>
+        <span class="card-kicker">Logo-Export</span>
+        <h4>1-Klick PNG-Exporter</h4>
+        <p>Logos und Social-Media-Banner lokal als hochauflösende PNG-Dateien herunterladen.</p>
+        <span class="card-open">Öffnen →</span>
       </a>
     </section>
   </div>
 
-  <div class="toast" id="toast">Bağlantı kopyalandı!</div>
+  <div class="toast" id="toast">Link in die Zwischenablage kopiert!</div>
 
   <script>
     const btn = document.getElementById('copyUrlBtn');
@@ -733,7 +698,7 @@
       if (tg) {
         tg.addEventListener('click', () => {
           paused = !paused;
-          tg.textContent = paused ? '▶ Oynat' : '❚❚ Durdur';
+          tg.textContent = paused ? '▶ Weiter' : '❚❚ Pause';
           tg.setAttribute('aria-pressed', String(paused));
           sync(false);
         });
