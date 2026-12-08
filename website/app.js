@@ -11,6 +11,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initBeforeAfterSlider();
   initFaqAccordion();
   initContactForm();
+  initShowcaseMarquee();
 });
 
 function initNavbarScroll() {
@@ -181,4 +182,77 @@ function escapeHtml(str) {
     .replace(/</g, '&lt;')
     .replace(/>/g, '&gt;')
     .replace(/"/g, '&quot;');
+}
+
+function initShowcaseMarquee() {
+  const viewport = document.getElementById('marqueeViewport');
+  const track = document.getElementById('marqueeTrack');
+  const toggleBtn = document.getElementById('scToggle');
+  const prevBtn = document.getElementById('scPrev');
+  const nextBtn = document.getElementById('scNext');
+  if (!viewport || !track) return;
+
+  let manualPause = false;
+  const cards = track.querySelectorAll('[data-tilt-card]');
+
+  const syncPauseState = (hovering) => {
+    track.classList.toggle('is-paused', manualPause || hovering);
+    track.classList.toggle('has-focus', hovering);
+  };
+
+  if (toggleBtn) {
+    toggleBtn.addEventListener('click', () => {
+      manualPause = !manualPause;
+      toggleBtn.textContent = manualPause ? '▶ Weiter' : '❚❚ Pause';
+      toggleBtn.setAttribute('aria-pressed', String(manualPause));
+      syncPauseState(false);
+    });
+  }
+
+  if (prevBtn && nextBtn) {
+    let nudge = 0;
+    const applyNudge = (delta) => {
+      nudge = Math.max(-420, Math.min(420, nudge + delta));
+      viewport.scrollBy({ left: -delta, behavior: 'smooth' });
+      track.style.marginLeft = `${nudge}px`;
+    };
+    prevBtn.addEventListener('click', () => applyNudge(260));
+    nextBtn.addEventListener('click', () => applyNudge(-260));
+  }
+
+  cards.forEach((card) => {
+    const video = card.querySelector('video');
+
+    card.addEventListener('pointerenter', () => {
+      syncPauseState(true);
+      if (video) {
+        card.classList.add('is-playing');
+        video.play().catch(() => {});
+      }
+    });
+
+    card.addEventListener('pointermove', (e) => {
+      if (e.pointerType === 'touch') return;
+      const rect = card.getBoundingClientRect();
+      const px = (e.clientX - rect.left) / rect.width;
+      const py = (e.clientY - rect.top) / rect.height;
+      const rx = (0.5 - py) * 11;
+      const ry = (px - 0.5) * 11;
+      card.style.setProperty('--rx', `${rx.toFixed(2)}deg`);
+      card.style.setProperty('--ry', `${ry.toFixed(2)}deg`);
+      card.style.setProperty('--sx', `${(px * 100).toFixed(1)}%`);
+      card.style.setProperty('--sy', `${(py * 100).toFixed(1)}%`);
+    });
+
+    card.addEventListener('pointerleave', () => {
+      card.style.setProperty('--rx', '0deg');
+      card.style.setProperty('--ry', '0deg');
+      if (video) {
+        card.classList.remove('is-playing');
+        video.pause();
+        video.currentTime = 0;
+      }
+      syncPauseState(false);
+    });
+  });
 }

@@ -32,6 +32,7 @@
         <li><a href="#vorher-nachher">Vorher / Nachher</a></li>
         <li><a href="#leistungen">Leistungen</a></li>
         <li><a href="#projekte">Konzept-Studien</a></li>
+        <li><a href="#referenzen">Live-Showcase</a></li>
         <li><a href="#pakete">Pakete</a></li>
         <li><a href="#faq">FAQ</a></li>
       </ul>
@@ -48,6 +49,7 @@
     <a href="#vorher-nachher">Vorher / Nachher</a>
     <a href="#leistungen">Leistungen</a>
     <a href="#projekte">Konzept-Studien</a>
+    <a href="#referenzen">Live-Showcase</a>
     <a href="#pakete">Pakete</a>
     <a href="#faq">FAQ</a>
     <a href="#kontakt" class="btn btn-primary" style="margin-top:8px;">Kostenlose Analyse</a>
@@ -384,6 +386,230 @@
             <a href="demos/praxis-keller.html" class="project-link">Live-Demo öffnen →</a>
           </div>
         </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================================================================
+       3D KINETIC PROJECT SHOWCASE (Hover -> Expand + Video | Click -> Open)
+       ====================================================================== -->
+  <section class="section-dark section-pad showcase-section" id="referenzen">
+    <div class="container">
+      <div class="showcase-head" data-reveal>
+        <div>
+          <span class="eyebrow"><span class="eyebrow-dot"></span> REFERENZEN &amp; LIVE-SHOWCASE</span>
+          <h2 class="section-heading">Projekte in <span class="serif-accent">Bewegung.</span></h2>
+          <p class="section-lead">
+            Bewegen Sie die Maus über eine Karte – sie vergrößert sich in 3D und spielt automatisch eine kompakte Video-Vorschau ab. Ein Klick öffnet die echte Website.
+          </p>
+        </div>
+
+        <div class="showcase-controls" aria-label="Showcase Steuerung">
+          <button type="button" class="sc-btn" id="scPrev" aria-label="Nach links">←</button>
+          <button type="button" class="sc-btn sc-btn-wide" id="scToggle" aria-pressed="false">❚❚ Pause</button>
+          <button type="button" class="sc-btn" id="scNext" aria-label="Nach rechts">→</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- NEUES KUNDENPROJEKT HINZUFÜGEN: Einfach eine .showcase-card in BEIDEN .marquee-group Blöcken ergänzen. -->
+    <div class="marquee-viewport" id="marqueeViewport">
+      <div class="marquee-track" id="marqueeTrack">
+        <div class="marquee-group">
+          <!-- 1. REALPROJEKT: Lavanta Markt -->
+          <a href="projects/lavanta-market/index.html" target="_blank" rel="noopener" class="showcase-card" data-tilt-card>
+            <div class="sc-chrome">
+              <div class="chrome-dots"><span></span><span></span><span></span></div>
+              <span class="sc-badge sc-badge-real">REALPROJEKT</span>
+              <span class="sc-live-dot">● VIDEO</span>
+            </div>
+            <div class="sc-media">
+              <img src="../assets/previews/lavanta-market-poster.jpg" alt="Lavanta Markt &amp; Paket Vorschau" class="sc-poster" loading="lazy" />
+              <video src="../assets/previews/lavanta-market-preview.mp4" poster="../assets/previews/lavanta-market-poster.jpg" class="sc-video" muted loop playsinline preload="metadata"></video>
+              <div class="sc-sheen" aria-hidden="true"></div>
+            </div>
+            <div class="sc-footer">
+              <div>
+                <h3>Lavanta Markt &amp; Paket</h3>
+                <span>Gailingen am Hochrhein · Einzelhandel</span>
+              </div>
+              <span class="sc-open">Öffnen ↗</span>
+            </div>
+          </a>
+
+          <!-- 2. Weber Sanitär -->
+          <a href="demos/weber-sanitaer.html" target="_blank" rel="noopener" class="showcase-card" data-tilt-card>
+            <div class="sc-chrome">
+              <div class="chrome-dots"><span></span><span></span><span></span></div>
+              <span class="sc-badge">KONZEPT-STUDIE</span>
+              <span class="sc-live-dot">● VIDEO</span>
+            </div>
+            <div class="sc-media">
+              <img src="../assets/previews/weber-sanitaer-poster.jpg" alt="Weber Sanitär &amp; Heizung Vorschau" class="sc-poster" loading="lazy" />
+              <video src="../assets/previews/weber-sanitaer-preview.mp4" poster="../assets/previews/weber-sanitaer-poster.jpg" class="sc-video" muted loop playsinline preload="metadata"></video>
+              <div class="sc-sheen" aria-hidden="true"></div>
+            </div>
+            <div class="sc-footer">
+              <div>
+                <h3>Weber Sanitär &amp; Heizung</h3>
+                <span>Gerlingen · Handwerksbetrieb</span>
+              </div>
+              <span class="sc-open">Öffnen ↗</span>
+            </div>
+          </a>
+
+          <!-- 3. Osteria Vela -->
+          <a href="demos/osteria-vela.html" target="_blank" rel="noopener" class="showcase-card" data-tilt-card>
+            <div class="sc-chrome">
+              <div class="chrome-dots"><span></span><span></span><span></span></div>
+              <span class="sc-badge">KONZEPT-STUDIE</span>
+              <span class="sc-live-dot">● VIDEO</span>
+            </div>
+            <div class="sc-media">
+              <img src="../assets/previews/osteria-vela-poster.jpg" alt="Osteria Vela Vorschau" class="sc-poster" loading="lazy" />
+              <video src="../assets/previews/osteria-vela-preview.mp4" poster="../assets/previews/osteria-vela-poster.jpg" class="sc-video" muted loop playsinline preload="metadata"></video>
+              <div class="sc-sheen" aria-hidden="true"></div>
+            </div>
+            <div class="sc-footer">
+              <div>
+                <h3>Osteria Vela</h3>
+                <span>Stuttgart-West · Gastronomie</span>
+              </div>
+              <span class="sc-open">Öffnen ↗</span>
+            </div>
+          </a>
+
+          <!-- 4. Praxis Dr. Keller -->
+          <a href="demos/praxis-keller.html" target="_blank" rel="noopener" class="showcase-card" data-tilt-card>
+            <div class="sc-chrome">
+              <div class="chrome-dots"><span></span><span></span><span></span></div>
+              <span class="sc-badge">KONZEPT-STUDIE</span>
+              <span class="sc-live-dot">● VIDEO</span>
+            </div>
+            <div class="sc-media">
+              <img src="../assets/previews/praxis-keller-poster.jpg" alt="Zahnarztpraxis Dr. Keller Vorschau" class="sc-poster" loading="lazy" />
+              <video src="../assets/previews/praxis-keller-preview.mp4" poster="../assets/previews/praxis-keller-poster.jpg" class="sc-video" muted loop playsinline preload="metadata"></video>
+              <div class="sc-sheen" aria-hidden="true"></div>
+            </div>
+            <div class="sc-footer">
+              <div>
+                <h3>Praxis Dr. Keller</h3>
+                <span>Leonberg · Gesundheitswesen</span>
+              </div>
+              <span class="sc-open">Öffnen ↗</span>
+            </div>
+          </a>
+
+          <!-- 5. CTA Slot -->
+          <a href="#kontakt" class="showcase-card showcase-card-cta" data-tilt-card>
+            <div class="sc-chrome">
+              <div class="chrome-dots"><span></span><span></span><span></span></div>
+              <span class="sc-badge sc-badge-slot">IHR PROJEKT</span>
+            </div>
+            <div class="sc-cta-body">
+              <span class="sc-cta-num">05 / NEXT</span>
+              <h3>Ihr Unternehmen<br />an dieser Stelle?</h3>
+              <p>Wir bauen zuerst einen kostenlosen Erstentwurf für Ihren Betrieb.</p>
+              <span class="btn btn-primary btn-sm" style="margin-top:14px;">Analyse anfragen →</span>
+            </div>
+          </a>
+        </div>
+
+        <!-- Duplicate group for seamless infinite loop -->
+        <div class="marquee-group" aria-hidden="true">
+          <a href="projects/lavanta-market/index.html" target="_blank" rel="noopener" class="showcase-card" tabindex="-1" data-tilt-card>
+            <div class="sc-chrome">
+              <div class="chrome-dots"><span></span><span></span><span></span></div>
+              <span class="sc-badge sc-badge-real">REALPROJEKT</span>
+              <span class="sc-live-dot">● VIDEO</span>
+            </div>
+            <div class="sc-media">
+              <img src="../assets/previews/lavanta-market-poster.jpg" alt="" class="sc-poster" loading="lazy" />
+              <video src="../assets/previews/lavanta-market-preview.mp4" poster="../assets/previews/lavanta-market-poster.jpg" class="sc-video" muted loop playsinline preload="metadata"></video>
+              <div class="sc-sheen" aria-hidden="true"></div>
+            </div>
+            <div class="sc-footer">
+              <div>
+                <h3>Lavanta Markt &amp; Paket</h3>
+                <span>Gailingen am Hochrhein · Einzelhandel</span>
+              </div>
+              <span class="sc-open">Öffnen ↗</span>
+            </div>
+          </a>
+
+          <a href="demos/weber-sanitaer.html" target="_blank" rel="noopener" class="showcase-card" tabindex="-1" data-tilt-card>
+            <div class="sc-chrome">
+              <div class="chrome-dots"><span></span><span></span><span></span></div>
+              <span class="sc-badge">KONZEPT-STUDIE</span>
+              <span class="sc-live-dot">● VIDEO</span>
+            </div>
+            <div class="sc-media">
+              <img src="../assets/previews/weber-sanitaer-poster.jpg" alt="" class="sc-poster" loading="lazy" />
+              <video src="../assets/previews/weber-sanitaer-preview.mp4" poster="../assets/previews/weber-sanitaer-poster.jpg" class="sc-video" muted loop playsinline preload="metadata"></video>
+              <div class="sc-sheen" aria-hidden="true"></div>
+            </div>
+            <div class="sc-footer">
+              <div>
+                <h3>Weber Sanitär &amp; Heizung</h3>
+                <span>Gerlingen · Handwerksbetrieb</span>
+              </div>
+              <span class="sc-open">Öffnen ↗</span>
+            </div>
+          </a>
+
+          <a href="demos/osteria-vela.html" target="_blank" rel="noopener" class="showcase-card" tabindex="-1" data-tilt-card>
+            <div class="sc-chrome">
+              <div class="chrome-dots"><span></span><span></span><span></span></div>
+              <span class="sc-badge">KONZEPT-STUDIE</span>
+              <span class="sc-live-dot">● VIDEO</span>
+            </div>
+            <div class="sc-media">
+              <img src="../assets/previews/osteria-vela-poster.jpg" alt="" class="sc-poster" loading="lazy" />
+              <video src="../assets/previews/osteria-vela-preview.mp4" poster="../assets/previews/osteria-vela-poster.jpg" class="sc-video" muted loop playsinline preload="metadata"></video>
+              <div class="sc-sheen" aria-hidden="true"></div>
+            </div>
+            <div class="sc-footer">
+              <div>
+                <h3>Osteria Vela</h3>
+                <span>Stuttgart-West · Gastronomie</span>
+              </div>
+              <span class="sc-open">Öffnen ↗</span>
+            </div>
+          </a>
+
+          <a href="demos/praxis-keller.html" target="_blank" rel="noopener" class="showcase-card" tabindex="-1" data-tilt-card>
+            <div class="sc-chrome">
+              <div class="chrome-dots"><span></span><span></span><span></span></div>
+              <span class="sc-badge">KONZEPT-STUDIE</span>
+              <span class="sc-live-dot">● VIDEO</span>
+            </div>
+            <div class="sc-media">
+              <img src="../assets/previews/praxis-keller-poster.jpg" alt="" class="sc-poster" loading="lazy" />
+              <video src="../assets/previews/praxis-keller-preview.mp4" poster="../assets/previews/praxis-keller-poster.jpg" class="sc-video" muted loop playsinline preload="metadata"></video>
+              <div class="sc-sheen" aria-hidden="true"></div>
+            </div>
+            <div class="sc-footer">
+              <div>
+                <h3>Praxis Dr. Keller</h3>
+                <span>Leonberg · Gesundheitswesen</span>
+              </div>
+              <span class="sc-open">Öffnen ↗</span>
+            </div>
+          </a>
+
+          <a href="#kontakt" class="showcase-card showcase-card-cta" tabindex="-1" data-tilt-card>
+            <div class="sc-chrome">
+              <div class="chrome-dots"><span></span><span></span><span></span></div>
+              <span class="sc-badge sc-badge-slot">IHR PROJEKT</span>
+            </div>
+            <div class="sc-cta-body">
+              <span class="sc-cta-num">05 / NEXT</span>
+              <h3>Ihr Unternehmen<br />an dieser Stelle?</h3>
+              <p>Wir bauen zuerst einen kostenlosen Erstentwurf für Ihren Betrieb.</p>
+              <span class="btn btn-primary btn-sm" style="margin-top:14px;">Analyse anfragen →</span>
+            </div>
+          </a>
+        </div>
       </div>
     </div>
   </section>

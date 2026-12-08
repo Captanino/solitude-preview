@@ -264,6 +264,161 @@
     @media (max-width: 900px) {
       .grid { grid-template-columns: 1fr; }
     }
+
+    /* 3D Kinetic Moving Showcase */
+    .showcase-band {
+      position: relative;
+      z-index: 2;
+      margin-top: 34px;
+      padding-block: 10px 8px;
+      overflow: hidden;
+    }
+    .showcase-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-bottom: 12px;
+    }
+    .showcase-top h3 {
+      font-family: var(--font-display);
+      font-size: 1.35rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+    .showcase-top p {
+      font-size: 0.9rem;
+      color: var(--text-muted-dark);
+      margin-top: 4px;
+    }
+    .sc-controls { display: inline-flex; gap: 8px; }
+    .sc-btn {
+      height: 36px;
+      min-width: 36px;
+      padding-inline: 12px;
+      border-radius: 999px;
+      border: 1px solid rgba(255,255,255,0.16);
+      background: rgba(255,255,255,0.04);
+      color: #F6F5F1;
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      cursor: pointer;
+    }
+    .sc-btn:hover { background: rgba(255,255,255,0.12); }
+
+    .marquee-viewport {
+      padding-block: 30px;
+      overflow: hidden;
+      perspective: 1400px;
+      mask-image: linear-gradient(to right, transparent 0%, #000 6%, #000 94%, transparent 100%);
+      -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 6%, #000 94%, transparent 100%);
+    }
+    .marquee-track {
+      display: flex;
+      width: max-content;
+      animation: panelMarquee 36s linear infinite;
+    }
+    .marquee-track.is-paused { animation-play-state: paused; }
+    .marquee-group { display: flex; gap: 20px; padding-right: 20px; }
+    @keyframes panelMarquee {
+      0% { transform: translate3d(0,0,0); }
+      100% { transform: translate3d(-50%,0,0); }
+    }
+    .sc-card {
+      position: relative;
+      width: 360px;
+      flex-shrink: 0;
+      border-radius: 18px;
+      background: #12141A;
+      border: 1px solid rgba(255,255,255,0.11);
+      overflow: hidden;
+      text-decoration: none;
+      color: inherit;
+      display: flex;
+      flex-direction: column;
+      transform-style: preserve-3d;
+      transform: perspective(1200px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) scale(var(--sc, 1)) translateY(var(--ty, 0px));
+      transition: transform 0.36s cubic-bezier(0.16,1,0.3,1), border-color 0.25s ease, box-shadow 0.36s ease, opacity 0.25s ease;
+      box-shadow: 0 20px 44px -20px rgba(0,0,0,0.75);
+    }
+    .marquee-track.has-focus .sc-card:not(:hover) { opacity: 0.46; }
+    .sc-card:hover {
+      --sc: 1.07;
+      --ty: -8px;
+      z-index: 20;
+      border-color: rgba(59,130,246,0.75);
+      box-shadow: 0 30px 64px -18px rgba(0,0,0,0.85), 0 0 34px -8px rgba(37,99,235,0.48);
+    }
+    .sc-chrome {
+      height: 34px;
+      padding-inline: 12px;
+      background: #0D0F14;
+      border-bottom: 1px solid rgba(255,255,255,0.07);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .sc-dots { display: flex; gap: 5px; }
+    .sc-dots span { width: 8px; height: 8px; border-radius: 50%; background: rgba(128,128,128,0.45); }
+    .sc-badge {
+      font-family: var(--font-mono);
+      font-size: 0.64rem;
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: rgba(37,99,235,0.2);
+      color: #93C5FD;
+    }
+    .sc-badge-real {
+      background: rgba(16,185,129,0.18);
+      color: #6EE7B7;
+      border: 1px solid rgba(16,185,129,0.35);
+    }
+    .sc-live {
+      font-family: var(--font-mono);
+      font-size: 0.64rem;
+      color: #6B7280;
+    }
+    .sc-card:hover .sc-live { color: #10B981; }
+    .sc-media {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      background: #08090C;
+      overflow: hidden;
+    }
+    .sc-media img, .sc-media video {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .sc-media video { opacity: 0; transition: opacity 0.32s ease; }
+    .sc-card.is-playing video, .sc-card:hover video { opacity: 1; }
+    .sc-sheen {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background: radial-gradient(240px circle at var(--sx, 50%) var(--sy, 50%), rgba(255,255,255,0.18), transparent 65%);
+      opacity: 0;
+      transition: opacity 0.25s ease;
+    }
+    .sc-card:hover .sc-sheen { opacity: 1; }
+    .sc-foot {
+      padding: 15px 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+    .sc-foot h4 { font-family: var(--font-display); font-size: 1rem; font-weight: 700; color: #FFFFFF; }
+    .sc-foot span { font-size: 0.78rem; color: var(--text-muted-dark); }
+    .sc-go { font-family: var(--font-mono); font-size: 0.74rem; color: #60A5FA !important; white-space: nowrap; }
+    @media (max-width: 640px) { .sc-card { width: 290px; } }
+    @media (prefers-reduced-motion: reduce) { .marquee-track { animation: none; } }
   </style>
 </head>
 <body>
@@ -294,6 +449,194 @@
         <a class="btn-primary" href="website/index.html">Web Sitesini Aç →</a>
       </div>
     </section>
+  </div>
+
+  <!-- 3D Hareketli Proje Vitrini -->
+  <section class="showcase-band" aria-label="3D Hareketli Proje Vitrini">
+    <div class="container">
+      <div class="showcase-top">
+        <div>
+          <h3>3D Hareketli Proje Vitrini (Yaptığım &amp; Örnek Siteler)</h3>
+          <p>Kartın üzerine fareyi getirince büyür, 3D eğilir ve canlı önizleme videosu oynar — tıklayınca doğrudan siteye gider.</p>
+        </div>
+        <div class="sc-controls">
+          <button type="button" class="sc-btn" id="panelScPrev" aria-label="Sola kaydır">←</button>
+          <button type="button" class="sc-btn" id="panelScToggle" aria-pressed="false">❚❚ Durdur</button>
+          <button type="button" class="sc-btn" id="panelScNext" aria-label="Sağa kaydır">→</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="marquee-viewport" id="panelMarqueeViewport">
+      <div class="marquee-track" id="panelMarqueeTrack">
+        <div class="marquee-group">
+          <a href="website/projects/lavanta-market/index.html" target="_blank" rel="noopener" class="sc-card" data-panel-tilt>
+            <div class="sc-chrome">
+              <div class="sc-dots"><span></span><span></span><span></span></div>
+              <span class="sc-badge sc-badge-real">GERÇEK PROJE</span>
+              <span class="sc-live">● VİDEO</span>
+            </div>
+            <div class="sc-media">
+              <img src="assets/previews/lavanta-market-poster.jpg" alt="Lavanta Markt &amp; Paket" loading="lazy" />
+              <video src="assets/previews/lavanta-market-preview.mp4" poster="assets/previews/lavanta-market-poster.jpg" muted loop playsinline preload="metadata"></video>
+              <div class="sc-sheen" aria-hidden="true"></div>
+            </div>
+            <div class="sc-foot">
+              <div>
+                <h4>Lavanta Markt &amp; Paket</h4>
+                <span>Gailingen · Gerçek İşletme Projesi</span>
+              </div>
+              <span class="sc-go">Siteye Git ↗</span>
+            </div>
+          </a>
+
+          <a href="website/demos/weber-sanitaer.html" target="_blank" rel="noopener" class="sc-card" data-panel-tilt>
+            <div class="sc-chrome">
+              <div class="sc-dots"><span></span><span></span><span></span></div>
+              <span class="sc-badge">KONSEPT DEMO</span>
+              <span class="sc-live">● VİDEO</span>
+            </div>
+            <div class="sc-media">
+              <img src="assets/previews/weber-sanitaer-poster.jpg" alt="Weber Sanitär &amp; Heizung" loading="lazy" />
+              <video src="assets/previews/weber-sanitaer-preview.mp4" poster="assets/previews/weber-sanitaer-poster.jpg" muted loop playsinline preload="metadata"></video>
+              <div class="sc-sheen" aria-hidden="true"></div>
+            </div>
+            <div class="sc-foot">
+              <div>
+                <h4>Weber Sanitär &amp; Heizung</h4>
+                <span>Gerlingen · Handwerk</span>
+              </div>
+              <span class="sc-go">Siteye Git ↗</span>
+            </div>
+          </a>
+
+          <a href="website/demos/osteria-vela.html" target="_blank" rel="noopener" class="sc-card" data-panel-tilt>
+            <div class="sc-chrome">
+              <div class="sc-dots"><span></span><span></span><span></span></div>
+              <span class="sc-badge">KONSEPT DEMO</span>
+              <span class="sc-live">● VİDEO</span>
+            </div>
+            <div class="sc-media">
+              <img src="assets/previews/osteria-vela-poster.jpg" alt="Osteria Vela" loading="lazy" />
+              <video src="assets/previews/osteria-vela-preview.mp4" poster="assets/previews/osteria-vela-poster.jpg" muted loop playsinline preload="metadata"></video>
+              <div class="sc-sheen" aria-hidden="true"></div>
+            </div>
+            <div class="sc-foot">
+              <div>
+                <h4>Osteria Vela</h4>
+                <span>Stuttgart-West · Gastronomi</span>
+              </div>
+              <span class="sc-go">Siteye Git ↗</span>
+            </div>
+          </a>
+
+          <a href="website/demos/praxis-keller.html" target="_blank" rel="noopener" class="sc-card" data-panel-tilt>
+            <div class="sc-chrome">
+              <div class="sc-dots"><span></span><span></span><span></span></div>
+              <span class="sc-badge">KONSEPT DEMO</span>
+              <span class="sc-live">● VİDEO</span>
+            </div>
+            <div class="sc-media">
+              <img src="assets/previews/praxis-keller-poster.jpg" alt="Praxis Dr. Keller" loading="lazy" />
+              <video src="assets/previews/praxis-keller-preview.mp4" poster="assets/previews/praxis-keller-poster.jpg" muted loop playsinline preload="metadata"></video>
+              <div class="sc-sheen" aria-hidden="true"></div>
+            </div>
+            <div class="sc-foot">
+              <div>
+                <h4>Zahnarztpraxis Dr. Keller</h4>
+                <span>Leonberg · Diş Kliniği</span>
+              </div>
+              <span class="sc-go">Siteye Git ↗</span>
+            </div>
+          </a>
+        </div>
+
+        <div class="marquee-group" aria-hidden="true">
+          <a href="website/projects/lavanta-market/index.html" target="_blank" rel="noopener" class="sc-card" tabindex="-1" data-panel-tilt>
+            <div class="sc-chrome">
+              <div class="sc-dots"><span></span><span></span><span></span></div>
+              <span class="sc-badge sc-badge-real">GERÇEK PROJE</span>
+              <span class="sc-live">● VİDEO</span>
+            </div>
+            <div class="sc-media">
+              <img src="assets/previews/lavanta-market-poster.jpg" alt="" loading="lazy" />
+              <video src="assets/previews/lavanta-market-preview.mp4" poster="assets/previews/lavanta-market-poster.jpg" muted loop playsinline preload="metadata"></video>
+              <div class="sc-sheen" aria-hidden="true"></div>
+            </div>
+            <div class="sc-foot">
+              <div>
+                <h4>Lavanta Markt &amp; Paket</h4>
+                <span>Gailingen · Gerçek İşletme Projesi</span>
+              </div>
+              <span class="sc-go">Siteye Git ↗</span>
+            </div>
+          </a>
+
+          <a href="website/demos/weber-sanitaer.html" target="_blank" rel="noopener" class="sc-card" tabindex="-1" data-panel-tilt>
+            <div class="sc-chrome">
+              <div class="sc-dots"><span></span><span></span><span></span></div>
+              <span class="sc-badge">KONSEPT DEMO</span>
+              <span class="sc-live">● VİDEO</span>
+            </div>
+            <div class="sc-media">
+              <img src="assets/previews/weber-sanitaer-poster.jpg" alt="" loading="lazy" />
+              <video src="assets/previews/weber-sanitaer-preview.mp4" poster="assets/previews/weber-sanitaer-poster.jpg" muted loop playsinline preload="metadata"></video>
+              <div class="sc-sheen" aria-hidden="true"></div>
+            </div>
+            <div class="sc-foot">
+              <div>
+                <h4>Weber Sanitär &amp; Heizung</h4>
+                <span>Gerlingen · Handwerk</span>
+              </div>
+              <span class="sc-go">Siteye Git ↗</span>
+            </div>
+          </a>
+
+          <a href="website/demos/osteria-vela.html" target="_blank" rel="noopener" class="sc-card" tabindex="-1" data-panel-tilt>
+            <div class="sc-chrome">
+              <div class="sc-dots"><span></span><span></span><span></span></div>
+              <span class="sc-badge">KONSEPT DEMO</span>
+              <span class="sc-live">● VİDEO</span>
+            </div>
+            <div class="sc-media">
+              <img src="assets/previews/osteria-vela-poster.jpg" alt="" loading="lazy" />
+              <video src="assets/previews/osteria-vela-preview.mp4" poster="assets/previews/osteria-vela-poster.jpg" muted loop playsinline preload="metadata"></video>
+              <div class="sc-sheen" aria-hidden="true"></div>
+            </div>
+            <div class="sc-foot">
+              <div>
+                <h4>Osteria Vela</h4>
+                <span>Stuttgart-West · Gastronomi</span>
+              </div>
+              <span class="sc-go">Siteye Git ↗</span>
+            </div>
+          </a>
+
+          <a href="website/demos/praxis-keller.html" target="_blank" rel="noopener" class="sc-card" tabindex="-1" data-panel-tilt>
+            <div class="sc-chrome">
+              <div class="sc-dots"><span></span><span></span><span></span></div>
+              <span class="sc-badge">KONSEPT DEMO</span>
+              <span class="sc-live">● VİDEO</span>
+            </div>
+            <div class="sc-media">
+              <img src="assets/previews/praxis-keller-poster.jpg" alt="" loading="lazy" />
+              <video src="assets/previews/praxis-keller-preview.mp4" poster="assets/previews/praxis-keller-poster.jpg" muted loop playsinline preload="metadata"></video>
+              <div class="sc-sheen" aria-hidden="true"></div>
+            </div>
+            <div class="sc-foot">
+              <div>
+                <h4>Zahnarztpraxis Dr. Keller</h4>
+                <span>Leonberg · Diş Kliniği</span>
+              </div>
+              <span class="sc-go">Siteye Git ↗</span>
+            </div>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="container">
 
     <div class="section-head">
       <h3>Canlı Sektör Demoları (Konzept-Studien)</h3>
@@ -372,6 +715,71 @@
       clearTimeout(timer);
       timer = setTimeout(() => toast.classList.remove('show'), 2000);
     });
+
+    (function initPanelShowcase() {
+      const vp = document.getElementById('panelMarqueeViewport');
+      const tr = document.getElementById('panelMarqueeTrack');
+      const tg = document.getElementById('panelScToggle');
+      const prev = document.getElementById('panelScPrev');
+      const next = document.getElementById('panelScNext');
+      if (!vp || !tr) return;
+
+      let paused = false;
+      const sync = (hov) => {
+        tr.classList.toggle('is-paused', paused || hov);
+        tr.classList.toggle('has-focus', hov);
+      };
+
+      if (tg) {
+        tg.addEventListener('click', () => {
+          paused = !paused;
+          tg.textContent = paused ? '▶ Oynat' : '❚❚ Durdur';
+          tg.setAttribute('aria-pressed', String(paused));
+          sync(false);
+        });
+      }
+
+      if (prev && next) {
+        let nudge = 0;
+        const go = (d) => {
+          nudge = Math.max(-380, Math.min(380, nudge + d));
+          tr.style.marginLeft = `${nudge}px`;
+        };
+        prev.addEventListener('click', () => go(240));
+        next.addEventListener('click', () => go(-240));
+      }
+
+      tr.querySelectorAll('[data-panel-tilt]').forEach((card) => {
+        const vid = card.querySelector('video');
+        card.addEventListener('pointerenter', () => {
+          sync(true);
+          if (vid) {
+            card.classList.add('is-playing');
+            vid.play().catch(() => {});
+          }
+        });
+        card.addEventListener('pointermove', (e) => {
+          if (e.pointerType === 'touch') return;
+          const r = card.getBoundingClientRect();
+          const px = (e.clientX - r.left) / r.width;
+          const py = (e.clientY - r.top) / r.height;
+          card.style.setProperty('--rx', `${((0.5 - py) * 11).toFixed(2)}deg`);
+          card.style.setProperty('--ry', `${((px - 0.5) * 11).toFixed(2)}deg`);
+          card.style.setProperty('--sx', `${(px * 100).toFixed(1)}%`);
+          card.style.setProperty('--sy', `${(py * 100).toFixed(1)}%`);
+        });
+        card.addEventListener('pointerleave', () => {
+          card.style.setProperty('--rx', '0deg');
+          card.style.setProperty('--ry', '0deg');
+          if (vid) {
+            card.classList.remove('is-playing');
+            vid.pause();
+            vid.currentTime = 0;
+          }
+          sync(false);
+        });
+      });
+    })();
   </script>
 </body>
 </html>
